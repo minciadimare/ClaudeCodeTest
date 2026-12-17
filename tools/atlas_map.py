@@ -33,7 +33,8 @@ def show(d, out):
     w, h = lm.size
     lut = [LAND_RGB.get(i, (255, 0, 255)) for i in range(256)]
     base = Image.new('RGB', (w, h))
-    base.putdata([lut[v] for v in lm.get_flattened_data() if hasattr(lm, "get_flattened_data") else lm.getdata()])
+    px = lm.get_flattened_data() if hasattr(lm, 'get_flattened_data') else lm.getdata()
+    base.putdata([lut[v] for v in px])
     if os.path.exists(f'{d}/paint.png'):
         base = Image.alpha_composite(base.convert('RGBA'), Image.open(f'{d}/paint.png').convert('RGBA')).convert('RGB')
     dr = ImageDraw.Draw(base)
