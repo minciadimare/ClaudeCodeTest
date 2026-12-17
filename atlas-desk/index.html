@@ -10461,6 +10461,9 @@ async function pngDecode(buf) { /* 8-bit grey, grey+alpha, RGB, RGBA or palette;
     else { out[k] = px[j]; out[k + 1] = px[j + 1]; out[k + 2] = px[j + 2]; out[k + 3] = ch === 4 ? px[j + 3] : 255; } }
   return {w, h, rgba:out}; }
 const sha = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+const CS_DIAG = []; async function csDiag(where, e, extra) { /* the last errors, for Claude to read: meta/diag */
+  try { CS_DIAG.push({at:new Date().toISOString(), where, msg:String(e && (e.message || e.code) || e), code:e && e.code || '', ...(extra || {})}); while (CS_DIAG.length > 20) CS_DIAG.shift();
+    if (CS.db) await CS.db.doc('meta/diag').set({ua:navigator.userAgent, origin:String(location.origin), href:String(location.href).slice(0, 200), errors:CS_DIAG}); } catch (x) {} }
 async function csGet(id) { if (!id) return null; const r = await fetch('/_blob/' + id); if (!r.ok) throw new Error('asset ' + r.status); return r.arrayBuffer(); }
 async function csUp(blob) { return (await CS.assets.upload(blob)).id; }
 function csPreview(maxW = 2048) { /* the open map, drawn whole */
@@ -10473,7 +10476,7 @@ function csQueue() { for (const id of CS_TOUCH) if (!CS.q.some(j => j.id === id 
 async function csRun() { if (!CS.ready || CS.busy || !CS.q.length) { if (CS.ready && !CS.busy && !CS.q.length && CS.state === 'sync') csUI('ok'); return; } CS.busy = true; csUI('sync');
   const job = CS.q.shift();
   try { if (job.del) await csPushDel(job.id); else await csPush(job.id, job.force); }
-  catch (e) { const off = e && (e.code === 'unavailable' || e.name === 'TypeError'); csUI(off ? 'off' : 'err', String(e && (e.message || e.code) || e)); CS.busy = false; CS.q.unshift(job); setTimeout(csRun, off ? 20000 : 60000); return; }
+  catch (e) { csDiag((job.del ? 'delete ' : 'push ') + job.id, e); const off = e && (e.code === 'unavailable' || e.name === 'TypeError'); csUI(off ? 'off' : 'err', String(e && (e.message || e.code) || e)); CS.busy = false; CS.q.unshift(job); setTimeout(csRun, off ? 20000 : 60000); return; }
   CS.busy = false; csRun(); }
 async function csPush(id, force) {
   const rec = await _idbDo('readonly', st => st.get(id)).catch(() => null), ix = await _idbDo('readonly', st => st.get('idx:' + id)).catch(() => null); if (!mapOK(rec)) return;
@@ -10542,12 +10545,14 @@ async function csCatalog() { /* the list of stamp kinds and text fonts, for Clau
     if (snap.metadata.fromCache && first) return;
     const changed = first ? snap.docs : snap.docChanges().filter(c => c.type !== 'removed').map(c => c.doc);
     for (const d of snap.docs) { const x = d.data(); if (x && typeof x.id === 'string') CS.docs.set(x.id, x); }
-    for (const d of changed) { const x = d.data(); if (!x || typeof x.id !== 'string' || x.id !== d.id) continue; try { await csPull(x); } catch (e) { toast(`Couldn't load \u201c${x.name || 'a map'}\u201d from the cloud`, true); } }
+    for (const d of changed) { const x = d.data(); if (!x || typeof x.id !== 'string' || x.id !== d.id) continue; try { await csPull(x); } catch (e) { csDiag('pull ' + x.id, e); toast(`Couldn't load \u201c${x.name || 'a map'}\u201d from the cloud`, true); } }
     if (first) { first = false; clearTimeout(timer); CS.ready = true;
       let all = []; try { all = await _idbDo('readonly', st => st.getAll(IDBKeyRange.bound('idx:', 'idx:\uffff'))); } catch (e) {}
       for (const m of all) { const c = CS.docs.get(m.id); if (!c || (!c.deleted && c.savedAt < m.savedAt) || (c.deleted && c.savedAt < m.savedAt)) CS.q.push({id:m.id, force:!c || c.deleted}); }
       if (!MAP_ID && !DIRTY && all.length) { const last = all.sort((a, b) => b.savedAt - a.savedAt)[0]; const d = await _idbDo('readonly', st => st.get(last.id)).catch(() => null); if (mapOK(d)) { applyMap(d); csRefresh(); } }
-      csUI('ok'); csRun(); csPrev(); csCatalog(); }
+      csUI('ok'); csRun(); csPrev(); csCatalog();
+      const anyAsset = [...CS.docs.values()].map(d => d.land || d.vec).find(Boolean);
+      if (anyAsset) { let r = {}; try { const f = await fetch('/_blob/' + anyAsset); r = {status:f.status, type:f.type, url:f.url}; } catch (e) { r = {err:String(e)}; } csDiag('probe', 'fetch test', {probe:r}); } }
   }, e => { clearTimeout(timer); csUI('off', e && e.message); });
 })();
 }
