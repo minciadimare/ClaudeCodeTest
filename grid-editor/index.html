@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid Map Desk</title>
+<meta name="claude:search" content="A tile map editor for a top-down role-playing game: paint ground, detail and overhead tile layers, mark blocked tiles, paint random-encounter and deployment zones, and place NPCs, exits, chests and battle units. Maps link to each other through exits and can trace a reference image. Maps are saved in the cloud so they open on any device and Claude can read and edit them. Like a JRPG or tactics map maker.">
+<style>
+:root{color-scheme:light dark;
+--board:light-dark(#cdc8bc,#0b0e0f);--panel:light-dark(#fbf9f4,#1b2123);--line:light-dark(#dad5c9,#2d3538);
+--ink:light-dark(#1c2224,#e8e4dc);--mute:light-dark(#5f6567,#9aa2a4);--acc:light-dark(#2f6f5e,#5cc4a6);--field:light-dark(#ffffff,#121719);--warn:#c0392b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--board);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit;color:var(--ink)}
+@media (pointer:coarse){input,textarea,select{font-size:16px}}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+button{font:inherit;color:var(--ink)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* top bar */
+#top{position:fixed;top:12px;left:76px;right:336px;display:flex;align-items:center;gap:6px;padding:4px 6px}
+#top .sp{flex:1}
+.tb{height:36px;min-width:36px;border:0;border-radius:8px;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0 8px}
+.tb:hover:not(:disabled){background:var(--field)}.tb:disabled{opacity:.35;cursor:default}
+#mapsBtn{display:flex;gap:6px;align-items:center;font-weight:600}
+#mapName{height:36px;border:1px solid transparent;border-radius:8px;background:transparent;font-weight:600;font-size:16px;padding:0 10px;width:min(320px,34vw)}
+#mapName:hover{border-color:var(--line)}#mapName:focus{outline:none;border-color:var(--acc);background:var(--field)}
+#saveSt{font-size:13px;color:var(--mute);white-space:nowrap;padding:0 6px}#saveSt[data-s=err],#saveSt[data-s=off]{color:var(--warn);font-weight:600}#saveSt[data-s=ok]{color:#2e7d4f}
+/* tool rack */
+#rack{position:fixed;left:12px;top:12px;display:flex;flex-direction:column;gap:4px;padding:6px}
+.tool{width:44px;height:44px;border:0;border-radius:9px;background:transparent;display:grid;place-items:center;cursor:pointer;position:relative}
+.tool:hover{background:var(--field)}.tool[aria-pressed=true]{background:var(--acc);color:#fff}
+.tool small{position:absolute;right:3px;bottom:1px;font-size:10px;opacity:.7}
+.rsep{height:1px;background:var(--line);margin:3px 4px}
+.bsz{width:44px;height:30px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;font-weight:700;font-size:13px}
+/* side panel */
+#side{position:fixed;right:12px;top:12px;bottom:12px;width:312px;display:flex;flex-direction:column;overflow:hidden}
+#tabs{display:flex;border-bottom:1px solid var(--line);padding:4px 4px 0}
+#tabs button{flex:1;height:40px;border:0;background:none;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;cursor:pointer}
+#tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.pane{flex:1;overflow-y:auto;padding:12px 14px 18px}.pane[hidden]{display:none}
+h3{margin:14px 0 6px;font-size:13px;font-weight:700;color:var(--mute)}h3:first-child{margin-top:0}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>label{font-size:13px;color:var(--mute);width:76px;flex:none}
+.row input,.row select,.row textarea{flex:1;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 8px}
+.row textarea{height:80px;padding:6px 8px;resize:vertical}
+.row input[type=range]{border:0;background:none;padding:0;accent-color:var(--acc)}
+.row input[type=checkbox]{flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.btn{height:36px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.go{background:var(--acc);border-color:var(--acc);color:#fff}.btn.bad{color:var(--warn)}.btn:disabled{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.hint{font-size:12.5px;color:var(--mute);margin:6px 0}
+/* tiles */
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px}
+#tiles button{aspect-ratio:1;border:2px solid transparent;border-radius:7px;padding:2px;background:var(--field);cursor:pointer;position:relative}
+#tiles button[aria-pressed=true]{border-color:var(--acc)}
+#tiles canvas{width:100%;height:100%;display:block;image-rendering:pixelated;border-radius:4px}
+#tiles button.solid::after{content:'';position:absolute;right:3px;top:3px;width:7px;height:7px;border-radius:2px;background:var(--warn);box-shadow:0 0 0 1.5px var(--panel)}
+#tileInfo{font-size:13px;margin:8px 0;min-height:1.4em}
+/* layers */
+.lay{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;background:var(--field);margin-bottom:6px;padding:0 4px 0 10px;height:44px;cursor:pointer}
+.lay[aria-selected=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.lay span{flex:1;font-weight:600;font-size:14px}.lay small{color:var(--mute);font-weight:400}
+.eye{width:36px;height:36px;border:0;border-radius:8px;background:none;display:grid;place-items:center;cursor:pointer}.eye[aria-pressed=false]{opacity:.35}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:6px 0}
+.seg button{height:36px;border:0;background:var(--field);cursor:pointer;font-size:13px;font-weight:600}.seg button+button{border-left:1px solid var(--line)}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+/* zones & objects */
+.zitem,.oitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--field);padding:8px 10px;margin-bottom:6px;cursor:pointer}
+.zitem[aria-pressed=true],.oitem[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.sw{width:18px;height:18px;border-radius:5px;flex:none;border:1px solid rgba(0,0,0,.2)}
+.zitem b,.oitem b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zitem small,.oitem small{color:var(--mute);font-size:12px}
+.tbl{display:grid;grid-template-columns:minmax(0,1fr) 64px 32px;gap:4px;align-items:center;margin:4px 0}
+.tbl input{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--field);padding:0 7px;width:100%}
+.x{width:32px;height:32px;border:0;border-radius:7px;background:none;cursor:pointer;color:var(--mute);font-size:18px}.x:hover{color:var(--warn)}
+.otypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.otypes button{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--field);cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}
+.otypes button[aria-pressed=true]{border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.otypes i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.insp{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+/* maps modal */
+.modal{position:fixed;inset:0;background:rgba(20,18,14,.45);display:grid;place-items:center;z-index:50}.modal[hidden]{display:none}
+.mbox{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 48px);display:flex;flex-direction:column;overflow:hidden}
+.mhead{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.mhead h2{margin:0;font-size:18px;flex:1}
+.mbody{overflow-y:auto;padding:14px 16px}
+#mapList{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.mcard{border:1px solid var(--line);border-radius:10px;background:var(--field);padding:10px 12px;cursor:pointer;text-align:left}
+.mcard:hover{border-color:var(--acc)}.mcard.cur{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mcard b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mcard span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.newf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px}
+.newf label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+.newf input,.newf select{height:34px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:0 8px}
+.askb{width:min(440px,calc(100vw - 32px));padding:18px}.askb p{margin:0 0 16px;line-height:1.45}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);padding:8px 14px;z-index:60;font-size:14px;pointer-events:none}#toast[hidden]{display:none}#toast.err{color:var(--warn);font-weight:600}
+#banner{position:fixed;left:50%;top:64px;transform:translateX(-50%);padding:8px 10px 8px 14px;z-index:40;display:flex;gap:8px;align-items:center;font-size:14px}#banner[hidden]{display:none}
+#empty{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mute);font-size:16px;text-align:center;padding:0 360px 0 80px}#empty[hidden]{display:none}
+#zoomBox{position:fixed;left:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:4px}
+#zoomBox output{min-width:52px;text-align:center;font-size:13px}#coord{font-size:13px;color:var(--mute);padding:0 8px;border-left:1px solid var(--line);min-width:84px}
+#sideTog{display:none}
+@media (max-width:900px){#side{width:min(312px,calc(100vw - 24px));top:auto;height:min(52dvh,480px)}#side.shut{display:none}#top{right:12px}#sideTog{display:grid}#empty{padding:0 20px}}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="Map canvas"></canvas>
+<div id="empty">Open a map or make a new one from <b>&nbsp;Maps&nbsp;</b> (top left).</div>
+
+<div id="rack" class="box" role="toolbar" aria-label="Tools">
+  <button class="tool" data-tool="brush" title="Brush (B)" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 20c2.5 0 4-1.2 4-3.5a2.5 2.5 0 0 0-5 0V20h1zM8.5 14.5 19 4l1 1L9.5 15.5"/></svg><small>B</small></button>
+  <button class="tool" data-tool="rect" title="Rectangle (R)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><small>R</small></button>
+  <button class="tool" data-tool="fill" title="Fill area (F)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 11 12 4l7 7-7 7z"/><path d="M20 15s1.5 2 1.5 3a1.5 1.5 0 0 1-3 0c0-1 1.5-3 1.5-3z"/></svg><small>F</small></button>
+  <button class="tool" data-tool="erase" title="Erase (E)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="m4 15 9-9 7 7-6 6H8zM9 19l-4-4"/><path d="M14 19h6"/></svg><small>E</small></button>
+  <button class="tool" data-tool="pick" title="Pick tile (I)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="m14 4 6 6-2 2-6-6zM13 7l-8 8v4h4l8-8"/></svg><small>I</small></button>
+  <button class="tool" data-tool="select" title="Select and move objects (V)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg><small>V</small></button>
+  <button class="tool" data-tool="pan" title="Move the view (H, or hold Space)" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5v-6a1.5 1.5 0 0 1 3 0V12m0-5.5a1.5 1.5 0 0 1 3 0V13m0-3.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-1.5a6 6 0 0 1-5-2.7L5 16.5a1.6 1.6 0 0 1 2.6-1.8L8 15"/></svg><small>H</small></button>
+  <div class="rsep"></div>
+  <button class="bsz" id="bsz" title="Brush size">1×1</button>
+</div>
+
+<div id="top" class="box">
+  <button class="tb" id="mapsBtn" title="Maps"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Maps</button>
+  <input id="mapName" placeholder="Map name" aria-label="Map name" disabled>
+  <button class="tb" id="undo" title="Undo (Ctrl+Z)" disabled><svg class="i" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button>
+  <button class="tb" id="redo" title="Redo (Ctrl+Shift+Z)" disabled><svg class="i" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg></button>
+  <span class="sp"></span>
+  <span id="saveSt" role="status">Connecting…</span>
+  <button class="tb" id="sideTog" title="Show or hide the panel"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM14 5v14"/></svg></button>
+</div>
+
+<div id="side" class="box">
+  <div id="tabs" role="tablist">
+    <button role="tab" data-tab="tiles" aria-selected="true">Tiles</button>
+    <button role="tab" data-tab="layers" aria-selected="false">Layers</button>
+    <button role="tab" data-tab="zones" aria-selected="false">Zones</button>
+    <button role="tab" data-tab="objects" aria-selected="false">Objects</button>
+    <button role="tab" data-tab="map" aria-selected="false">Map</button>
+  </div>
+  <div class="pane" id="p-tiles">
+    <div class="row"><label for="tsSel">Tileset</label><select id="tsSel"></select></div>
+    <div id="tiles" role="listbox" aria-label="Tiles"></div>
+    <div id="tileInfo"></div>
+    <div class="row"><label for="solidMode">Edit solid</label><input type="checkbox" id="solidMode"><span class="hint" style="margin:0">tap tiles to mark them blocking</span></div>
+    <h3>Upload a tileset</h3>
+    <p class="hint">A PNG sheet of equal square tiles, read left to right, top to bottom.</p>
+    <div class="row"><label for="tsTile">Tile size</label><select id="tsTile"><option>16</option><option>24</option><option selected>32</option><option>48</option><option>64</option></select></div>
+    <div class="row"><label for="tsName">Name</label><input id="tsName" placeholder="e.g. Forest"></div>
+    <div class="btns"><button class="btn" id="tsUpBtn">Choose PNG…</button><input type="file" id="tsFile" accept="image/png,image/webp,image/gif" hidden></div>
+  </div>
+  <div class="pane" id="p-layers" hidden>
+    <div id="layerList"></div>
+    <div id="colOpts" hidden>
+      <h3>Collision brush</h3>
+      <div class="seg" id="colSeg"><button data-c="1" aria-pressed="true">Blocked</button><button data-c="2" aria-pressed="false">Walkable</button><button data-c="0" aria-pressed="false">From tiles</button></div>
+      <p class="hint">Red shows tiles the player cannot enter: blocking tiles, plus anything you mark Blocked. Walkable overrides a blocking tile (a bridge, a secret passage).</p>
+    </div>
+    <h3>View</h3>
+    <div class="row"><label for="gridOn">Grid</label><input type="checkbox" id="gridOn" checked></div>
+    <div class="row"><label for="dimOn">Dim others</label><input type="checkbox" id="dimOn"><span class="hint" style="margin:0">fade layers you're not editing</span></div>
+  </div>
+  <div class="pane" id="p-zones" hidden>
+    <p class="hint">Paint zones on the map with the Zones layer. Encounter zones hold the random battles; deployment zones are where units start in a great battle.</p>
+    <div id="zoneList"></div>
+    <div class="btns"><button class="btn" id="zoneAdd">+ New zone</button></div>
+    <div id="zoneInsp" class="insp" hidden></div>
+  </div>
+  <div class="pane" id="p-objects" hidden>
+    <h3>Place</h3>
+    <div class="otypes" id="otypes"></div>
+    <p class="hint">With the Objects layer: Brush places the chosen type, Select picks and drags, Erase removes.</p>
+    <h3>On this map</h3>
+    <div id="objList"></div>
+    <div id="objInsp" class="insp" hidden></div>
+  </div>
+  <div class="pane" id="p-map" hidden>
+    <div class="row"><label for="mKind">Kind</label><select id="mKind"></select></div>
+    <div class="row"><label for="mMusic">Music</label><input id="mMusic" placeholder="track name"></div>
+    <div class="row"><label for="mRate">Encounters</label><input id="mRate" type="number" min="0" max="100" step="1" title="Default random-encounter chance per step, in %"><span class="hint" style="margin:0">% per step</span></div>
+    <div class="row"><label for="mNotes">Notes</label><textarea id="mNotes" placeholder="What happens here, who lives here…"></textarea></div>
+    <h3>Size</h3>
+    <div class="row"><label for="mW">Tiles</label><input id="mW" type="number" min="4" max="256"><span>×</span><input id="mH" type="number" min="4" max="256"></div>
+    <div class="row"><label for="mAnchor">Keep</label><select id="mAnchor"><option value="tl">top-left corner</option><option value="c">centre</option></select><button class="btn" id="mResize">Resize</button></div>
+    <div class="row"><label for="mTile">Tile px</label><select id="mTile"><option>16</option><option>24</option><option>32</option><option>48</option><option>64</option></select></div>
+    <h3>Atlas Desk link</h3>
+    <div class="row"><label for="mAtlas">Atlas map</label><input id="mAtlas" placeholder="map id or name in Atlas Desk"></div>
+    <h3>Reference image</h3>
+    <p class="hint">Trace over a picture, such as a region from Atlas Desk. It is never part of the map.</p>
+    <div class="btns"><button class="btn" id="refUpBtn">Choose image…</button><input type="file" id="refFile" accept="image/png,image/jpeg,image/webp" hidden><button class="btn bad" id="refDel">Remove</button></div>
+    <div id="refOpts">
+      <div class="row"><label for="refShow">Show</label><input type="checkbox" id="refShow"><label for="refTop" style="width:auto">On top</label><input type="checkbox" id="refTop"></div>
+      <div class="row"><label for="refOp">Opacity</label><input type="range" id="refOp" min="5" max="100"></div>
+      <div class="row"><label for="refX">At tile</label><input id="refX" type="number" step="0.5"><input id="refY" type="number" step="0.5"></div>
+      <div class="row"><label for="refW">Covers</label><input id="refW" type="number" min="1" step="0.5"><input id="refH" type="number" min="1" step="0.5"></div>
+    </div>
+    <h3>Map file</h3>
+    <div class="btns"><button class="btn" id="mExport">Download JSON</button><button class="btn" id="mDup">Duplicate</button><button class="btn bad" id="mDel">Delete map</button></div>
+    <p class="hint" id="mId"></p>
+  </div>
+</div>
+
+<div id="zoomBox" class="box"><button class="tb" id="zOut" title="Zoom out">−</button><output id="zLbl">100%</output><button class="tb" id="zIn" title="Zoom in">+</button><button class="tb" id="zFit" title="Fit the map">Fit</button><span id="coord"></span></div>
+
+<div class="modal" id="mapsModal" hidden>
+  <div class="mbox box" role="dialog" aria-label="Maps">
+    <div class="mhead"><h2>Maps</h2><button class="btn" id="mapsClose">Close</button></div>
+    <div class="mbody">
+      <form class="newf" id="newForm">
+        <label>Name<input id="nName" placeholder="New map" maxlength="80"></label>
+        <label>Kind<select id="nKind"></select></label>
+        <label>Width<input id="nW" type="number" min="4" max="256" value="40"></label>
+        <label>Height<input id="nH" type="number" min="4" max="256" value="30"></label>
+        <label>Tile px<select id="nTile"><option>16</option><option>24</option><option selected>32</option><option>48</option></select></label>
+        <label>Fill with<select id="nFill"></select></label>
+        <button class="btn go" type="submit" id="nGo">Create map</button>
+      </form>
+      <div id="mapList"></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="askModal" hidden><div class="askb box" role="dialog"><p id="askText"></p><div class="btns" style="justify-content:flex-end;margin:0"><button class="btn" id="askNo">Cancel</button><button class="btn go" id="askYes">OK</button></div></div></div>
+<div id="banner" class="box" hidden><span id="bannerText"></span><button class="btn" id="bannerTheirs">Load theirs</button><button class="btn go" id="bannerMine">Keep mine</button></div>
+<div id="toast" class="box" role="status" hidden></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+
+/* ================= Built-in prototype tileset: 16×16 pixel tiles drawn in code ================= */
+const hashStr = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function pen(g, r) { const p = (x, y, c) => { if (x < 0 || y < 0 || x > 15 || y > 15) return; g.fillStyle = c; g.fillRect(x, y, 1, 1); };
+  return {p, r, rect:(x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); }, fill:c => { g.fillStyle = c; g.fillRect(0, 0, 16, 16); },
+    noise:(cols, d) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if (r() < d) p(x, y, cols[(r() * cols.length) | 0]); },
+    disc:(cx, cy, rad, c) => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) if ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2 <= rad * rad) p(x, y, c); },
+    hline:(y, c) => { g.fillStyle = c; g.fillRect(0, y, 16, 1); }, vline:(x, c) => { g.fillStyle = c; g.fillRect(x, 0, 1, 16); }}; }
+const GR = ['#5fa04a', ['#6fb455', '#4f8e3e', '#68aa50'], .3];
+const grass = d => { d.fill(GR[0]); d.noise(GR[1], GR[2]); };
+const water = (d, base, hi) => { d.fill(base); for (let i = 0; i < 4; i++) { const y = (d.r() * 14 | 0) + 1, x = d.r() * 11 | 0; d.rect(x, y, 4, 1, hi); } };
+/* [key, name, solid, layer hint, draw] — layer hint: g ground, d detail (transparent), o overhead */
+const PROTO = [
+  ['grass', 'Grass', 0, 'g', grass],
+  ['grass2', 'Grass, light', 0, 'g', d => { d.fill('#78b356'); d.noise(['#86c060', '#6aa44c'], .3); }],
+  ['tallgrass', 'Tall grass', 0, 'g', d => { grass(d); for (let i = 0; i < 10; i++) { const x = d.r() * 16 | 0, y = 3 + d.r() * 12 | 0; d.p(x, y, '#3f7a33'); d.p(x, y - 1, '#3f7a33'); d.p(x, y - 2, '#4f8e3e'); } }],
+  ['flowers', 'Flower meadow', 0, 'g', d => { grass(d); for (let i = 0; i < 7; i++) { const x = d.r() * 15 | 0, y = d.r() * 15 | 0, c = ['#e8d84a', '#e86a6a', '#f4f4f4', '#c88ae8'][d.r() * 4 | 0]; d.p(x, y, c); d.p(x + 1, y, c); } }],
+  ['dirt', 'Dirt', 0, 'g', d => { d.fill('#9a7346'); d.noise(['#a8814f', '#87643c'], .35); }],
+  ['path', 'Path', 0, 'g', d => { d.fill('#c2a46a'); d.noise(['#cfb27a', '#b0935a'], .3); }],
+  ['sand', 'Sand', 0, 'g', d => { d.fill('#e2cf8f'); d.noise(['#eadb9f', '#d4bf7c'], .3); }],
+  ['mud', 'Mud', 0, 'g', d => { d.fill('#6e5536'); d.noise(['#7d6240', '#5c462c'], .35); }],
+  ['snow', 'Snow', 0, 'g', d => { d.fill('#eef3f7'); d.noise(['#ffffff', '#dce6ee'], .25); }],
+  ['ice', 'Ice', 0, 'g', d => { d.fill('#bfe3f0'); for (let i = 0; i < 16; i += 5) for (let k = 0; k < 4; k++) d.p(i + k, 12 - k * 2, '#e8f6fb'); }],
+  ['shallow', 'Shallow water', 0, 'g', d => { water(d, '#6fb0d8', '#9fd0ec'); }],
+  ['water', 'Water', 1, 'g', d => { water(d, '#3a78c4', '#6aa0e0'); }],
+  ['deep', 'Deep water', 1, 'g', d => { water(d, '#24569a', '#3a78c4'); }],
+  ['lava', 'Lava', 1, 'g', d => { d.fill('#c8401c'); for (let i = 0; i < 6; i++) d.disc(d.r() * 16, d.r() * 16, 1.6, '#f0a020'); }],
+  ['cliff', 'Cliff', 1, 'g', d => { d.fill('#8a6a48'); for (let x = 0; x < 16; x += 3) for (let y = 0; y < 16; y++) if (d.r() < .7) d.p(x + (d.r() * 2 | 0), y, '#6e5236'); d.hline(0, '#a8865e'); }],
+  ['stonefloor', 'Stone floor', 0, 'g', d => { d.fill('#8a8a8a'); d.noise(['#959595', '#7e7e7e'], .2); d.hline(7, '#6f6f6f'); d.hline(15, '#6f6f6f'); for (let y = 0; y < 8; y++) { d.p(7, y, '#6f6f6f'); d.p(15, y + 8, '#6f6f6f'); } }],
+  ['woodfloor', 'Wood floor', 0, 'g', d => { d.fill('#a6713e'); d.noise(['#b07a44', '#9a6836'], .2); for (let y = 3; y < 16; y += 4) d.hline(y, '#8a5a2e'); d.p(5, 1, '#8a5a2e'); d.p(12, 5, '#8a5a2e'); d.p(3, 9, '#8a5a2e'); d.p(10, 13, '#8a5a2e'); }],
+  ['tilefloor', 'Tiled floor', 0, 'g', d => { for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) d.p(x, y, ((x >> 3) + (y >> 3)) % 2 ? '#b8ae9c' : '#d8d0c0'); }],
+  ['carpet', 'Carpet', 0, 'g', d => { d.fill('#9c2f3a'); d.noise(['#a83844', '#8e2833'], .15); }],
+  ['brickwall', 'Brick wall', 1, 'g', d => { d.fill('#8c4b3a'); for (let y = 3; y < 16; y += 4) d.hline(y, '#5e3226'); for (let y = 0; y < 16; y++) { const o = (y >> 2) % 2 ? 4 : 0; d.p((o + 0) % 16, y, y % 4 === 3 ? '#5e3226' : '#5e3226'); d.p(o + 8, y, '#5e3226'); } d.noise(['#9a5544'], .08); }],
+  ['stonewall', 'Stone wall', 1, 'g', d => { d.fill('#6d6d75'); d.noise(['#7a7a82', '#62626a'], .25); for (let y = 4; y < 16; y += 5) d.hline(y, '#4a4a52'); for (let y = 0; y < 16; y++) d.p(((y / 5 | 0) % 2 ? 3 : 10), y, '#4a4a52'); }],
+  ['walltop', 'Wall top', 1, 'g', d => { d.fill('#3a3530'); d.noise(['#443e38'], .2); d.hline(15, '#5a524a'); }],
+  ['roof', 'Roof, red', 1, 'g', d => { d.fill('#b5452f'); for (let y = 1; y < 16; y += 3) { d.hline(y, '#8e3322'); for (let x = (y % 2) * 2; x < 16; x += 4) d.p(x, y + 1, '#8e3322'); } }],
+  ['roofblue', 'Roof, blue', 1, 'g', d => { d.fill('#3e5c9a'); for (let y = 1; y < 16; y += 3) { d.hline(y, '#2c4478'); for (let x = (y % 2) * 2; x < 16; x += 4) d.p(x, y + 1, '#2c4478'); } }],
+  ['door', 'Door', 0, 'g', d => { d.fill('#8c4b3a'); d.rect(3, 2, 10, 14, '#5e3a20'); d.rect(4, 3, 8, 13, '#7a4c28'); d.vline(8, '#5e3a20'); d.p(10, 9, '#e0c050'); d.rect(0, 0, 16, 2, '#5e3226'); }],
+  ['window', 'Window', 1, 'g', d => { d.fill('#8c4b3a'); d.rect(3, 3, 10, 9, '#4a3020'); d.rect(4, 4, 8, 7, '#8ec8f0'); d.vline(8, '#4a3020'); d.rect(4, 7, 8, 1, '#4a3020'); }],
+  ['stairsup', 'Stairs up', 0, 'g', d => { d.fill('#9a9a9a'); for (let y = 0; y < 16; y += 3) { d.hline(y, '#c4c4c4'); d.hline(y + 1, '#7a7a7a'); } }],
+  ['stairsdown', 'Stairs down', 0, 'g', d => { d.fill('#5a5a5a'); for (let y = 0; y < 16; y += 3) { d.hline(y + 2, '#2e2e2e'); d.hline(y, '#7a7a7a'); } }],
+  ['bridgeh', 'Bridge, east–west', 0, 'g', d => { d.fill('#9a6a3a'); for (let x = 0; x < 16; x += 4) d.vline(x, '#6e4a26'); d.hline(0, '#5a3a1e'); d.hline(15, '#5a3a1e'); }],
+  ['bridgev', 'Bridge, north–south', 0, 'g', d => { d.fill('#9a6a3a'); for (let y = 0; y < 16; y += 4) d.hline(y, '#6e4a26'); d.vline(0, '#5a3a1e'); d.vline(15, '#5a3a1e'); }],
+  ['cave', 'Cave mouth', 0, 'g', d => { d.fill('#8a6a48'); d.disc(8, 11, 6.5, '#1a1410'); d.rect(2, 11, 12, 5, '#1a1410'); }],
+  ['void', 'Void', 1, 'g', d => { d.fill('#000000'); }],
+  ['tree', 'Tree', 1, 'd', d => { d.rect(7, 11, 2, 5, '#6b4423'); d.disc(8, 7, 6.5, '#2f7a2f'); d.disc(6.5, 5.5, 3, '#3f9a3a'); d.noise(['#246024'], 0); }],
+  ['pine', 'Pine', 1, 'd', d => { d.rect(7, 13, 2, 3, '#6b4423'); for (let y = 1; y < 14; y++) { const w = Math.round(y * .55); d.rect(8 - w, y, w * 2, 1, y % 4 === 0 ? '#1e5a2e' : '#2a6e3a'); } }],
+  ['bush', 'Bush', 1, 'd', d => { d.disc(8, 10, 5, '#3a8a34'); d.disc(6, 8.5, 2.5, '#4ea446'); }],
+  ['rock', 'Rock', 1, 'd', d => { d.disc(8, 10, 5.5, '#7c7c80'); d.disc(6.5, 8.5, 2.5, '#9a9aa0'); d.hline(15, 'rgba(0,0,0,0)'); }],
+  ['pebbles', 'Pebbles', 0, 'd', d => { for (let i = 0; i < 5; i++) { const x = 1 + d.r() * 13 | 0, y = 1 + d.r() * 13 | 0; d.rect(x, y, 2, 1, '#8e8e92'); } }],
+  ['flowerpatch', 'Flowers', 0, 'd', d => { for (let i = 0; i < 6; i++) { const x = 1 + d.r() * 13 | 0, y = 1 + d.r() * 13 | 0, c = ['#e8d84a', '#e86a6a', '#f4f4f4'][d.r() * 3 | 0]; d.p(x, y, c); d.p(x, y + 1, '#3f7a33'); } }],
+  ['fence', 'Fence', 1, 'd', d => { d.rect(0, 6, 16, 2, '#a07040'); d.rect(0, 10, 16, 2, '#a07040'); d.rect(2, 4, 2, 10, '#7a5230'); d.rect(12, 4, 2, 10, '#7a5230'); }],
+  ['sign', 'Sign', 1, 'd', d => { d.rect(7, 9, 2, 7, '#6b4423'); d.rect(2, 3, 12, 7, '#a07040'); d.rect(4, 5, 8, 1, '#5a3a1e'); d.rect(4, 7, 6, 1, '#5a3a1e'); }],
+  ['chest', 'Chest', 1, 'd', d => { d.rect(2, 6, 12, 9, '#8a5a2a'); d.rect(2, 6, 12, 3, '#a8703a'); d.rect(2, 9, 12, 1, '#d8b04a'); d.rect(7, 8, 2, 3, '#e8d070'); }],
+  ['pot', 'Pot', 1, 'd', d => { d.disc(8, 10, 5, '#b06a3a'); d.rect(5, 3, 6, 3, '#8e5228'); d.disc(6.5, 9, 1.5, '#c88454'); }],
+  ['barrel', 'Barrel', 1, 'd', d => { d.rect(4, 3, 8, 12, '#9a6a3a'); d.rect(4, 5, 8, 1, '#4a4a4a'); d.rect(4, 12, 8, 1, '#4a4a4a'); d.vline(4, '#7a5028'); }],
+  ['torch', 'Torch', 0, 'd', d => { d.rect(7, 8, 2, 6, '#6b4423'); d.disc(8, 6, 2.5, '#f0a020'); d.disc(8, 6.5, 1.3, '#fff0a0'); }],
+  ['table', 'Table', 1, 'd', d => { d.rect(1, 4, 14, 7, '#a8703a'); d.rect(1, 10, 14, 1, '#7a5028'); d.rect(2, 11, 2, 4, '#7a5028'); d.rect(12, 11, 2, 4, '#7a5028'); }],
+  ['bed', 'Bed', 1, 'd', d => { d.rect(2, 1, 12, 14, '#7a5028'); d.rect(3, 2, 10, 12, '#e8e0d0'); d.rect(3, 6, 10, 8, '#5a7ac0'); d.rect(4, 3, 8, 2, '#ffffff'); }],
+  ['well', 'Well', 1, 'd', d => { d.disc(8, 9, 6, '#7c7c80'); d.disc(8, 9, 3.5, '#1e3a5e'); d.rect(2, 1, 1, 8, '#6b4423'); d.rect(13, 1, 1, 8, '#6b4423'); d.rect(2, 1, 12, 1, '#6b4423'); }],
+  ['savecrystal', 'Save crystal', 1, 'd', d => { for (let y = 1; y < 15; y++) { const w = Math.round(4 - Math.abs(y - 7) * .55); if (w > 0) d.rect(8 - w, y, w * 2, 1, y < 7 ? '#8ae0f0' : '#4ab0d0'); } d.p(7, 4, '#ffffff'); }],
+  ['treetop', 'Tree canopy (over)', 0, 'o', d => { d.disc(8, 8, 7.5, '#2f7a2f'); d.disc(6, 6, 3.5, '#3f9a3a'); }],
+  ['roofedge', 'Roof edge (over)', 0, 'o', d => { d.rect(0, 0, 16, 10, '#b5452f'); for (let y = 1; y < 10; y += 3) d.hline(y, '#8e3322'); d.hline(10, '#6e2418'); }],
+  ['arch', 'Archway (over)', 0, 'o', d => { d.rect(0, 0, 16, 5, '#6d6d75'); d.rect(0, 0, 3, 16, '#6d6d75'); d.rect(13, 0, 3, 16, '#6d6d75'); d.hline(5, '#4a4a52'); }],
+  ['shade', 'Shadow (over)', 0, 'o', d => { d.fill('rgba(0,0,0,.35)'); }]
+];
+const PROTO_BY = new Map(PROTO.map(t => [t[0], t]));
+
+/* ================= State ================= */
+const KINDS = [['field', 'Field / overworld area'], ['town', 'Town'], ['interior', 'Interior'], ['dungeon', 'Dungeon'], ['battle', 'Great battle'], ['world', 'World map']];
+const OTYPES = [ /* [type, label, colour, letter, default props] */
+  ['spawn', 'Start', '#2e7dd7', 'S', {}], ['npc', 'NPC', '#e0a020', 'N', {dialogue:'', sprite:'', move:'still'}], ['exit', 'Exit', '#8a4fd0', 'X', {to:'', tx:'', ty:'', dir:''}],
+  ['chest', 'Chest', '#b07030', 'C', {item:'', qty:'1', opened:'no'}], ['sign', 'Sign', '#7a6a52', 'T', {text:''}], ['event', 'Event', '#d04f8a', 'E', {trigger:'touch', script:''}],
+  ['enemy', 'Enemy', '#c0392b', '!', {troop:'', respawn:'no'}], ['save', 'Save', '#2aa8b8', '+', {}], ['unit', 'Unit', '#3a9a4a', 'U', {team:'ally', class:'', level:'1', ai:''}]];
+const OT = new Map(OTYPES.map(o => [o[0], o]));
+const LAYERS = [['ground', 'Ground', 'tiles'], ['detail', 'Detail', 'tiles'], ['overhead', 'Overhead', 'tiles'], ['collision', 'Collision', 'col'], ['zones', 'Zones', 'zone'], ['objects', 'Objects', 'obj']];
+const ZCOLS = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#1abc9c', '#e67e22', '#34495e', '#ff6fb5', '#a3cb38'];
+/* legend characters: printable ASCII except space, then Latin and Greek letters (all one UTF-16 unit) */
+const CHARSET = (() => { let s = ''; for (let c = 33; c < 127; c++) s += String.fromCharCode(c); for (let c = 0xC0; c < 0x250; c++) if (c !== 0xD7 && c !== 0xF7) s += String.fromCharCode(c); for (let c = 0x391; c < 0x3CA; c++) s += String.fromCharCode(c); return s; })();
+const ZCHARS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+
+const S = {db:null, assets:null, maps:new Map(), tilesets:new Map(), mapId:null, m:null, base:0, dirty:false, saving:false, saveT:0, lastSaved:0,
+  tool:'brush', layer:'ground', ts:'proto', tile:'proto:grass', bsize:1, col:1, zone:null, otype:'npc', sel:null,
+  vis:{ground:true, detail:true, overhead:true, collision:false, zones:true, objects:true}, grid:true, dim:false,
+  view:{x:80, y:70, z:1}, undo:[], redo:[], pend:null, remote:null};
+
+/* ================= Tile images ================= */
+const TC = new Map(); /* tile ref -> {cv (16 px or sheet tile), solid, name} */
+function protoTile(key) { const t = PROTO_BY.get(key); if (!t) return null; const c = document.createElement('canvas'); c.width = c.height = 16; const g = c.getContext('2d');
+  t[4](pen(g, rng(hashStr(key)))); return {cv:c, solid:!!t[2], name:t[1]}; }
+function tileOf(ref) { let t = TC.get(ref); if (t !== undefined) return t; t = null; const i = ref.indexOf(':'), ts = ref.slice(0, i), k = ref.slice(i + 1);
+  if (ts === 'proto') t = protoTile(k); else { const set = S.tilesets.get(ts); if (set && !set.img) loadTilesetImage(set); if (set && set.img) { const n = +k, T = set.tile, cols = set.cols; if (n >= 0 && n < set.count) { const c = document.createElement('canvas'); c.width = c.height = T; c.getContext('2d').drawImage(set.img, (n % cols) * T, (n / cols | 0) * T, T, T, 0, 0, T, T); t = {cv:c, solid:(set.solid || []).includes(n), name:(set.names && set.names[n]) || ts + ' #' + n}; } } else return null; }
+  TC.set(ref, t); return t; }
+function loadTilesetImage(set) { if (!set.asset || set.img || set.loading) return; set.loading = true; const im = new Image();
+  im.onload = () => { set.img = im; set.cols = Math.max(1, Math.floor(im.naturalWidth / set.tile)); set.count = set.cols * Math.floor(im.naturalHeight / set.tile); for (const k of [...TC.keys()]) if (k.startsWith(set.id + ':')) TC.delete(k); paletteUI(); draw(); };
+  im.onerror = () => { set.loading = false; }; im.src = '/_blob/' + set.asset; }
+
+/* ================= Map model: decode / encode ================= */
+/* memory: tile layers are Uint16Array of palette indices (0 = empty); PAL[i] is a tile ref. collision: 0 from tiles, 1 blocked, 2 walkable. zones: 0 none, else index+1 into zone chars */
+let PAL = [''], PALI = new Map();
+const palIdx = ref => { if (!ref) return 0; let i = PALI.get(ref); if (i === undefined) { i = PAL.length; PAL.push(ref); PALI.set(ref, i); } return i; };
+function decode(d) {
+  const w = clamp(d.w | 0, 1, 256), h = clamp(d.h | 0, 1, 256), m = {id:d.id, name:String(d.name || ''), kind:KINDS.some(k => k[0] === d.kind) ? d.kind : 'field', w, h, tile:[16, 24, 32, 48, 64].includes(+d.tile) ? +d.tile : 32,
+    props:d.props && typeof d.props === 'object' ? {...d.props} : {}, atlas:d.atlas && typeof d.atlas === 'object' ? {...d.atlas} : {}, ref:d.ref && typeof d.ref === 'object' ? {...d.ref} : null,
+    zoneDefs:{}, objects:[], warn:0};
+  const leg = d.legend && typeof d.legend === 'object' ? d.legend : {};
+  for (const L of ['ground', 'detail', 'overhead']) { const a = new Uint16Array(w * h), rows = Array.isArray(d[L]) ? d[L] : [];
+    for (let y = 0; y < h; y++) { const r = typeof rows[y] === 'string' ? rows[y] : ''; for (let x = 0; x < w && x < r.length; x++) { const ch = r[x]; if (ch === ' ') continue; const ref = leg[ch]; if (typeof ref === 'string' && ref.includes(':')) a[y * w + x] = palIdx(ref); else m.warn++; } }
+    m[L] = a; }
+  const col = new Uint8Array(w * h), crow = Array.isArray(d.collision) ? d.collision : [];
+  for (let y = 0; y < h; y++) { const r = typeof crow[y] === 'string' ? crow[y] : ''; for (let x = 0; x < w && x < r.length; x++) col[y * w + x] = r[x] === '#' ? 1 : r[x] === '.' ? 2 : 0; }
+  m.collision = col;
+  const zd = d.zoneDefs && typeof d.zoneDefs === 'object' ? d.zoneDefs : {}; let zi = 0;
+  for (const [ch, z] of Object.entries(zd)) { if (ch.length !== 1 || ch === ' ' || !z || typeof z !== 'object') continue;
+    m.zoneDefs[ch] = {name:String(z.name || 'Zone ' + ch), kind:['encounter', 'deploy-ally', 'deploy-enemy', 'trigger', 'area'].includes(z.kind) ? z.kind : 'encounter', color:/^#[0-9a-f]{6}$/i.test(z.color) ? z.color : ZCOLS[zi % ZCOLS.length],
+      rate:z.rate === '' || z.rate == null || !Number.isFinite(+z.rate) ? '' : +z.rate, table:Array.isArray(z.table) ? z.table.filter(e => e && typeof e === 'object').map(e => ({enemy:String(e.enemy || ''), weight:Number.isFinite(+e.weight) ? +e.weight : 1})) : [], notes:String(z.notes || '')}; zi++; }
+  const zarr = new Uint8Array(w * h), zrow = Array.isArray(d.zones) ? d.zones : [], zk = Object.keys(m.zoneDefs);
+  for (let y = 0; y < h; y++) { const r = typeof zrow[y] === 'string' ? zrow[y] : ''; for (let x = 0; x < w && x < r.length; x++) { const k = zk.indexOf(r[x]); if (k >= 0) zarr[y * w + x] = k + 1; } }
+  m.zones = zarr; m.zkeys = zk;
+  if (Array.isArray(d.objects)) for (const o of d.objects) { if (!o || typeof o !== 'object' || !OT.has(o.type)) continue;
+    m.objects.push({id:String(o.id || oid()), type:o.type, x:clamp(Math.round(+o.x || 0), 0, w - 1), y:clamp(Math.round(+o.y || 0), 0, h - 1), w:clamp(Math.round(+o.w || 1), 1, w), h:clamp(Math.round(+o.h || 1), 1, h), name:String(o.name || ''),
+      props:o.props && typeof o.props === 'object' ? Object.fromEntries(Object.entries(o.props).map(([k, v]) => [String(k), typeof v === 'string' ? v : JSON.stringify(v)])) : {}}); }
+  return m; }
+function encode(m) {
+  const used = new Set(); for (const L of ['ground', 'detail', 'overhead']) for (const v of m[L]) if (v) used.add(v);
+  const old = (S.remote && S.remote.legend) || {}, legend = {}, charOf = new Map(), taken = new Set();
+  for (const [ch, ref] of Object.entries(old)) { const i = PALI.get(ref); if (i !== undefined && used.has(i) && !charOf.has(i)) { charOf.set(i, ch); legend[ch] = ref; taken.add(ch); } }
+  let ci = 0; for (const i of used) if (!charOf.has(i)) { /* a readable letter when one is free: g grass, w water, t tree… */
+    const key = PAL[i].slice(PAL[i].indexOf(':') + 1).replace(/[^a-z]/gi, ''), want = [...new Set([...(key[0] || '').toLowerCase() + (key[0] || '').toUpperCase() + key.toLowerCase() + key.toUpperCase()])];
+    let ch = want.find(c => !taken.has(c)); if (!ch) { while (CHARSET[ci] && (taken.has(CHARSET[ci]) || CHARSET[ci] === '#' || CHARSET[ci] === '.')) ci++; ch = CHARSET[ci++]; }
+    if (!ch) throw new Error('too many different tiles on one map'); charOf.set(i, ch); legend[ch] = PAL[i]; taken.add(ch); }
+  const rows = (a, f) => { const out = []; for (let y = 0; y < m.h; y++) { let s = ''; for (let x = 0; x < m.w; x++) s += f(a[y * m.w + x]); out.push(s); } return out; };
+  const d = {id:m.id, name:m.name, kind:m.kind, w:m.w, h:m.h, tile:m.tile, legend};
+  for (const L of ['ground', 'detail', 'overhead']) d[L] = rows(m[L], v => v ? charOf.get(v) : ' ');
+  d.collision = rows(m.collision, v => v === 1 ? '#' : v === 2 ? '.' : ' ');
+  d.zoneDefs = {}; for (const k of m.zkeys) if (m.zoneDefs[k]) d.zoneDefs[k] = m.zoneDefs[k];
+  d.zones = rows(m.zones, v => v ? m.zkeys[v - 1] : ' ');
+  d.objects = m.objects.map(o => ({id:o.id, type:o.type, x:o.x, y:o.y, w:o.w, h:o.h, name:o.name, props:o.props}));
+  d.props = m.props; d.atlas = m.atlas; d.ref = m.ref; return d; }
+const oid = () => 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const newId = () => 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const solidAt = (m, i) => { const c = m.collision[i]; if (c) return c === 1; for (const L of ['ground', 'detail']) { const v = m[L][i]; if (v) { const t = tileOf(PAL[v]); if (t && t.solid) return true; } } return false; };
+
+/* ================= Canvas, view ================= */
+const cv = $('cv'), ctx = cv.getContext('2d'); let dpr = 1, raf = 0, refImg = null, refImgId = '';
+function resize() { dpr = window.devicePixelRatio || 1; cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); draw(); }
+const draw = () => { if (!raf) raf = requestAnimationFrame(paint); };
+const tpx = () => S.m ? S.m.tile * S.view.z : 32;
+const toTile = (sx, sy) => ({x:Math.floor((sx - S.view.x) / tpx()), y:Math.floor((sy - S.view.y) / tpx())});
+function fit() { if (!S.m) return; const side = innerWidth > 900 ? 336 : 12, W = innerWidth - 76 - side, H = innerHeight - 140;
+  const z = clamp(Math.min(W / (S.m.w * S.m.tile), H / (S.m.h * S.m.tile)), .05, 8); S.view.z = z; S.view.x = 76 + (W - S.m.w * S.m.tile * z) / 2; S.view.y = 70 + (H - S.m.h * S.m.tile * z) / 2; zoomUI(); draw(); }
+function zoomAt(sx, sy, nz) { nz = clamp(nz, .05, 12); const v = S.view, wx = (sx - v.x) / v.z, wy = (sy - v.y) / v.z; v.z = nz; v.x = sx - wx * nz; v.y = sy - wy * nz; zoomUI(); draw(); }
+const zoomUI = () => { $('zLbl').textContent = Math.round(S.view.z * 100) + '%'; };
+function paint() { raf = 0; const W = innerWidth, H = innerHeight; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  $('empty').hidden = !!S.m; if (!S.m) return;
+  const m = S.m, T = tpx(), v = S.view, x0 = Math.max(0, Math.floor(-v.x / T)), y0 = Math.max(0, Math.floor(-v.y / T)), x1 = Math.min(m.w, Math.ceil((W - v.x) / T)), y1 = Math.min(m.h, Math.ceil((H - v.y) / T));
+  ctx.fillStyle = '#1a1d1e'; ctx.fillRect(v.x, v.y, m.w * T, m.h * T);
+  ctx.imageSmoothingEnabled = false;
+  const ref = m.ref; if (ref && ref.asset && ref.show !== false && !ref.top) drawRef(ref);
+  const editing = LAYERS.find(l => l[0] === S.layer)[2] === 'tiles' ? S.layer : null;
+  for (const L of ['ground', 'detail', 'overhead']) { if (!S.vis[L]) continue; const a = m[L]; ctx.globalAlpha = S.dim && editing && L !== editing ? .35 : 1;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const p = a[y * m.w + x]; if (!p) continue; const t = tileOf(PAL[p]); if (t) ctx.drawImage(t.cv, v.x + x * T, v.y + y * T, T + .5, T + .5); else { ctx.fillStyle = '#555c5e'; ctx.fillRect(v.x + x * T, v.y + y * T, T, T); } } }
+  ctx.globalAlpha = 1;
+  if (ref && ref.asset && ref.show !== false && ref.top) drawRef(ref);
+  if (S.vis.collision) { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = y * m.w + x, c = m.collision[i];
+      if (solidAt(m, i)) { ctx.fillStyle = c === 1 ? 'rgba(220,40,40,.55)' : 'rgba(220,40,40,.3)'; ctx.fillRect(v.x + x * T, v.y + y * T, T, T); }
+      if (c && T >= 10) { ctx.strokeStyle = c === 1 ? 'rgba(255,255,255,.8)' : 'rgba(60,220,120,.95)'; ctx.lineWidth = Math.max(1, T / 14); const px = v.x + x * T, py = v.y + y * T, k = T * .28;
+        ctx.beginPath(); if (c === 1) { ctx.moveTo(px + k, py + k); ctx.lineTo(px + T - k, py + T - k); ctx.moveTo(px + T - k, py + k); ctx.lineTo(px + k, py + T - k); } else ctx.arc(px + T / 2, py + T / 2, T * .22, 0, 7); ctx.stroke(); } } }
+  if (S.vis.zones) { for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const z = m.zones[y * m.w + x]; if (!z) continue; const zd = m.zoneDefs[m.zkeys[z - 1]]; if (!zd) continue;
+      ctx.globalAlpha = S.layer === 'zones' ? .45 : .25; ctx.fillStyle = zd.color; ctx.fillRect(v.x + x * T, v.y + y * T, T, T); }
+    ctx.globalAlpha = 1; }
+  if (S.grid && T >= 6) { ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.beginPath();
+    for (let x = x0; x <= x1; x++) { const X = Math.round(v.x + x * T) + .5; ctx.moveTo(X, v.y + y0 * T); ctx.lineTo(X, v.y + y1 * T); }
+    for (let y = y0; y <= y1; y++) { const Y = Math.round(v.y + y * T) + .5; ctx.moveTo(v.x + x0 * T, Y); ctx.lineTo(v.x + x1 * T, Y); } ctx.stroke(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1.5; ctx.strokeRect(v.x, v.y, m.w * T, m.h * T);
+  if (S.vis.objects) for (const o of m.objects) { const ot = OT.get(o.type), px = v.x + o.x * T, py = v.y + o.y * T, ww = o.w * T, hh = o.h * T, sel = S.sel === o.id;
+    ctx.fillStyle = ot[2] + (o.w * o.h > 1 ? '55' : 'dd'); ctx.strokeStyle = sel ? '#ffffff' : ot[2]; ctx.lineWidth = sel ? 3 : 1.5;
+    const r = Math.min(ww, hh) * .18; ctx.beginPath(); ctx.roundRect(px + 2, py + 2, ww - 4, hh - 4, r); ctx.fill(); ctx.stroke();
+    if (T >= 12) { ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.round(Math.min(T * .55, 22))}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ot[3], px + T / 2, py + T / 2 + 1); }
+    if (o.name && T >= 18) { ctx.font = `600 ${Math.round(clamp(T * .34, 11, 14))}px system-ui,sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; const tw = ctx.measureText(o.name).width;
+      ctx.fillStyle = 'rgba(0,0,0,.65)'; ctx.fillRect(px, py + hh + 1, tw + 8, 18); ctx.fillStyle = '#fff'; ctx.fillText(o.name, px + 4, py + hh + 3); } }
+  const h = S.hover, rc = S.rectDrag; ctx.strokeStyle = '#ffe14d'; ctx.lineWidth = 2;
+  if (rc) { const ax = Math.min(rc.a.x, rc.b.x), ay = Math.min(rc.a.y, rc.b.y), bx = Math.max(rc.a.x, rc.b.x), by = Math.max(rc.a.y, rc.b.y); ctx.strokeRect(v.x + ax * T, v.y + ay * T, (bx - ax + 1) * T, (by - ay + 1) * T); }
+  else if (h && S.tool !== 'pan' && h.x >= 0 && h.y >= 0 && h.x < m.w && h.y < m.h) { const n = ['brush', 'erase'].includes(S.tool) && S.layer !== 'objects' ? S.bsize : 1, o = Math.floor((n - 1) / 2); ctx.strokeRect(v.x + (h.x - o) * T, v.y + (h.y - o) * T, n * T, n * T); } }
+function drawRef(ref) { if (refImgId !== ref.asset) { refImgId = ref.asset; refImg = null; const im = new Image(); im.onload = () => { if (refImgId === ref.asset) { refImg = im; draw(); } }; im.src = '/_blob/' + ref.asset; }
+  if (!refImg) return; const T = tpx(), v = S.view, m = S.m; ctx.globalAlpha = clamp(ref.opacity ?? .5, .05, 1); ctx.imageSmoothingEnabled = true;
+  const sx = +ref.sx || 0, sy = +ref.sy || 0, sw = +ref.sw || refImg.naturalWidth, sh = +ref.sh || refImg.naturalHeight;
+  ctx.drawImage(refImg, sx, sy, sw, sh, v.x + (+ref.x || 0) * T, v.y + (+ref.y || 0) * T, (+ref.w || m.w) * T, (+ref.h || m.h) * T); ctx.globalAlpha = 1; ctx.imageSmoothingEnabled = false; }
+
+/* ================= Editing ================= */
+function histPush(e) { S.undo.push(e); if (S.undo.length > 200) S.undo.shift(); S.redo.length = 0; histUI(); changed(); }
+function histUI() { $('undo').disabled = !S.undo.length; $('redo').disabled = !S.redo.length; }
+function applyCells(e, back) { const m = S.m; for (const [L, i, a, b] of e.cells) m[L][i] = back ? a : b; }
+function undo(redo) { const from = redo ? S.redo : S.undo, to = redo ? S.undo : S.redo, e = from.pop(); if (!e || !S.m) return;
+  if (e.cells) applyCells(e, !redo); if (e.objs) { S.m.objects = JSON.parse(redo ? e.objs[1] : e.objs[0]); if (!S.m.objects.some(o => o.id === S.sel)) S.sel = null; objUI(); }
+  if (e.meta) { const s = JSON.parse(redo ? e.meta[1] : e.meta[0]); restoreMeta(s); }
+  to.push(e); histUI(); changed(); draw(); }
+const metaSnap = () => { const m = S.m; return JSON.stringify({w:m.w, h:m.h, zoneDefs:m.zoneDefs, zkeys:m.zkeys, layers:['ground', 'detail', 'overhead', 'collision', 'zones'].map(L => Array.from(m[L])), objects:m.objects}); };
+function restoreMeta(s) { const m = S.m; m.w = s.w; m.h = s.h; m.zoneDefs = s.zoneDefs; m.zkeys = s.zkeys; ['ground', 'detail', 'overhead', 'collision', 'zones'].forEach((L, k) => { m[L] = new (L === 'collision' || L === 'zones' ? Uint8Array : Uint16Array)(s.layers[k]); }); m.objects = s.objects; zoneUI(); objUI(); mapUI(); }
+function withMeta(fn) { const a = metaSnap(); fn(); histPush({meta:[a, metaSnap()]}); }
+function valueFor(erase) { const L = S.layer; if (L === 'collision') return erase ? 0 : S.col; if (L === 'zones') return erase || !S.zone ? 0 : S.m.zkeys.indexOf(S.zone) + 1; return erase ? 0 : palIdx(S.tile); }
+function setCell(L, x, y, val) { const m = S.m; if (x < 0 || y < 0 || x >= m.w || y >= m.h) return; const i = y * m.w + x, a = m[L][i]; if (a === val) return;
+  if (!S.pend.seen.has(L + i)) { S.pend.seen.add(L + i); S.pend.cells.push([L, i, a, val]); } else { const c = S.pend.cells.find(c => c[0] === L && c[1] === i); c[3] = val; } m[L][i] = val; }
+function stamp(x, y, val) { const n = S.bsize, o = Math.floor((n - 1) / 2); for (let dy = 0; dy < n; dy++) for (let dx = 0; dx < n; dx++) setCell(S.layer, x - o + dx, y - o + dy, val); }
+function line(a, b, val) { let x = a.x, y = a.y; const dx = Math.abs(b.x - x), dy = -Math.abs(b.y - y), sx = x < b.x ? 1 : -1, sy = y < b.y ? 1 : -1; let err = dx + dy;
+  for (;;) { stamp(x, y, val); if (x === b.x && y === b.y) break; const e2 = 2 * err; if (e2 >= dy) { err += dy; x += sx; } if (e2 <= dx) { err += dx; y += sy; } } }
+function flood(x, y, val) { const m = S.m, a = m[S.layer], w = m.w, h = m.h; if (x < 0 || y < 0 || x >= w || y >= h) return; const from = a[y * w + x]; if (from === val) return;
+  const st = [y * w + x], seen = new Uint8Array(w * h); while (st.length) { const i = st.pop(); if (seen[i] || a[i] !== from) continue; seen[i] = 1; setCell(S.layer, i % w, i / w | 0, val);
+    const cx = i % w; if (cx > 0) st.push(i - 1); if (cx < w - 1) st.push(i + 1); if (i >= w) st.push(i - w); if (i < w * (h - 1)) st.push(i + w); } }
+const isTileLayer = () => ['ground', 'detail', 'overhead'].includes(S.layer);
+function pick(x, y) { const m = S.m, i = y * m.w + x;
+  if (S.layer === 'zones') { const z = m.zones[i]; if (z) { S.zone = m.zkeys[z - 1]; zoneUI(); } return; }
+  if (S.layer === 'collision') { S.col = m.collision[i]; colUI(); return; }
+  for (const L of [S.layer, 'overhead', 'detail', 'ground']) { const v = m[L] && m[L][i]; if (v) { S.tile = PAL[v]; S.ts = S.tile.split(':')[0]; paletteUI(); tool(S.tool === 'pick' ? 'brush' : S.tool); return; } } }
+const objAt = (x, y) => { const os = S.m.objects; for (let k = os.length - 1; k >= 0; k--) { const o = os[k]; if (x >= o.x && y >= o.y && x < o.x + o.w && y < o.y + o.h) return o; } return null; };
+
+/* ================= Pointer input (mouse, pen, touch; two fingers move and zoom) ================= */
+const PTR = new Map(); let gesture = null, drag = null, space = false;
+cv.addEventListener('pointerdown', e => { if (!S.m) return; cv.setPointerCapture(e.pointerId); PTR.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (PTR.size === 2) { cancelStroke(); const [a, b] = [...PTR.values()]; gesture = {d:Math.hypot(a.x - b.x, a.y - b.y), cx:(a.x + b.x) / 2, cy:(a.y + b.y) / 2, z:S.view.z, vx:S.view.x, vy:S.view.y}; return; }
+  if (PTR.size > 2) return;
+  if (S.tool === 'pan' || space || e.button === 1 || e.button === 2) { drag = {pan:true, sx:e.clientX, sy:e.clientY, vx:S.view.x, vy:S.view.y}; return; }
+  const t = toTile(e.clientX, e.clientY), m = S.m, inside = t.x >= 0 && t.y >= 0 && t.x < m.w && t.y < m.h;
+  if (S.layer === 'objects' || S.tool === 'select') { objDown(t, inside, e); return; }
+  if (!inside && S.tool !== 'rect') return;
+  if (S.tool === 'pick') { pick(t.x, t.y); return; }
+  if (S.layer === 'zones' && !S.zone && S.tool !== 'erase') { toast('Make or choose a zone first (Zones tab)', true); tab('zones'); return; }
+  S.pend = {cells:[], seen:new Set()}; const er = S.tool === 'erase', val = valueFor(er);
+  if (S.tool === 'fill') { flood(t.x, t.y, val); endStroke(); return; }
+  if (S.tool === 'rect') { S.rectDrag = {a:t, b:t, val}; drag = {rect:true}; draw(); return; }
+  stamp(t.x, t.y, val); drag = {paint:true, last:t, val}; draw(); });
+cv.addEventListener('pointermove', e => { if (!S.m) return; if (PTR.has(e.pointerId)) PTR.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (gesture && PTR.size >= 2) { const [a, b] = [...PTR.values()], d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, g = gesture, nz = clamp(g.z * d / g.d, .05, 12);
+    const wx = (g.cx - g.vx) / g.z, wy = (g.cy - g.vy) / g.z; S.view.z = nz; S.view.x = cx - wx * nz; S.view.y = cy - wy * nz; zoomUI(); draw(); return; }
+  const t = toTile(e.clientX, e.clientY); S.hover = t; $('coord').textContent = t.x >= 0 && t.y >= 0 && t.x < S.m.w && t.y < S.m.h ? `x ${t.x}, y ${t.y}` : '';
+  if (!drag) { draw(); return; }
+  if (drag.pan) { S.view.x = drag.vx + e.clientX - drag.sx; S.view.y = drag.vy + e.clientY - drag.sy; draw(); return; }
+  if (drag.rect) { S.rectDrag.b = t; draw(); return; }
+  if (drag.paint) { if (t.x !== drag.last.x || t.y !== drag.last.y) { line(drag.last, t, drag.val); drag.last = t; draw(); } return; }
+  if (drag.obj) { const o = S.m.objects.find(q => q.id === drag.obj); if (o) { const nx = clamp(drag.ox + t.x - drag.t.x, 0, S.m.w - o.w), ny = clamp(drag.oy + t.y - drag.t.y, 0, S.m.h - o.h); if (nx !== o.x || ny !== o.y) { o.x = nx; o.y = ny; drag.moved = true; draw(); } } } });
+const up = e => { PTR.delete(e.pointerId); if (PTR.size < 2) gesture = null; if (!drag) return; const d = drag; drag = null;
+  if (d.rect && S.rectDrag) { const r = S.rectDrag, m = S.m; S.rectDrag = null; const ax = clamp(Math.min(r.a.x, r.b.x), 0, m.w - 1), ay = clamp(Math.min(r.a.y, r.b.y), 0, m.h - 1), bx = clamp(Math.max(r.a.x, r.b.x), 0, m.w - 1), by = clamp(Math.max(r.a.y, r.b.y), 0, m.h - 1);
+    for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) setCell(S.layer, x, y, r.val); endStroke(); }
+  else if (d.paint) endStroke();
+  else if (d.obj) { if (d.moved) histPush({objs:[d.before, JSON.stringify(S.m.objects)]}); objUI(); }
+  draw(); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { cancelStroke(); up(e); });
+cv.addEventListener('pointerleave', () => { S.hover = null; draw(); });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('wheel', e => { e.preventDefault(); /* pinch (ctrl) or a mouse wheel zooms; a trackpad's two-finger scroll moves the view */
+  const mouse = e.deltaMode !== 0 || (e.deltaX === 0 && Math.abs(e.deltaY) >= 50 && Number.isInteger(e.deltaY));
+  if (e.ctrlKey || e.metaKey || mouse) zoomAt(e.clientX, e.clientY, S.view.z * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015) * (e.deltaMode === 1 ? 30 : 1)));
+  else { S.view.x -= e.deltaX; S.view.y -= e.deltaY; draw(); } }, {passive:false});
+function endStroke() { const p = S.pend; S.pend = null; if (p && p.cells.length) histPush({cells:p.cells}); draw(); }
+function cancelStroke() { if (S.pend) { for (const [L, i, a] of S.pend.cells) S.m[L][i] = a; S.pend = null; } S.rectDrag = null; drag = null; draw(); }
+function objDown(t, inside, e) { const m = S.m, hit = inside ? objAt(t.x, t.y) : null;
+  if (S.tool === 'erase') { if (hit) { const b = JSON.stringify(m.objects); m.objects = m.objects.filter(o => o !== hit); if (S.sel === hit.id) S.sel = null; histPush({objs:[b, JSON.stringify(m.objects)]}); objUI(); draw(); } return; }
+  if (hit) { S.sel = hit.id; objUI(); tab('objects'); drag = {obj:hit.id, t, ox:hit.x, oy:hit.y, before:JSON.stringify(m.objects)}; draw(); return; }
+  if (S.tool === 'brush' && S.layer === 'objects' && inside) { const b = JSON.stringify(m.objects), ot = OT.get(S.otype);
+    const o = {id:oid(), type:S.otype, x:t.x, y:t.y, w:1, h:1, name:'', props:{...ot[4]}}; if (S.otype === 'spawn') m.objects = m.objects.filter(q => q.type !== 'spawn' || q.props.id);
+    m.objects.push(o); S.sel = o.id; histPush({objs:[b, JSON.stringify(m.objects)]}); objUI(); tab('objects'); draw(); return; }
+  S.sel = null; objUI(); draw(); }
+
+/* ================= Keyboard ================= */
+addEventListener('keydown', e => { if (e.target.matches('input,textarea,select')) return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); undo(e.shiftKey); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); undo(true); return; }
+  if (e.key === ' ') { e.preventDefault(); space = true; return; }
+  const tk = {b:'brush', r:'rect', f:'fill', e:'erase', i:'pick', v:'select', h:'pan'}[k]; if (tk && !e.ctrlKey && !e.metaKey) { tool(tk); return; }
+  if (/^[1-6]$/.test(e.key)) { setLayer(LAYERS[+e.key - 1][0]); return; }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel && S.m) { const b = JSON.stringify(S.m.objects); S.m.objects = S.m.objects.filter(o => o.id !== S.sel); S.sel = null; histPush({objs:[b, JSON.stringify(S.m.objects)]}); objUI(); draw(); } });
+addEventListener('keyup', e => { if (e.key === ' ') space = false; });
+
+/* ================= Panels ================= */
+function tool(t) { S.tool = t; document.querySelectorAll('#rack .tool').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t)); cv.style.cursor = t === 'pan' ? 'grab' : 'crosshair'; draw(); }
+document.querySelectorAll('#rack .tool').forEach(b => b.onclick = () => tool(b.dataset.tool));
+$('bsz').onclick = () => { S.bsize = S.bsize === 1 ? 2 : S.bsize === 2 ? 3 : S.bsize === 3 ? 5 : 1; $('bsz').textContent = S.bsize + '×' + S.bsize; };
+function tab(t) { document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t)); document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== 'p-' + t); $('side').classList.remove('shut'); }
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => tab(b.dataset.tab));
+$('sideTog').onclick = () => $('side').classList.toggle('shut');
+function setLayer(L) { S.layer = L; S.vis[L] = true; if (L === 'collision') S.vis.collision = true; layersUI(); draw(); }
+function layersUI() { const el = $('layerList'); el.innerHTML = '';
+  for (const [L, name] of LAYERS) { const r = document.createElement('div'); r.className = 'lay'; r.setAttribute('role', 'option'); r.setAttribute('aria-selected', S.layer === L); r.tabIndex = 0;
+    const s = document.createElement('span'); s.textContent = name; const hint = {ground:'floor, water, walls', detail:'trees, props, over the ground', overhead:'drawn above the player', collision:'where the player can walk', zones:'encounters, deployment', objects:'NPCs, exits, chests, units'}[L];
+    const sm = document.createElement('small'); sm.textContent = ' · ' + hint; s.append(sm);
+    const eye = document.createElement('button'); eye.className = 'eye'; eye.title = 'Show or hide'; eye.setAttribute('aria-pressed', S.vis[L]); eye.innerHTML = '<svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    eye.onclick = ev => { ev.stopPropagation(); S.vis[L] = !S.vis[L]; layersUI(); draw(); };
+    r.onclick = () => setLayer(L); r.onkeydown = ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); setLayer(L); } }; r.append(s, eye); el.append(r); }
+  $('colOpts').hidden = S.layer !== 'collision'; }
+function colUI() { document.querySelectorAll('#colSeg button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.c === S.col)); }
+document.querySelectorAll('#colSeg button').forEach(b => b.onclick = () => { S.col = +b.dataset.c; colUI(); });
+$('gridOn').onchange = e => { S.grid = e.target.checked; draw(); }; $('dimOn').onchange = e => { S.dim = e.target.checked; draw(); };
+/* tiles */
+function tilesetList() { return [{id:'proto', name:'Prototype (built in)'}, ...[...S.tilesets.values()].sort((a, b) => String(a.name).localeCompare(b.name))]; }
+function paletteUI() { const sel = $('tsSel'), list = tilesetList(); sel.innerHTML = ''; for (const t of list) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.name || t.id; sel.append(o); }
+  if (!list.some(t => t.id === S.ts)) S.ts = 'proto'; sel.value = S.ts;
+  const el = $('tiles'); el.innerHTML = ''; let refs = [];
+  if (S.ts === 'proto') refs = PROTO.map(t => 'proto:' + t[0]); else { const set = S.tilesets.get(S.ts); if (set) { loadTilesetImage(set); for (let n = 0; n < (set.count || 0); n++) refs.push(set.id + ':' + n); } }
+  for (const ref of refs) { const t = tileOf(ref); if (!t) continue; const b = document.createElement('button'); b.title = t.name; b.setAttribute('aria-pressed', ref === S.tile); if (t.solid) b.classList.add('solid');
+    const c = document.createElement('canvas'); c.width = c.height = t.cv.width; c.getContext('2d').drawImage(t.cv, 0, 0); b.append(c);
+    b.onclick = () => { if ($('solidMode').checked) { toggleSolid(ref); return; } S.tile = ref; if (ref.startsWith('proto:')) setLayer({g:'ground', d:'detail', o:'overhead'}[PROTO_BY.get(ref.slice(6))[3]]); else if (!isTileLayer()) setLayer('ground'); if (['erase', 'pick', 'select', 'pan'].includes(S.tool)) tool('brush'); paletteUI(); };
+    el.append(b); }
+  const t = tileOf(S.tile); $('tileInfo').textContent = t ? `${t.name}${t.solid ? ' · blocks movement' : ''}` : ''; }
+$('tsSel').onchange = e => { S.ts = e.target.value; paletteUI(); };
+async function toggleSolid(ref) { const [ts, k] = ref.split(':');
+  if (ts === 'proto') { toast('Built-in tiles keep their own setting: use the Collision layer to override one spot', true); return; }
+  const set = S.tilesets.get(ts); if (!set || !S.db) return; const n = +k, solid = new Set(set.solid || []); solid.has(n) ? solid.delete(n) : solid.add(n);
+  try { await S.db.doc('tilesets/' + ts).update({solid:[...solid].sort((a, b) => a - b)}); } catch (e) { toast("Couldn't save that tile setting", true); } }
+$('tsUpBtn').onclick = () => { if (!S.assets) { toast('Uploading needs the page opened in Claude by its owner or an editor', true); return; } $('tsFile').click(); };
+$('tsFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const tile = +$('tsTile').value, name = $('tsName').value.trim() || f.name.replace(/\.[^.]+$/, '');
+  try { toast('Uploading tileset…'); const up = await S.assets.upload(f, {type:f.type || 'image/png'}), id = 't' + Date.now().toString(36);
+    await S.db.doc('tilesets/' + id).set({id, name, asset:up.id, tile, solid:[], names:{}, savedAt:Date.now()}); S.ts = id; toast('Tileset added'); } catch (err) { toast("Couldn't upload: " + (err && err.message || err), true); } };
+/* zones */
+function zoneUI() { const el = $('zoneList'); el.innerHTML = ''; if (!S.m) return; const m = S.m;
+  if (!m.zkeys.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'No zones yet.'; el.append(p); }
+  for (const k of m.zkeys) { const z = m.zoneDefs[k], b = document.createElement('button'); b.className = 'zitem'; b.setAttribute('aria-pressed', S.zone === k);
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = z.color; const nm = document.createElement('b'); nm.textContent = z.name; const sm = document.createElement('small'); sm.textContent = z.kind;
+    b.append(sw, nm, sm); b.onclick = () => { S.zone = k; setLayer('zones'); if (['pick', 'select', 'pan'].includes(S.tool)) tool('brush'); zoneUI(); }; el.append(b); }
+  const insp = $('zoneInsp'), z = S.zone && m.zoneDefs[S.zone]; insp.hidden = !z; if (!z) return; insp.innerHTML = '';
+  const row = (label, input) => { const r = document.createElement('div'); r.className = 'row'; const l = document.createElement('label'); l.textContent = label; r.append(l, input); insp.append(r); return input; };
+  const set = (f, v, rebuild) => { const a = metaSnap(); z[f] = v; histPush({meta:[a, metaSnap()]}); if (rebuild) zoneUI(); draw(); };
+  const nm = document.createElement('input'); nm.value = z.name; nm.onchange = () => set('name', nm.value.trim() || 'Zone', true); row('Name', nm);
+  const kd = document.createElement('select'); for (const [v, t] of [['encounter', 'Random encounters'], ['deploy-ally', 'Deploy: allies'], ['deploy-enemy', 'Deploy: enemies'], ['trigger', 'Trigger area'], ['area', 'Named area']]) { const o = document.createElement('option'); o.value = v; o.textContent = t; kd.append(o); }
+  kd.value = z.kind; kd.onchange = () => set('kind', kd.value, true); row('Kind', kd);
+  const co = document.createElement('input'); co.type = 'color'; co.value = z.color; co.onchange = () => set('color', co.value, true); row('Colour', co);
+  if (z.kind === 'encounter') { const rt = document.createElement('input'); rt.type = 'number'; rt.min = 0; rt.max = 100; rt.placeholder = 'map default'; rt.value = z.rate; rt.onchange = () => set('rate', rt.value === '' ? '' : clamp(+rt.value, 0, 100)); row('Rate %', rt);
+    const h = document.createElement('h3'); h.textContent = 'Enemy groups (weight = how often)'; insp.append(h);
+    z.table.forEach((en, k) => { const r = document.createElement('div'); r.className = 'tbl'; const a = document.createElement('input'); a.value = en.enemy; a.placeholder = 'e.g. 2 slimes'; const w = document.createElement('input'); w.type = 'number'; w.min = 0; w.value = en.weight;
+      const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.title = 'Remove';
+      a.onchange = () => { const t = z.table.map(e => ({...e})); t[k].enemy = a.value; set('table', t); }; w.onchange = () => { const t = z.table.map(e => ({...e})); t[k].weight = +w.value || 0; set('table', t); };
+      x.onclick = () => set('table', z.table.filter((_, i) => i !== k), true); r.append(a, w, x); insp.append(r); });
+    const add = document.createElement('button'); add.className = 'btn'; add.textContent = '+ Enemy group'; add.onclick = () => set('table', [...z.table, {enemy:'', weight:1}], true); insp.append(add); }
+  const nt = document.createElement('textarea'); nt.value = z.notes; nt.placeholder = 'Notes'; nt.onchange = () => set('notes', nt.value); row('Notes', nt);
+  const del = document.createElement('button'); del.className = 'btn bad'; del.textContent = 'Delete zone'; del.style.marginTop = '8px';
+  del.onclick = () => withMeta(() => { const m = S.m, k = m.zkeys.indexOf(S.zone) + 1; for (let i = 0; i < m.zones.length; i++) { if (m.zones[i] === k) m.zones[i] = 0; else if (m.zones[i] > k) m.zones[i]--; } m.zkeys.splice(k - 1, 1); delete m.zoneDefs[S.zone]; S.zone = null; zoneUI(); draw(); });
+  insp.append(del); }
+$('zoneAdd').onclick = () => { if (!S.m) return; const m = S.m, ch = [...ZCHARS].find(c => !m.zoneDefs[c]); if (!ch) { toast('This map has the most zones it can hold', true); return; }
+  withMeta(() => { m.zoneDefs[ch] = {name:'Zone ' + (m.zkeys.length + 1), kind:S.m.kind === 'battle' ? 'deploy-ally' : 'encounter', color:ZCOLS[m.zkeys.length % ZCOLS.length], rate:'', table:[], notes:''}; m.zkeys.push(ch); });
+  S.zone = ch; setLayer('zones'); if (['pick', 'select', 'pan'].includes(S.tool)) tool('brush'); zoneUI(); };
+/* objects */
+function otypesUI() { const el = $('otypes'); el.innerHTML = ''; for (const [t, label, c] of OTYPES) { const b = document.createElement('button'); b.setAttribute('aria-pressed', S.otype === t); const i = document.createElement('i'); i.style.background = c; b.append(i, label);
+    b.onclick = () => { S.otype = t; setLayer('objects'); tool('brush'); otypesUI(); }; el.append(b); } }
+function objUI() { const el = $('objList'); el.innerHTML = ''; if (!S.m) return; const m = S.m;
+  if (!m.objects.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Nothing placed yet.'; el.append(p); }
+  for (const o of m.objects) { const ot = OT.get(o.type), b = document.createElement('button'); b.className = 'oitem'; b.setAttribute('aria-pressed', S.sel === o.id);
+    const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = ot[2]; const nm = document.createElement('b'); nm.textContent = o.name || ot[1]; const sm = document.createElement('small'); sm.textContent = `${ot[1]} · ${o.x}, ${o.y}`;
+    b.append(sw, nm, sm); b.onclick = () => { S.sel = o.id; const T = tpx(); S.view.x = (innerWidth - 312) / 2 - (o.x + .5) * T; S.view.y = innerHeight / 2 - (o.y + .5) * T; objUI(); draw(); }; el.append(b); }
+  const insp = $('objInsp'), o = m.objects.find(q => q.id === S.sel); insp.hidden = !o; if (!o) return; insp.innerHTML = '';
+  const commit = fn => { const b = JSON.stringify(m.objects); fn(); histPush({objs:[b, JSON.stringify(m.objects)]}); objUI(); draw(); };
+  const row = (label, input) => { const r = document.createElement('div'); r.className = 'row'; const l = document.createElement('label'); l.textContent = label; r.append(l, input); insp.append(r); return r; };
+  const h = document.createElement('h3'); h.textContent = OT.get(o.type)[1]; insp.append(h);
+  const nm = document.createElement('input'); nm.value = o.name; nm.placeholder = 'Name'; nm.onchange = () => commit(() => { o.name = nm.value.trim(); }); row('Name', nm);
+  const ty = document.createElement('select'); for (const [t, l] of OTYPES) { const op = document.createElement('option'); op.value = t; op.textContent = l; ty.append(op); } ty.value = o.type;
+  ty.onchange = () => commit(() => { o.type = ty.value; o.props = {...OT.get(o.type)[4], ...o.props}; }); row('Type', ty);
+  const num = (v, lo, hi, f) => { const i = document.createElement('input'); i.type = 'number'; i.min = lo; i.max = hi; i.value = v; i.onchange = () => commit(() => f(clamp(Math.round(+i.value || 0), lo, hi))); return i; };
+  const pr = row('Tile', num(o.x, 0, m.w - 1, v => { o.x = v; })); pr.append(num(o.y, 0, m.h - 1, v => { o.y = v; }));
+  const sr = row('Size', num(o.w, 1, m.w, v => { o.w = v; })); sr.append(num(o.h, 1, m.h, v => { o.h = v; }));
+  if (o.type === 'exit') { const sel = document.createElement('select'); const none = document.createElement('option'); none.value = ''; none.textContent = '(choose a map)'; sel.append(none);
+    for (const [id, s] of [...S.maps].sort((a, b) => String(a[1].name).localeCompare(b[1].name))) { const op = document.createElement('option'); op.value = id; op.textContent = s.name || 'Untitled'; sel.append(op); }
+    sel.value = o.props.to || ''; sel.onchange = () => commit(() => { o.props.to = sel.value; }); row('Leads to', sel);
+    if (o.props.to && S.maps.has(o.props.to)) { const go = document.createElement('button'); go.className = 'btn'; go.textContent = 'Open that map'; go.onclick = () => openMap(o.props.to); insp.append(go); } }
+  const ph = document.createElement('h3'); ph.textContent = 'Properties'; insp.append(ph);
+  for (const [k, v] of Object.entries(o.props)) { if (o.type === 'exit' && k === 'to') continue; const r = document.createElement('div'); r.className = 'tbl'; r.style.gridTemplateColumns = '84px minmax(0,1fr) 32px';
+    const kl = document.createElement('input'); kl.value = k; kl.onchange = () => commit(() => { const nk = kl.value.trim(); if (!nk || nk === k) return; const e = Object.entries(o.props).map(([a, b]) => a === k ? [nk, b] : [a, b]); o.props = Object.fromEntries(e); });
+    const vi = document.createElement('input'); vi.value = v; vi.onchange = () => commit(() => { o.props[k] = vi.value; });
+    const x = document.createElement('button'); x.className = 'x'; x.textContent = '×'; x.title = 'Remove'; x.onclick = () => commit(() => { delete o.props[k]; }); r.append(kl, vi, x); insp.append(r); }
+  const add = document.createElement('div'); add.className = 'btns';
+  const ab = document.createElement('button'); ab.className = 'btn'; ab.textContent = '+ Property'; ab.onclick = () => commit(() => { let n = 1; while (('key' + n) in o.props) n++; o.props['key' + n] = ''; });
+  const db = document.createElement('button'); db.className = 'btn bad'; db.textContent = 'Delete'; db.onclick = () => commit(() => { m.objects = m.objects.filter(q => q !== o); S.sel = null; });
+  add.append(ab, db); insp.append(add); }
+/* map tab */
+function fillKinds(sel) { sel.innerHTML = ''; for (const [v, t] of KINDS) { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.append(o); } }
+fillKinds($('mKind')); fillKinds($('nKind'));
+for (const t of PROTO.filter(t => t[3] === 'g')) { const o = document.createElement('option'); o.value = 'proto:' + t[0]; o.textContent = t[1]; $('nFill').append(o); } $('nFill').append(Object.assign(document.createElement('option'), {value:'', textContent:'Nothing'}));
+function mapUI() { const m = S.m, on = !!m; $('mapName').disabled = !on; document.querySelectorAll('#p-map input,#p-map select,#p-map textarea,#p-map button').forEach(e => e.disabled = !on); if (!on) { $('mapName').value = ''; return; }
+  if (document.activeElement !== $('mapName')) $('mapName').value = m.name; $('mKind').value = m.kind; $('mMusic').value = m.props.music || ''; $('mRate').value = m.props.encounterRate ?? '';
+  if (document.activeElement !== $('mNotes')) $('mNotes').value = m.props.notes || ''; $('mW').value = m.w; $('mH').value = m.h; $('mTile').value = m.tile; $('mAtlas').value = m.atlas.map || '';
+  const r = m.ref; $('refOpts').hidden = !r; $('refDel').disabled = !r; if (r) { $('refShow').checked = r.show !== false; $('refTop').checked = !!r.top; $('refOp').value = Math.round((r.opacity ?? .5) * 100); $('refX').value = r.x || 0; $('refY').value = r.y || 0; $('refW').value = r.w || m.w; $('refH').value = r.h || m.h; }
+  $('mId').textContent = 'Map id: ' + m.id; }
+const metaEdit = fn => { if (!S.m) return; withMeta(fn); mapUI(); draw(); };
+$('mapName').onchange = () => { if (S.m) { S.m.name = $('mapName').value.trim(); changed(); } };
+$('mapName').onkeydown = e => { if (e.key === 'Enter') e.target.blur(); };
+$('mKind').onchange = () => { S.m.kind = $('mKind').value; changed(); };
+$('mMusic').onchange = () => { S.m.props.music = $('mMusic').value.trim(); changed(); };
+$('mRate').onchange = () => { const v = $('mRate').value; if (v === '') delete S.m.props.encounterRate; else S.m.props.encounterRate = clamp(+v, 0, 100); changed(); };
+$('mNotes').onchange = () => { S.m.props.notes = $('mNotes').value; changed(); };
+$('mAtlas').onchange = () => { S.m.atlas.map = $('mAtlas').value.trim(); changed(); };
+$('mTile').onchange = () => { S.m.tile = +$('mTile').value; changed(); fit(); };
+$('mResize').onclick = () => { const m = S.m, nw = clamp(+$('mW').value | 0, 4, 256), nh = clamp(+$('mH').value | 0, 4, 256); if (nw === m.w && nh === m.h) return;
+  const c = $('mAnchor').value === 'c', ox = c ? Math.floor((nw - m.w) / 2) : 0, oy = c ? Math.floor((nh - m.h) / 2) : 0;
+  metaEdit(() => { for (const L of ['ground', 'detail', 'overhead', 'collision', 'zones']) { const a = m[L], b = new a.constructor(nw * nh); for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { const X = x + ox, Y = y + oy; if (X >= 0 && Y >= 0 && X < nw && Y < nh) b[Y * nw + X] = a[y * m.w + x]; } m[L] = b; }
+    m.objects = m.objects.map(o => ({...o, x:o.x + ox, y:o.y + oy})).filter(o => o.x >= 0 && o.y >= 0 && o.x < nw && o.y < nh).map(o => ({...o, w:Math.min(o.w, nw - o.x), h:Math.min(o.h, nh - o.y)})); m.w = nw; m.h = nh; }); objUI(); fit(); };
+const refEdit = fn => { if (!S.m || !S.m.ref) return; fn(S.m.ref); changed(); draw(); };
+$('refShow').onchange = e => refEdit(r => { r.show = e.target.checked; }); $('refTop').onchange = e => refEdit(r => { r.top = e.target.checked; });
+$('refOp').oninput = e => refEdit(r => { r.opacity = +e.target.value / 100; });
+for (const k of ['X', 'Y', 'W', 'H']) $('ref' + k).onchange = e => refEdit(r => { r[k.toLowerCase()] = +e.target.value || (k === 'W' ? S.m.w : k === 'H' ? S.m.h : 0); });
+$('refUpBtn').onclick = () => { if (!S.assets) { toast('Uploading needs the page opened in Claude by its owner or an editor', true); return; } $('refFile').click(); };
+$('refFile').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f || !S.m) return;
+  try { toast('Uploading image…'); const up = await S.assets.upload(f, {type:f.type || 'image/png'}); const old = S.m.ref && S.m.ref.asset; S.m.ref = {asset:up.id, x:0, y:0, w:S.m.w, h:S.m.h, opacity:.5, show:true, top:false}; changed(); mapUI(); draw();
+    toast('Reference image added'); if (old) S.assets.delete(old).catch(() => {}); } catch (err) { toast("Couldn't upload: " + (err && err.message || err), true); } };
+$('refDel').onclick = async () => { if (!S.m || !S.m.ref || !(await ask('Remove the reference image from this map?', 'Remove'))) return; const a = S.m.ref.asset; S.m.ref = null; changed(); mapUI(); draw(); if (a && S.assets) S.assets.delete(a).catch(() => {}); };
+$('mExport').onclick = async () => { if (!S.m) return; const blob = new Blob([JSON.stringify({...encode(S.m), savedAt:S.base}, null, 1)], {type:'application/json'}), name = (S.m.name || 'map').replace(/[^\w\- ]+/g, '').trim() + '.json';
+  const dl = typeof window.claude?.use === 'function' ? await window.claude.use('downloads').catch(() => null) : null;
+  try { if (dl) await dl.save({filename:name, data:blob}); else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); } } catch (e) { toast("Couldn't download here", true); } };
+$('mDup').onclick = async () => { if (!S.m || !S.db) return; await flush(); const d = encode(S.m), id = newId(); d.id = id; d.name = (S.m.name || 'Untitled') + ' copy'; d.ref = S.m.ref ? {...S.m.ref} : null;
+  try { await S.db.doc('maps/' + id).set({...d, savedAt:Date.now(), by:'app'}); openMap(id); toast('Duplicated'); } catch (e) { toast("Couldn't duplicate", true); } };
+$('mDel').onclick = async () => { if (!S.m || !S.db) return; if (!(await ask(`Delete \u201c${S.m.name || 'Untitled'}\u201d for everyone? This can\u2019t be undone.`, 'Delete'))) return;
+  const id = S.m.id, ref = S.m.ref; clearTimeout(S.saveT); S.dirty = false; try { await S.db.doc('maps/' + id).delete(); if (ref && ref.asset && S.assets) S.assets.delete(ref.asset).catch(() => {}); } catch (e) { toast("Couldn't delete", true); return; }
+  closeMap(); toast('Map deleted'); };
+/* maps modal */
+$('mapsBtn').onclick = () => { $('mapsModal').hidden = false; mapsUI(); };
+$('mapsClose').onclick = () => { $('mapsModal').hidden = true; };
+$('mapsModal').onclick = e => { if (e.target === $('mapsModal')) $('mapsModal').hidden = true; };
+function mapsUI() { const el = $('mapList'); el.innerHTML = ''; const list = [...S.maps.values()].sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  if (!S.db) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Maps are kept in the cloud: open this page in Claude to see them.'; el.append(p); return; }
+  if (!list.length) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = 'No maps yet. Make the first one above.'; el.append(p); }
+  for (const s of list) { const b = document.createElement('button'); b.className = 'mcard' + (s.id === S.mapId ? ' cur' : ''); const t = document.createElement('b'); t.textContent = s.name || 'Untitled';
+    const k = (KINDS.find(k => k[0] === s.kind) || KINDS[0])[1], sp = document.createElement('span'); sp.textContent = `${k} · ${s.w}×${s.h}${s.by === 'agent' ? ' · by Claude' : ''}`;
+    const sp2 = document.createElement('span'); sp2.textContent = s.savedAt ? 'Saved ' + new Date(s.savedAt).toLocaleString(undefined, {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+    b.append(t, sp, sp2); b.onclick = () => { openMap(s.id); $('mapsModal').hidden = true; }; el.append(b); } }
+$('newForm').onsubmit = async e => { e.preventDefault(); if (!S.db) { toast('Open this page in Claude to make maps', true); return; }
+  const w = clamp(+$('nW').value | 0, 4, 256), h = clamp(+$('nH').value | 0, 4, 256), id = newId(), fill = $('nFill').value;
+  const m = {id, name:$('nName').value.trim() || 'New map', kind:$('nKind').value, w, h, tile:+$('nTile').value, props:{}, atlas:{}, ref:null, zoneDefs:{}, zkeys:[], objects:[],
+    ground:new Uint16Array(w * h).fill(fill ? palIdx(fill) : 0), detail:new Uint16Array(w * h), overhead:new Uint16Array(w * h), collision:new Uint8Array(w * h), zones:new Uint8Array(w * h)};
+  $('nGo').disabled = true; const prevRemote = S.remote; S.remote = null;
+  try { const d = {...encode(m), savedAt:Date.now(), by:'app'}; await S.db.doc('maps/' + id).set(d); S.maps.set(id, summary(d)); openMap(id); $('mapsModal').hidden = true; $('nName').value = ''; }
+  catch (err) { S.remote = prevRemote; toast("Couldn't create the map: " + (err && err.message || err), true); } $('nGo').disabled = false; };
+
+/* ================= Cloud: load, autosave, live changes ================= */
+const summary = d => ({id:d.id, name:String(d.name || ''), kind:d.kind, w:d.w | 0, h:d.h | 0, savedAt:+d.savedAt || 0, by:d.by});
+function saveUI(s, t) { const l = $('saveSt'); l.dataset.s = s; l.textContent = t; }
+function changed() { if (!S.m) return; S.dirty = true; saveUI('dirty', 'Unsaved changes'); clearTimeout(S.saveT); S.saveT = setTimeout(flush, 1200); }
+async function flush() { clearTimeout(S.saveT); if (!S.m || !S.dirty || !S.db) return; if (S.saving) { S.saveT = setTimeout(flush, 600); return; } if (!$('banner').hidden) return;
+  S.saving = true; saveUI('sync', 'Saving…'); const id = S.m.id;
+  try { const d = encode(S.m), now = Math.max(Date.now(), S.base + 1); d.savedAt = now; d.by = 'app';
+    const size = JSON.stringify(d).length; if (size > 250000) throw new Error('this map is too big to save (' + Math.round(size / 1000) + ' KB of 250): make it smaller or split it');
+    S.dirty = false; S.lastSaved = now; await S.db.doc('maps/' + id).set(d); if (S.m && S.m.id === id) { S.base = now; S.remote = d; } S.maps.set(id, summary(d)); saveUI('ok', 'Saved');
+  } catch (e) { S.dirty = true; saveUI('err', 'Not saved'); toast(String(e && e.message || e), true); if (!(e && /too big/.test(e.message))) S.saveT = setTimeout(flush, 8000); }
+  S.saving = false; }
+addEventListener('beforeunload', e => { if (S.dirty) { flush(); e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
+let docUnsub = null;
+async function openMap(id) { if (id === S.mapId) return; await flush(); if (docUnsub) { docUnsub(); docUnsub = null; } $('banner').hidden = true;
+  S.mapId = id; S.m = null; S.undo.length = S.redo.length = 0; histUI(); S.sel = null; S.zone = null; saveUI('sync', 'Opening…'); try { localStorage.setItem('gmd.last', id); } catch (e) {}
+  let first = true; const timer = setTimeout(() => { if (first) saveUI('off', 'Can\u2019t reach the cloud'); }, 10000);
+  docUnsub = S.db.doc('maps/' + id).onSnapshot(snap => { if (S.mapId !== id) return; if (snap.metadata.hasPendingWrites) return;
+    if (!snap.exists) { if (!first) { toast('This map was deleted elsewhere', true); closeMap(); } else { clearTimeout(timer); toast('That map no longer exists', true); closeMap(); } return; }
+    const d = snap.data(), at = +d.savedAt || 0;
+    if (first) { first = false; clearTimeout(timer); load(d); fit(); saveUI('ok', 'Saved'); return; }
+    if (at === S.lastSaved || at <= S.base) return; /* my own save, or old */
+    if (!S.dirty) { const keepView = {...S.view}; load(d); S.view = keepView; draw(); toast(d.by === 'agent' ? 'Claude changed this map: updated' : 'Updated from another device'); return; }
+    S.pendRemote = d; $('bannerText').textContent = (d.by === 'agent' ? 'Claude' : 'Another device') + ' changed this map while you were editing.'; $('banner').hidden = false; clearTimeout(S.saveT); },
+    e => { clearTimeout(timer); saveUI('off', 'Can\u2019t reach the cloud'); });
+  mapsUI(); }
+function load(d) { PAL = ['']; PALI = new Map(); TC.forEach((v, k) => { if (!k.startsWith('proto:')) TC.delete(k); }); const m = decode(d); S.m = m; S.remote = d; S.base = +d.savedAt || 0; S.dirty = false;
+  if (S.zone && !m.zoneDefs[S.zone]) S.zone = null; if (S.sel && !m.objects.some(o => o.id === S.sel)) S.sel = null; S.undo.length = S.redo.length = 0; histUI();
+  if (m.warn) toast(`${m.warn} tiles use characters missing from the legend: left empty`, true);
+  mapUI(); zoneUI(); objUI(); layersUI(); paletteUI(); draw(); }
+function closeMap() { if (docUnsub) { docUnsub(); docUnsub = null; } S.mapId = null; S.m = null; S.dirty = false; S.base = 0; mapUI(); zoneUI(); objUI(); saveUI('ok', ''); draw(); try { localStorage.removeItem('gmd.last'); } catch (e) {} }
+$('bannerTheirs').onclick = () => { const d = S.pendRemote; $('banner').hidden = true; S.pendRemote = null; if (d) { const v = {...S.view}; load(d); S.view = v; draw(); } };
+$('bannerMine').onclick = () => { const d = S.pendRemote; $('banner').hidden = true; S.pendRemote = null; if (d) { S.base = +d.savedAt || S.base; S.remote = {...d, legend:(S.remote || {}).legend}; } S.dirty = true; flush(); };
+$('undo').onclick = () => undo(false); $('redo').onclick = () => undo(true);
+$('zIn').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, S.view.z * 1.25); $('zOut').onclick = () => zoomAt(innerWidth / 2, innerHeight / 2, S.view.z * .8); $('zFit').onclick = fit;
+let toastT = 0; function toast(t, err) { const e = $('toast'); e.textContent = t; e.classList.toggle('err', !!err); e.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => e.hidden = true, err ? 4500 : 2000); }
+function ask(text, ok) { return new Promise(res => { $('askText').textContent = text; $('askYes').textContent = ok; $('askModal').hidden = false; $('askNo').focus();
+  const done = v => { $('askModal').hidden = true; $('askYes').onclick = $('askNo').onclick = null; res(v); }; $('askYes').onclick = () => done(true); $('askNo').onclick = () => done(false); }); }
+async function writeCatalog() { /* for Claude: the built-in tiles, object types, map kinds and zone kinds, at meta/catalog */
+  const body = {version:1, tiles:PROTO.map(t => ({ref:'proto:' + t[0], name:t[1], solid:!!t[2], layer:{g:'ground', d:'detail', o:'overhead'}[t[3]]})), objects:OTYPES.map(o => ({type:o[0], label:o[1], props:o[4]})),
+    kinds:KINDS.map(k => k[0]), zoneKinds:['encounter', 'deploy-ally', 'deploy-enemy', 'trigger', 'area'], legendChars:CHARSET.length};
+  try { const ref = S.db.doc('meta/catalog'), cur = await ref.get(); if (!cur.exists || JSON.stringify(cur.data()) !== JSON.stringify(body)) await ref.set(body); } catch (e) {} }
+
+/* ================= Start ================= */
+addEventListener('resize', resize); resize(); tool('brush'); layersUI(); colUI(); otypesUI(); paletteUI(); mapUI(); zoneUI(); objUI();
+(async () => {
+  const use = typeof window.claude?.use === 'function' ? n => window.claude.use(n).catch(() => null) : async () => null;
+  const [db, assets] = await Promise.all([use('db'), use('assets')]); S.assets = assets;
+  if (!db) { saveUI('off', 'Open in Claude to load maps'); return; } S.db = db; saveUI('sync', 'Connecting…');
+  let firstList = true; const timer = setTimeout(() => { if (firstList) saveUI('off', 'Can\u2019t reach the cloud'); }, 10000);
+  db.collection('maps').onSnapshot(snap => { if (firstList && snap.metadata.fromCache) return; clearTimeout(timer);
+    S.maps.clear(); for (const d of snap.docs) { const x = d.data(); if (x && x.id === d.id) S.maps.set(d.id, summary(x)); }
+    if (!$('mapsModal').hidden) mapsUI(); if (S.sel) objUI();
+    if (firstList) { firstList = false; saveUI('ok', S.m ? 'Saved' : ''); writeCatalog(); let last = null; try { last = localStorage.getItem('gmd.last'); } catch (e) {}
+      const pickId = last && S.maps.has(last) ? last : [...S.maps.values()].sort((a, b) => b.savedAt - a.savedAt)[0]?.id; if (pickId) openMap(pickId); else { $('mapsModal').hidden = false; mapsUI(); } } },
+    e => { clearTimeout(timer); saveUI('off', 'Can\u2019t reach the cloud'); });
+  db.collection('tilesets').onSnapshot(snap => { const seen = new Set();
+    for (const d of snap.docs) { const x = d.data(); if (!x || x.id !== d.id || !x.asset) continue; seen.add(d.id); const old = S.tilesets.get(d.id), tile = [8, 12, 16, 24, 32, 48, 64].includes(+x.tile) ? +x.tile : 32;
+      const set = old && old.asset === x.asset && old.tile === tile ? old : {id:d.id, asset:x.asset, tile}; set.name = String(x.name || d.id); set.solid = Array.isArray(x.solid) ? x.solid.map(Number) : []; set.names = x.names && typeof x.names === 'object' ? x.names : {};
+      S.tilesets.set(d.id, set); for (const k of [...TC.keys()]) if (k.startsWith(d.id + ':')) TC.delete(k); }
+    for (const k of [...S.tilesets.keys()]) if (!seen.has(k)) S.tilesets.delete(k); paletteUI(); draw(); }, () => {});
+})();
+}
+</script>
+</body>
+</html>
