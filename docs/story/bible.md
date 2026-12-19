@@ -44,7 +44,7 @@ Status: phase 1 (concept and story), in progress. No names chosen yet.
 - His death opens the game. The cause is open (see Open questions).
 
 ### The aunt
-- The father's sister (assumed; confirm). As a girl, her family "sold" her in marriage to a much
+- The **father's sister**. As a girl, her family "sold" her in marriage to a much
   older count. She resents her family for using and abusing her.
 - She is now the count's **widow**. Whether she killed him is still undecided.
 - Her **son is a child**, and he is next in line after the protagonist.
@@ -88,6 +88,9 @@ In fact they fall into four groups:
 ## Religion
 
 - A **church of the sun god** is the main religious institution in the story. Details undefined.
+- **The sect of the inflamed god of progress.** A fanatical sect that worships the inflamed god
+  of progress. It is neutral in good-versus-evil terms. Its members believe technological
+  progress will bring an age of prosperity for its true believers. Background to come.
 
 ## Story outline
 
