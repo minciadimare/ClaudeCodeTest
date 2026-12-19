@@ -88,9 +88,35 @@ In fact they fall into four groups:
 ## Religion
 
 - A **church of the sun god** is the main religious institution in the story. Details undefined.
-- **The sect of the inflamed god of progress.** A fanatical sect that worships the inflamed god
-  of progress. It is neutral in good-versus-evil terms. Its members believe technological
-  progress will bring an age of prosperity for its true believers. Background to come.
+
+### The Faith of the Way ("those who pave the way")
+- A fanatical sect that worships the **inflamed god of progress**. It is neutral in
+  good-versus-evil terms. Its members believe technological progress will bring an age of
+  prosperity for its true believers.
+- Members call themselves **"those who pave the way"**, or **"pavers"**. The faith is called the
+  **Faith of the Way**.
+- **About 20 years old.** It was founded by a leader whose official title is **the Father**. He
+  built a large following quickly, so the sun church declared him a **heretic**.
+- Its rituals use **drugs to induce ecstasy**.
+- The Father had **7 apprentices**.
+
+**The burning (10 years before the game):**
+- During a congregation meeting, a group of villagers who followed the sun god broke into the
+  sect's main temple. They burnt it, and every cultist they could find.
+- 2 apprentices were away on missions and survived.
+- 5 apprentices were present. The Father and 4 of them burnt, with **hundreds of cultists**.
+- The Father managed to send away **one apprentice** (a woman), together with **a small child**.
+  The two watched the temple burn and heard the pavers screaming.
+
+**After the burning:**
+- The survivor rejoined the other 2 apprentices and the believers with them. Together they
+  rebuilt the faith from nothing, this time **militant and violent**, until nobody dared attack
+  them again.
+- The three lead the faith together and are called the **Revered Trinity**.
+- Each of the three trains a successor. The woman's successor is the **child she escaped with**
+  (probably a girl), who is now at least a teenager.
+- The child will have a significant role later, possibly as the protagonist's **main love
+  interest**. Not decided.
 
 ## Story outline
 
@@ -117,6 +143,10 @@ In fact they fall into four groups:
 - What ties the barony to the continental war?
 - What makes the setting distinctive beyond the steampunk look?
 - Names: characters, the barony, the continent, the god.
+- The paver child: her role in the story, her exact age, and how she meets the protagonist.
+- Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
+  know?
+- The other two members of the Revered Trinity, and their successors.
 
 ## Proposals (not yet accepted)
 
@@ -135,3 +165,8 @@ In fact they fall into four groups:
   can't, so the player cares about her before she joins the party.
 - **Production rule.** Cinematics feature only the fixed cast. Optional party members appear
   only in in-engine scenes. This keeps cutscene work from multiplying with every party variant.
+- **Pavers and the railway.** A faith that "paves the way" for progress and a barony fighting
+  over a railway route fit each other. The pavers could want the railway, back whoever routes
+  it their way, or see it as holy work.
+- **The poison.** The mother's poison could be one of the pavers' ritual drugs. That would tie
+  the sect into Act 1, and point suspicion at them even if someone else is the poisoner.
