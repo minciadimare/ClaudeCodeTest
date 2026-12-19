@@ -1,0 +1,134 @@
+# Story bible
+
+The single source of truth for the game's story and world. Agents building maps, scenes or
+dialogue read this first. It records only what the author has confirmed. Ideas that are not
+yet accepted sit under **Proposals**, and unanswered questions under **Open questions**.
+Do not treat a proposal as canon.
+
+Status: phase 1 (concept and story), in progress. No names chosen yet.
+
+## Pillars
+
+- **Genre:** JRPG look. Top-down exploration with menu-based turn combat (random encounters
+  and visible enemies). Tactical grid "great battles" for story set pieces. Cinematic-quality
+  cutscenes.
+- **Tone:** grim and dark, with sentimental and happy moments.
+- **Setting:** a steampunk continent; a Victorian-style noble society.
+- **Scale:** a continent. War, or several wars, is central, but develops after the opening.
+- **Length target:** about 40 hours. A player who rushes the story finishes in about 25 to 30;
+  a grinder can take about 80. Not fixed.
+- **Influences:** Warcraft, Final Fantasy, and Arcane (Netflix) for the visual style.
+- **Choices:** the party's make-up varies with the player's choices.
+
+## Characters
+
+### Protagonist
+- A boy of 14 or 15, heir to a barony. One fixed protagonist.
+- His father, the baron, has just died. He must defend his claim and his life against his aunt
+  and the vassals who have turned on him.
+- He comes of age at **16 or 17** (to be fixed). The aunt has to act before then.
+
+### Sister
+- 12 or 13. The protagonist must protect her.
+- Becomes a **party member**, but not at the start.
+- The aunt plans to marry her off, as the aunt herself was married off. This plan **triggers
+  the first war**.
+
+### Mother
+- About 40. Bedbound and apparently just sick. It is later discovered that she is being
+  **poisoned**.
+- She would have the right to be regent, but she is too sick to serve.
+- She is on the protagonist's side, but is often kept out of events to protect her.
+
+### Father (the late baron)
+- His death opens the game. The cause is open (see Open questions).
+
+### The aunt
+- The father's sister (assumed; confirm). As a girl, her family "sold" her in marriage to a much
+  older count. She resents her family for using and abusing her.
+- She is now the count's **widow**. Whether she killed him is still undecided.
+- Her **son is a child**, and he is next in line after the protagonist.
+- As a woman she has no legitimate claim of her own. She must take real control of the barony
+  before she can afford to kill the protagonist.
+- Because the mother is too sick, the aunt claims the **regency** herself. She moves into the
+  family mansion with her own people: maids, servants, guards, possibly a full militia.
+- The protagonist lacks the power to stop her.
+
+### The protagonist's allies at the start
+- **The butler.**
+- **The master-at-arms** of the mansion.
+- **The mother**, though she is kept out of danger.
+- **A young maid.** Not an adult. Her age is undecided: the protagonist's age, the sister's,
+  or in between.
+
+### The sun priestess
+- A priestess of the sun god whom the protagonist meets early on.
+- Depending on choices (undefined), she can become an **ally and party member**, and help him
+  secure his claim to the barony.
+
+## The vassals
+
+The protagonist does not know whom to trust, so at first he assumes they are all traitors.
+In fact they fall into four groups:
+
+1. **In league with the aunt.**
+2. **Grabbing power for themselves.**
+3. **Loyal.**
+4. **Planning to leave** for other masters. Not treacherous as such.
+
+## The barony
+
+- **Economy:** trade and commerce are central.
+  - A developed **seaport**, through which silks and spices arrive.
+  - **Iron mines** (tentative).
+  - A **railway** is being built. Whoever gets it routed through their land becomes immensely
+    rich.
+- **Locations so far:** the family mansion and the forest around it.
+
+## Religion
+
+- A **church of the sun god** is the main religious institution in the story. Details undefined.
+
+## Story outline
+
+### Act 1: the barony (opening)
+- Opens at the **father's funeral**. The protagonist feels the stares and hostility of the aunt
+  and the vassals.
+- The aunt moves into the family mansion, and the protagonist cannot stop her.
+- Set in the **mansion and the surrounding forest**. Mostly **investigation and exploration**.
+- Agreed: combat appears early (forest beasts, poachers, thugs). The investigation phase lasts
+  about 2 to 4 hours and ends with the **first great battle**.
+
+### Later
+- The aunt's plan to marry off the sister triggers the first war.
+- The barony's dispute grows into war(s) across the continent. Undefined.
+
+## Open questions
+
+- Was the father murdered? If so, by whom?
+- Did the aunt kill the count?
+- Who is poisoning the mother?
+- Age of majority: 16 or 17?
+- The maid's age.
+- Which choices win over the sun priestess? What is the church's role and power?
+- What ties the barony to the continental war?
+- What makes the setting distinctive beyond the steampunk look?
+- Names: characters, the barony, the continent, the god.
+
+## Proposals (not yet accepted)
+
+- **Why the mother is kept sick rather than dead.** Sick, she cannot be regent, so the aunt is.
+  Dead, the crown might appoint an outside guardian. So the poisoner wants her alive and useless.
+- **Why the aunt targets the children.** The late father arranged her marriage or profited
+  from it; for example, her dowry or the alliance paid for the port. Her revenge is to take
+  back what her sale bought.
+- **The aunt's takeover as gameplay.** She takes over concrete things one by one: the guard,
+  the treasury, the port authority, the mine foremen, the vassals' oaths. Act 1 becomes a race
+  to hold or win them back. Winning over undecided vassals decides who joins the party and who
+  fights in the great battles.
+- **Why the barony matters to the war.** Iron, a port and a railway are exactly what armies
+  need, which gives outside powers a reason to back the aunt.
+- **Sister before she joins.** She notices things the protagonist doesn't, or goes where he
+  can't, so the player cares about her before she joins the party.
+- **Production rule.** Cinematics feature only the fixed cast. Optional party members appear
+  only in in-engine scenes. This keeps cutscene work from multiplying with every party variant.
