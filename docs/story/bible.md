@@ -17,27 +17,43 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - **Scale:** a continent. War, or several wars, is central, but develops after the opening.
 - **Length target:** about 40 hours. A player who rushes the story finishes in about 25 to 30;
   a grinder can take about 80. Not fixed.
-- **Influences:** Warcraft, Final Fantasy, and Arcane (Netflix) for the visual style.
-- **Choices:** the party's make-up varies with the player's choices.
+- **Influences:** Final Fantasy, and Arcane (Netflix) for the visual style.
+- **Choices:** the party's make-up varies with the player's choices. Relationships, romantic or
+  not, are kept open; several possible romances are acceptable.
+
+## Technology
+
+- **Weapons:** guns and artillery cannons. Other inspirations, not a closed list: modular arrows
+  and javelins (explosive, gas, electrified and so on), shockwave gauntlets, electrified whips.
+- **Vehicles:** armoured trains, hot-air balloons and airships exist. Automatons: maybe later.
+- **Magic:** to be defined later. Two directions the author likes: the sun church's miracles
+  against the Faith's technology, and "gifts" granted by the Faith's ecstasy drug.
 
 ## Characters
 
+Ages were raised: the protagonist is now 19, and other characters' ages rise by the same amount
+(about 4 to 5 years). Ages below follow that rule.
+
 ### Protagonist: Edric Merrivane
-- A boy of 14 or 15, heir to a barony. One fixed protagonist.
-- His father, the baron, has just died. He must defend his claim and his life against his aunt
-  and the vassals who have turned on him.
-- He comes of age at **16 or 17** (to be fixed). The aunt has to act before then.
+- **19**, heir to the barony. One fixed protagonist.
+- He spent years **studying at an academy abroad**. His father, the baron, has just died, and he
+  comes home. The vassals and servants feel disconnected from him.
+- His authority is weak because of that absence, because of his aunt's treachery, and because of
+  the overarching enemy, her lover, Konrad Ulmstead.
+- **Wants:** to be recognised as the rightful lord after his father, and to live in peace with
+  his family. Circumstances won't let him.
+- **Flaws:** trusts no one; prone to anger.
+- **Skill:** **weapon making.** He designs guns and cannons far better than any available. In
+  gameplay he can make his own weapons, which affects how weapon shops matter.
 
 ### Sister: Lisette Merrivane
-- 12 or 13. The protagonist must protect her.
+- About **17** (was 12 to 13 before the age change). The protagonist must protect her.
 - Becomes a **party member**, but not at the start.
-- The aunt plans to marry her off, as the aunt herself was married off. This plan **triggers
-  the first war**.
-- **Her intended husband** (tentative) is **Margrave Konrad Ulmstead**, a much older nobleman who
-  is also **Albrecht's real father**. See his entry.
+- The aunt plans to marry her off, as the aunt herself was married off, to **Margrave Konrad
+  Ulmstead**, a much older nobleman who is also **Albrecht's real father** (tentative).
 
 ### Mother: Lady Helena Merrivane
-- About 40. Bedbound and apparently just sick. It is later discovered that she is being
+- About **44**. Bedbound and apparently just sick. It is later discovered that she is being
   **poisoned**.
 - She would have the right to be regent, but she is too sick to serve.
 - She is on the protagonist's side, but is often kept out of events to protect her.
@@ -63,22 +79,24 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - **Portrayal (author's rule): Isolde is a monster and must be portrayed as one**, whether or
   not she was abused. Her past explains her; it never excuses her, and the game does not ask the
   player to forgive her.
+- **Fate:** at the end of Act 1 she is beaten and **executed, together with Albrecht**.
 
 ### Margrave Konrad Ulmstead
 - A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**
-  (tentative).
-- Isolde means to marry **Lisette** to him. This marriage plan triggers the first war.
+  (tentative). The **overarching enemy** of the opening.
+- Isolde means to marry **Lisette** to him.
 - **His relationship with Isolde** is undecided. The author leans towards this: he was once her
   **deceitful lover**, and is now her **blackmailer**, because he knows Albrecht is not Ottokar's
   son.
+- When Isolde is executed and the marriage promise is annulled, his plans collapse and he
+  **declares war on the barony**: the first war.
 - Still open: why he wants Lisette, and the size of his power and army.
 
 ### The protagonist's allies at the start
 - **The butler, Ambrose Greaves.**
 - **The master-at-arms** of the mansion, **Tobias Hale**.
 - **The mother**, though she is kept out of danger.
-- **A young maid, Nell.** Not an adult. Her age is undecided: the protagonist's age, the sister's,
-  or in between.
+- **A young maid, Nell.** Her age is undecided.
 
 ### The sun priestess: Seraphine
 - A priestess of the sun god whom the protagonist meets early on.
@@ -104,19 +122,21 @@ In fact they fall into four groups:
     rich.
 - **Name:** the **Barony of Merrivane**, on the continent of **Veyland**.
 - **Locations so far:** the family mansion and the forest around it.
+- The barony was too small to matter much in the past.
 
 ## Religion
 
 - The **Church of Aurion**, the sun god, is the main religious institution in the story. Details
   undefined.
 
-### The Faith of the Way ("those who pave the way")
-- A fanatical sect that worships the **inflamed god of progress, Ignar the Inflamed**. It is neutral in
-  good-versus-evil terms. Its members believe technological progress will bring an age of
-  prosperity for its true believers.
-- The faith is called the **Faith of the Way**.
-- **About 20 years old.** It was founded by a leader whose official title is **the Father**: **Father Lucan Thorne**. He
-  built a large following quickly, so the sun church declared him a **heretic**.
+### The Faith of the Way
+- A fanatical sect that worships the **inflamed god of progress, Ignar the Inflamed**. It is
+  **neutral** in good-versus-evil terms (author's decision: neither good nor evil). Its members
+  believe technological progress will bring an age of prosperity for its true believers.
+- **About 20 years old.** It was founded by a leader whose official title is **the Father**:
+  **Father Lucan Thorne**. He built a large following quickly, so the sun church declared him a
+  **heretic**.
+- **Possible tie to the protagonist (tentative):** Lucan may be Edric's **bastard uncle**.
 - Its rituals use **drugs to induce ecstasy**. Candidate names for the drug, to choose among:
   **Ember**, **Kindle**, **Ashglow**, **Ignarite**, **the Spark**.
 - **The Orders** (temporary name): the faith's sacred book.
@@ -150,35 +170,52 @@ prayer recites it and the faithful recite it back.
 - The three lead the faith together and are called the **Revered Trinity**: **Mother Vesna**
   (the one who escaped with the child), **Kaspar** and **Malachai**.
 - Each of the three trains a successor. Vesna's successor is the **child she escaped with, Wren**
-  (probably a girl), who is now at least a teenager.
-- The child will have a significant role later, possibly as the protagonist's **main love
-  interest**. Not decided.
+  (probably a girl).
+- Wren will have a significant role, possibly as the protagonist's **main love interest**. Her
+  connection to Edric is still to be found. **Possible:** she is the Faith's negotiator in the
+  Act 1 deal (below).
 
 ## Story outline
 
-### Act 1: the barony (opening)
-- Opens at the **father's funeral**. The protagonist feels the stares and hostility of the aunt
-  and the vassals.
+### Act 1: the barony
+- Opens at the **father's funeral**. The protagonist, just home from the academy, feels the
+  stares and hostility of the aunt and the vassals.
 - The aunt moves into the family mansion, and the protagonist cannot stop her.
-- Set in the **mansion and the surrounding forest**. Mostly **investigation and exploration**.
+- Set at first in the **mansion and the surrounding forest**. Mostly **investigation and
+  exploration**.
 - Agreed: combat appears early (forest beasts, poachers, thugs). The investigation phase lasts
-  about 2 to 4 hours and ends with the **first great battle**.
+  about 2 to 4 hours.
+- **End of Act 1:** Isolde is beaten. Edric becomes baron once and for all. **Isolde and
+  Albrecht are executed.** The marriage promise to Lisette is annulled. Konrad, his plans
+  destroyed, **declares war on the barony**.
+- **The first strategic (great) battle** is either against Isolde's militia or against Konrad's
+  army. Undecided.
+- To fight it, Edric needs more allies. **Planned:** he makes a deal with the **Faith of the
+  Way**. The barony supplies iron and weapon blueprints; the Faith supplies troops.
 
-### Later
-- The aunt's plan to marry off the sister triggers the first war.
-- The barony's dispute grows into war(s) across the continent. Undefined.
+### The first war
+- Against Konrad Ulmstead, at the end of Act 1. The crown becomes involved somehow (undefined).
+
+### The continental war
+- The Merrivane dispute does **not** itself grow into the continental war.
+- A **succession crisis in the royal family** causes the continental war. Edric becomes relevant
+  enough to take part in it.
 
 ## Open questions
 
 - Was the father murdered? If so, by whom?
 - Did the aunt kill the count?
 - Who is poisoning the mother?
-- Age of majority: 16 or 17?
-- The maid's age.
+- Age of majority (see Proposals: 21). With Edric at 19, it must be over 19 for the regency to
+  stand.
+- Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
 - Which choices win over the sun priestess? What is the church's role and power?
-- What ties the barony to the continental war?
+- How Edric and Wren are connected.
+- Is Lucan Thorne Edric's bastard uncle? If so, is Wren related to Lucan?
+- The first great battle: Isolde's militia or Konrad's army?
+- How the crown becomes involved in the war against Konrad.
+- The royal succession crisis: who claims, and how Edric becomes relevant.
 - What makes the setting distinctive beyond the steampunk look?
-- The paver child: her role in the story, her exact age, and how she meets the protagonist.
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
   know?
 - Kaspar's and Malachai's successors.
@@ -186,9 +223,12 @@ prayer recites it and the faithful recite it back.
 - Konrad Ulmstead: his exact relationship with Isolde (leaning: deceitful lover, now
   blackmailer), why he wants Lisette, and how strong he is. Who knows or suspects that he is
   Albrecht's father?
+- Which mystery pays off in which act (to discuss later).
 
 ## Proposals (not yet accepted)
 
+- **Age of majority 21.** Historically accurate for the Victorian period. Edric at 19 is then
+  still legally a minor, so Isolde's regency stands, and she has 2 years (21 - 19) to act.
 - **Why the mother is kept sick rather than dead.** Sick, she cannot be regent, so the aunt is.
   Dead, the crown might appoint an outside guardian. So the poisoner wants her alive and useless.
 - **Why the aunt targets the children.** The late father arranged her marriage or profited
@@ -198,8 +238,6 @@ prayer recites it and the faithful recite it back.
   the treasury, the port authority, the mine foremen, the vassals' oaths. Act 1 becomes a race
   to hold or win them back. Winning over undecided vassals decides who joins the party and who
   fights in the great battles.
-- **Why the barony matters to the war.** Iron, a port and a railway are exactly what armies
-  need, which gives outside powers a reason to back the aunt.
 - **Sister before she joins.** She notices things the protagonist doesn't, or goes where he
   can't, so the player cares about her before she joins the party.
 - **Production rule.** Cinematics feature only the fixed cast. Optional party members appear
@@ -209,3 +247,7 @@ prayer recites it and the faithful recite it back.
   it their way, or see it as holy work.
 - **The poison.** The mother's poison could be one of the pavers' ritual drugs. That would tie
   the sect into Act 1, and point suspicion at them even if someone else is the poisoner.
+- **The Faith deal costs the church.** Allying with a heretic sect angers the Church of Aurion.
+  This could be the choice that decides whether Seraphine joins.
+- **The crown through the execution.** Executing a count (Albrecht) needs royal judgment, which
+  brings the crown in. Albrecht's death also leaves the county of Varn without an heir.
