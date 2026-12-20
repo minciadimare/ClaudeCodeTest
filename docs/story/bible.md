@@ -5,7 +5,7 @@ dialogue read this first. It records only what the author has confirmed. Ideas t
 yet accepted sit under **Proposals**, and unanswered questions under **Open questions**.
 Do not treat a proposal as canon.
 
-Status: phase 1 (concept and story), in progress. No names chosen yet.
+Status: phase 1 (concept and story), in progress. Names are temporary and may change.
 
 ## Pillars
 
@@ -22,32 +22,37 @@ Status: phase 1 (concept and story), in progress. No names chosen yet.
 
 ## Characters
 
-### Protagonist
+### Protagonist: Edric Merrivane
 - A boy of 14 or 15, heir to a barony. One fixed protagonist.
 - His father, the baron, has just died. He must defend his claim and his life against his aunt
   and the vassals who have turned on him.
 - He comes of age at **16 or 17** (to be fixed). The aunt has to act before then.
 
-### Sister
+### Sister: Lisette Merrivane
 - 12 or 13. The protagonist must protect her.
 - Becomes a **party member**, but not at the start.
 - The aunt plans to marry her off, as the aunt herself was married off. This plan **triggers
   the first war**.
 
-### Mother
+### Mother: Lady Helena Merrivane
 - About 40. Bedbound and apparently just sick. It is later discovered that she is being
   **poisoned**.
 - She would have the right to be regent, but she is too sick to serve.
 - She is on the protagonist's side, but is often kept out of events to protect her.
 
-### Father (the late baron)
+### Father: Baron Rowan Merrivane (deceased)
 - His death opens the game. The cause is open (see Open questions).
 
-### The aunt
+### The aunt: Isolde Varn, Dowager Countess Varn (born a Merrivane)
 - The **father's sister**. As a girl, her family "sold" her in marriage to a much
   older count. She resents her family for using and abusing her.
-- She is now the count's **widow**. Whether she killed him is still undecided.
-- Her **son is a child**, and he is next in line after the protagonist.
+- She is now the **widow** of **Count Ottokar Varn**. Whether she killed him is still undecided.
+- Her **son, Albrecht Varn**, is a child. He is already **count** (of Varn), and he is next in line
+  for the barony after the protagonist.
+- **Albrecht's legitimacy is doubted.** Count Ottokar never had a child, neither with his first
+  wife nor with Isolde in their first 10 years of marriage.
+- So Isolde already rules a county as Albrecht's regent; the barony is an addition to her power,
+  not her only lifeline.
 - As a woman she has no legitimate claim of her own. She must take real control of the barony
   before she can afford to kill the protagonist.
 - Because the mother is too sick, the aunt claims the **regency** herself. She moves into the
@@ -55,13 +60,13 @@ Status: phase 1 (concept and story), in progress. No names chosen yet.
 - The protagonist lacks the power to stop her.
 
 ### The protagonist's allies at the start
-- **The butler.**
-- **The master-at-arms** of the mansion.
+- **The butler, Ambrose Greaves.**
+- **The master-at-arms** of the mansion, **Tobias Hale**.
 - **The mother**, though she is kept out of danger.
-- **A young maid.** Not an adult. Her age is undecided: the protagonist's age, the sister's,
+- **A young maid, Nell.** Not an adult. Her age is undecided: the protagonist's age, the sister's,
   or in between.
 
-### The sun priestess
+### The sun priestess: Seraphine
 - A priestess of the sun god whom the protagonist meets early on.
 - Depending on choices (undefined), she can become an **ally and party member**, and help him
   secure his claim to the barony.
@@ -83,19 +88,21 @@ In fact they fall into four groups:
   - **Iron mines** (tentative).
   - A **railway** is being built. Whoever gets it routed through their land becomes immensely
     rich.
+- **Name:** the **Barony of Merrivane**, on the continent of **Veyland**.
 - **Locations so far:** the family mansion and the forest around it.
 
 ## Religion
 
-- A **church of the sun god** is the main religious institution in the story. Details undefined.
+- The **Church of Aurion**, the sun god, is the main religious institution in the story. Details
+  undefined.
 
 ### The Faith of the Way ("those who pave the way")
-- A fanatical sect that worships the **inflamed god of progress**. It is neutral in
+- A fanatical sect that worships the **inflamed god of progress, Ignar the Inflamed**. It is neutral in
   good-versus-evil terms. Its members believe technological progress will bring an age of
   prosperity for its true believers.
 - Members call themselves **"those who pave the way"**, or **"pavers"**. The faith is called the
   **Faith of the Way**.
-- **About 20 years old.** It was founded by a leader whose official title is **the Father**. He
+- **About 20 years old.** It was founded by a leader whose official title is **the Father**: **Father Lucan Thorne**. He
   built a large following quickly, so the sun church declared him a **heretic**.
 - Its rituals use **drugs to induce ecstasy**.
 - The Father had **7 apprentices**.
@@ -112,8 +119,9 @@ In fact they fall into four groups:
 - The survivor rejoined the other 2 apprentices and the believers with them. Together they
   rebuilt the faith from nothing, this time **militant and violent**, until nobody dared attack
   them again.
-- The three lead the faith together and are called the **Revered Trinity**.
-- Each of the three trains a successor. The woman's successor is the **child she escaped with**
+- The three lead the faith together and are called the **Revered Trinity**: **Mother Vesna**
+  (the one who escaped with the child), **Kaspar** and **Malachai**.
+- Each of the three trains a successor. Vesna's successor is the **child she escaped with, Wren**
   (probably a girl), who is now at least a teenager.
 - The child will have a significant role later, possibly as the protagonist's **main love
   interest**. Not decided.
@@ -142,11 +150,11 @@ In fact they fall into four groups:
 - Which choices win over the sun priestess? What is the church's role and power?
 - What ties the barony to the continental war?
 - What makes the setting distinctive beyond the steampunk look?
-- Names: characters, the barony, the continent, the god.
 - The paver child: her role in the story, her exact age, and how she meets the protagonist.
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
   know?
-- The other two members of the Revered Trinity, and their successors.
+- Kaspar's and Malachai's successors.
+- Who is Albrecht's real father, if not Ottokar? Who knows or suspects?
 
 ## Proposals (not yet accepted)
 
