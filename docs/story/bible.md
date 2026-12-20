@@ -33,8 +33,8 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - Becomes a **party member**, but not at the start.
 - The aunt plans to marry her off, as the aunt herself was married off. This plan **triggers
   the first war**.
-- **Her intended husband** (tentative) is a much older nobleman who is also **Albrecht's real
-  father**. Name and rank to be decided.
+- **Her intended husband** (tentative) is **Margrave Konrad Ulmstead**, a much older nobleman who
+  is also **Albrecht's real father**. See his entry.
 
 ### Mother: Lady Helena Merrivane
 - About 40. Bedbound and apparently just sick. It is later discovered that she is being
@@ -60,6 +60,15 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - Because the mother is too sick, the aunt claims the **regency** herself. She moves into the
   family mansion with her own people: maids, servants, guards, possibly a full militia.
 - The protagonist lacks the power to stop her.
+
+### Margrave Konrad Ulmstead
+- A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**
+  (tentative).
+- Isolde means to marry **Lisette** to him. This marriage plan triggers the first war.
+- **His relationship with Isolde** is undecided. The author leans towards this: he was once her
+  **deceitful lover**, and is now her **blackmailer**, because he knows Albrecht is not Ottokar's
+  son.
+- Still open: why he wants Lisette, and the size of his power and army.
 
 ### The protagonist's allies at the start
 - **The butler, Ambrose Greaves.**
@@ -156,8 +165,9 @@ In fact they fall into four groups:
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
   know?
 - Kaspar's and Malachai's successors.
-- Albrecht's real father (tentatively Lisette's intended husband): his name, his rank, and his
-  relationship with Isolde (lover, abuser, blackmailer?). Who knows or suspects the truth?
+- Konrad Ulmstead: his exact relationship with Isolde (leaning: deceitful lover, now
+  blackmailer), why he wants Lisette, and how strong he is. Who knows or suspects that he is
+  Albrecht's father?
 
 ## Proposals (not yet accepted)
 
