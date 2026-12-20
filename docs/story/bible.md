@@ -150,8 +150,11 @@ In fact they fall into four groups:
   the burning of the temple.
 - **Why the Faith watches the kingdom:** it tracks possible unrest, using weapon-making and
   movements of materials (especially secret ones) as the signal.
-- **Idea (author's):** a work of advanced technology, such as one of Edric's creations, might be
-  seen by the Faith as a **holy idol**.
+- **Idols:** a work of advanced technology, such as one of Edric's creations, can be revered by
+  the Faith as a **holy idol**. The **object** is the idol, not its maker.
+- **For later (author's idea):** a crazed splinter faction might see **Edric himself as a
+  prophet**. Possible storyline: Edric takes control of them by playing into their fantasies,
+  which could lead to a **schism** in the Faith.
 - Its rituals use **drugs to induce ecstasy**. Candidate names for the drug, to choose among:
   **Ember**, **Kindle**, **Ashglow**, **Ignarite**, **the Spark**.
 - **The Orders** (temporary name): the faith's sacred book.
