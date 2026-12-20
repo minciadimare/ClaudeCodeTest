@@ -129,7 +129,7 @@ In fact they fall into four groups:
 priests and believers are high on the ecstasy drug while reciting it. The pathfinder leading the
 prayer recites it and the faithful recite it back.
 
-> Once you shall burn the Orders into your heart, for our father burnt in the house of the lord.
+> Once you shall burn the Orders into your heart, for our father burnt in the house of the Lord.
 > Four times you shall shout the Orders, for four disciples screamed in pain as they died.
 > Three times you shall sing the Orders, for three disciples survived to sing the glory of our god.
 > Not one time shall you let the heretics survive, for they burnt, killed and silenced our chorus.
