@@ -170,7 +170,8 @@ prayer recites it and the faithful recite it back.
 - The three lead the faith together and are called the **Revered Trinity**: **Mother Vesna**
   (the one who escaped with the child), **Kaspar** and **Malachai**.
 - Each of the three trains a successor. Vesna's successor is the **child she escaped with, Wren**
-  (probably a girl).
+  (probably a girl). **Wren is not Lucan's daughter.** "The Father" is only Lucan's title in the
+  faith.
 - Wren will have a significant role, possibly as the protagonist's **main love interest**. Her
   connection to Edric is still to be found. **Possible:** she is the Faith's negotiator in the
   Act 1 deal (below).
@@ -211,7 +212,7 @@ prayer recites it and the faithful recite it back.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
 - Which choices win over the sun priestess? What is the church's role and power?
 - How Edric and Wren are connected.
-- Is Lucan Thorne Edric's bastard uncle? If so, is Wren related to Lucan?
+- Is Lucan Thorne Edric's bastard uncle?
 - The first great battle: Isolde's militia or Konrad's army?
 - How the crown becomes involved in the war against Konrad.
 - The royal succession crisis: who claims, and how Edric becomes relevant.
