@@ -114,8 +114,7 @@ In fact they fall into four groups:
 - A fanatical sect that worships the **inflamed god of progress, Ignar the Inflamed**. It is neutral in
   good-versus-evil terms. Its members believe technological progress will bring an age of
   prosperity for its true believers.
-- Members call themselves **"those who pave the way"**, or **"pavers"**. The faith is called the
-  **Faith of the Way**.
+- The faith is called the **Faith of the Way**.
 - **About 20 years old.** It was founded by a leader whose official title is **the Father**: **Father Lucan Thorne**. He
   built a large following quickly, so the sun church declared him a **heretic**.
 - Its rituals use **drugs to induce ecstasy**. Candidate names for the drug, to choose among:
@@ -133,6 +132,7 @@ prayer recites it and the faithful recite it back.
 > Four times you shall shout the Orders, for four disciples screamed in pain as they died.
 > Three times you shall sing the Orders, for three disciples survived to sing the glory of our god.
 > Not one time shall you let the heretics survive, for they burnt, killed and silenced our chorus.
+
 - The Father had **7 apprentices**.
 
 **The burning (10 years before the game):**
