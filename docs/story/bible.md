@@ -184,6 +184,11 @@ prayer recites it and the faithful recite it back.
 - Wren will have a significant role, possibly as the protagonist's **main love interest**. Her
   connection to Edric is still to be found. **Possible:** she is the Faith's negotiator in the
   Act 1 deal (below).
+- **How they meet (author's plan):** Isolde has been **smuggling iron to Konrad's territory**.
+  The Faith gets wind of it and sends Wren to investigate. Her investigation and Edric's lead them
+  to the same place, where they meet. The first encounter is **hostile**.
+- **Rejected:** that they knew each other before (for example at the academy). Their love story
+  starts new, in the game.
 
 ## Story outline
 
@@ -218,7 +223,7 @@ prayer recites it and the faithful recite it back.
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
 - Which choices win over the sun priestess? What is the church's role and power?
-- How Edric and Wren are connected.
+- Why the Faith cares about Isolde's iron smuggling, and where Edric and Wren meet.
 - Is Lucan Thorne Edric's bastard uncle?
 - The first great battle: Isolde's militia or Konrad's army?
 - How the crown becomes involved in the war against Konrad.
