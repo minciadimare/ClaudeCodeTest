@@ -118,15 +118,18 @@ In fact they fall into four groups:
   **Faith of the Way**.
 - **About 20 years old.** It was founded by a leader whose official title is **the Father**: **Father Lucan Thorne**. He
   built a large following quickly, so the sun church declared him a **heretic**.
-- Its rituals use **drugs to induce ecstasy**. The drug's name is undecided.
+- Its rituals use **drugs to induce ecstasy**. Candidate names for the drug, to choose among:
+  **Ember**, **Kindle**, **Ashglow**, **Ignarite**, **the Spark**.
+- **The Orders** (temporary name): the faith's sacred book.
 - **Priests** are called, internally, **"those who pave the way"**. A single priest is a
   **pathfinder**, or **"the one who paves the way"**.
+- **Lay believers:** name undecided. Candidates: **pavers**, **the Way**, **the kindled**.
 
 **The mantra.** Recited during rituals, and possibly whenever a priest receives a mission. All
 priests and believers are high on the ecstasy drug while reciting it. The pathfinder leading the
 prayer recites it and the faithful recite it back.
 
-> One time you shall burn the Orders into your heart, for our father was burnt at the stake.
+> Once you shall burn the Orders into your heart, for our father burnt in the house of the lord.
 > Four times you shall shout the Orders, for four disciples screamed in pain as they died.
 > Three times you shall sing the Orders, for three disciples survived to sing the glory of our god.
 > Not one time shall you let the heretics survive, for they burnt, killed and silenced our chorus.
@@ -179,11 +182,7 @@ prayer recites it and the faithful recite it back.
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
   know?
 - Kaspar's and Malachai's successors.
-- The ecstasy drug's name.
-- What are "the Orders" the mantra refers to?
-- What are lay believers called, now that "those who pave the way" names the priests?
-- The mantra says the Father was "burnt at the stake", but the burning story has him burning in
-  the temple with the others. Which is it?
+- Choose the drug's name and the lay believers' name from the candidates above.
 - Konrad Ulmstead: his exact relationship with Isolde (leaning: deceitful lover, now
   blackmailer), why he wants Lisette, and how strong he is. Who knows or suspects that he is
   Albrecht's father?
