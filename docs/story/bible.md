@@ -33,6 +33,8 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - Becomes a **party member**, but not at the start.
 - The aunt plans to marry her off, as the aunt herself was married off. This plan **triggers
   the first war**.
+- **Her intended husband** (tentative) is a much older nobleman who is also **Albrecht's real
+  father**. Name and rank to be decided.
 
 ### Mother: Lady Helena Merrivane
 - About 40. Bedbound and apparently just sick. It is later discovered that she is being
@@ -154,7 +156,8 @@ In fact they fall into four groups:
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
   know?
 - Kaspar's and Malachai's successors.
-- Who is Albrecht's real father, if not Ottokar? Who knows or suspects?
+- Albrecht's real father (tentatively Lisette's intended husband): his name, his rank, and his
+  relationship with Isolde (lover, abuser, blackmailer?). Who knows or suspects the truth?
 
 ## Proposals (not yet accepted)
 
