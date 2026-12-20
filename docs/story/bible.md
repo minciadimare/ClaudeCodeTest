@@ -45,6 +45,10 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **Flaws:** trusts no one; prone to anger.
 - **Skill:** **weapon making.** He designs guns and cannons far better than any available. In
   gameplay he can make his own weapons, which affects how weapon shops matter.
+- **Crafting (author wants it):** it is his speciality. Minimum version if full crafting proves
+  too big: missions to find materials, with the making itself happening off-screen.
+- **Legal age:** majority is at **21**, so at 19 he is still a minor and Isolde's regency
+  stands. She has 2 years (21 - 19) to secure control.
 
 ### Sister: Lisette Merrivane
 - About **17** (was 12 to 13 before the age change). The protagonist must protect her.
@@ -80,6 +84,11 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   not she was abused. Her past explains her; it never excuses her, and the game does not ask the
   player to forgive her.
 - **Fate:** at the end of Act 1 she is beaten and **executed, together with Albrecht**.
+- **She is the mother's poisoner.** It comes out, together with the proof that Albrecht is a
+  bastard born of an affair, just before the executions.
+- **Who executes them: Edric himself.** His reason is undecided between two versions:
+  1. **rage**, when the truth about the affair and the poisoning comes out;
+  2. he **reluctantly carries out the crown's orders**.
 
 ### Margrave Konrad Ulmstead
 - A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**
@@ -206,9 +215,7 @@ prayer recites it and the faithful recite it back.
 
 - Was the father murdered? If so, by whom?
 - Did the aunt kill the count?
-- Who is poisoning the mother?
-- Age of majority (see Proposals: 21). With Edric at 19, it must be over 19 for the regency to
-  stand.
+- Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
 - Which choices win over the sun priestess? What is the church's role and power?
 - How Edric and Wren are connected.
@@ -228,8 +235,6 @@ prayer recites it and the faithful recite it back.
 
 ## Proposals (not yet accepted)
 
-- **Age of majority 21.** Historically accurate for the Victorian period. Edric at 19 is then
-  still legally a minor, so Isolde's regency stands, and she has 2 years (21 - 19) to act.
 - **Why the mother is kept sick rather than dead.** Sick, she cannot be regent, so the aunt is.
   Dead, the crown might appoint an outside guardian. So the poisoner wants her alive and useless.
 - **Why the aunt targets the children.** The late father arranged her marriage or profited
@@ -243,12 +248,7 @@ prayer recites it and the faithful recite it back.
   can't, so the player cares about her before she joins the party.
 - **Production rule.** Cinematics feature only the fixed cast. Optional party members appear
   only in in-engine scenes. This keeps cutscene work from multiplying with every party variant.
-- **Pavers and the railway.** A faith that "paves the way" for progress and a barony fighting
-  over a railway route fit each other. The pavers could want the railway, back whoever routes
-  it their way, or see it as holy work.
-- **The poison.** The mother's poison could be one of the pavers' ritual drugs. That would tie
-  the sect into Act 1, and point suspicion at them even if someone else is the poisoner.
-- **The Faith deal costs the church.** Allying with a heretic sect angers the Church of Aurion.
-  This could be the choice that decides whether Seraphine joins.
+- **The Faith deal costs the church** (author: may add). Allying with a heretic sect angers the
+  Church of Aurion. This could be the choice that decides whether Seraphine joins.
 - **The crown through the execution.** Executing a count (Albrecht) needs royal judgment, which
   brings the crown in. Albrecht's death also leaves the county of Varn without an heir.
