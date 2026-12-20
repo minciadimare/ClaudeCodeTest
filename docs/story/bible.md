@@ -15,8 +15,8 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - **Tone:** grim and dark, with sentimental and happy moments.
 - **Setting:** a steampunk continent; a Victorian-style noble society.
 - **Scale:** a continent. War, or several wars, is central, but develops after the opening.
-- **Length target:** about 40 hours. A player who rushes the story finishes in about 25 to 30;
-  a grinder can take about 80. Not fixed.
+- **Length:** no target. The game is as long as the story needs (the earlier 40-hour target was
+  dropped).
 - **Influences:** Final Fantasy, and Arcane (Netflix) for the visual style.
 - **Choices:** the party's make-up varies with the player's choices. Relationships, romantic or
   not, are kept open; several possible romances are acceptable.
@@ -251,6 +251,7 @@ prayer recites it and the faithful recite it back.
   blackmailer), why he wants Lisette, and how strong he is. Who knows or suspects that he is
   Albrecht's father?
 - Which mystery pays off in which act (to discuss later).
+- The prophet faction, the schism, and Wren's position in them (to discuss later).
 
 ## Proposals (not yet accepted)
 
