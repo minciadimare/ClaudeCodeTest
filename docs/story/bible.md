@@ -60,6 +60,9 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - Because the mother is too sick, the aunt claims the **regency** herself. She moves into the
   family mansion with her own people: maids, servants, guards, possibly a full militia.
 - The protagonist lacks the power to stop her.
+- **Portrayal (author's rule): Isolde is a monster and must be portrayed as one**, whether or
+  not she was abused. Her past explains her; it never excuses her, and the game does not ask the
+  player to forgive her.
 
 ### Margrave Konrad Ulmstead
 - A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**
