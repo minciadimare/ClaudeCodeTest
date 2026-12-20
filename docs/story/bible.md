@@ -126,7 +126,8 @@ In fact they fall into four groups:
 
 - **Economy:** trade and commerce are central.
   - A developed **seaport**, through which silks and spices arrive.
-  - **Iron mines** (tentative).
+  - **Mines of a new, invented mineral**, to be defined precisely later. "Iron" elsewhere in this
+    bible is a placeholder for it.
   - A **railway** is being built. Whoever gets it routed through their land becomes immensely
     rich.
 - **Name:** the **Barony of Merrivane**, on the continent of **Veyland**.
@@ -237,8 +238,9 @@ marked *(proposal)* are not yet accepted.
   the other for a smuggler. It ends in an uneasy truce.
 
 **Chapter 4: The poison**
-- **Nell has doubts** about the mother's illness, but cannot prove anything. A doctor or a
-  healing priest must diagnose it and, if possible, cure it. *(proposal: Seraphine.)*
+- **Nell has doubts** about the mother's illness, but cannot prove anything.
+- **Seraphine diagnoses and treats it.** She is medically trained; her cures are not miracles,
+  but **the church sells them to the public as miracles**.
 - The trail leads to Isolde.
 
 **Chapter 5: The letters**
@@ -250,15 +252,20 @@ marked *(proposal)* are not yet accepted.
 - Isolde realises Edric knows and moves first. *(proposal: she tries to kill him and to hand
   Lisette over to Konrad.)*
 - **The first great battle is against Isolde's militia.**
-- **Edric, Lisette and Wren** fight it; who else joins is open. The **deal with the Faith is in the
+- **Edric, Lisette and Wren** fight it, with: **Hale** and the house guards loyal to him; **men of
+  the loyal vassals** (how many depends on whom Edric won over in chapter 2); **Seraphine**, if the
+  player's choices brought her in; and **Greaves**, who turns out to be a former soldier. Wren
+  has **no escort**. Lisette joins the party here. The **deal with the Faith is in the
   works, but no Faith troops have been mobilised** by the end of Act 1.
 - Isolde and Albrecht are captured and executed by Edric (rage or the crown's orders; undecided).
 
 **The crown**
-- The crown is involved **before** the end of Act 1, but not through direct contact with the
-  barony. It learns of the smuggled iron, **probably through the Faith**, and needs someone to
-  stop it, ideally with legitimacy.
-- It grants Edric **early majority**, so he becomes baron once and for all.
+- Not the whole royal house: a **royal faction** aligned with Edric becomes involved **before**
+  the end of Act 1, without direct contact with the barony.
+- The faction has a **secret arrangement with Mother Vesna** (Wren's teacher). Through it, the
+  faction learns of the smuggled iron and needs someone to stop it, ideally with legitimacy.
+- The crown grants Edric **early majority**, so he becomes baron once and for all.
+- Which prince or princess the faction answers to will be decided later.
 
 **Epilogue**
 - The marriage promise to Lisette is annulled. Konrad, his plans destroyed, **declares war on the
@@ -283,10 +290,8 @@ marked *(proposal)* are not yet accepted.
 - Where Edric and Wren meet (options under Wren).
 - Edric's own religion, if any.
 - Is Lucan Thorne Edric's bastard uncle?
-- How exactly the crown learns of the smuggling and reaches Edric (probably via the Faith).
-- Who else fights in the first great battle besides Edric, Lisette and Wren.
-- Who diagnoses and cures the mother's poisoning (doctor or healing priest; Seraphine?).
-- Is iron the right metal for the barony's mines?
+- Which prince or princess the royal faction answers to.
+- The new mineral: what it is, what it powers, its name.
 - The royal succession crisis: who claims, and how Edric becomes relevant.
 - What makes the setting distinctive beyond the steampunk look?
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
@@ -319,6 +324,10 @@ marked *(proposal)* are not yet accepted.
 - **The crown through the execution.** Executing a count (Albrecht) needs royal judgment, which
   brings the crown in. Albrecht's death also leaves the county of Varn without an heir.
 
+## Next phases
+
+After the story: maps, character design, and world design in general.
+
 ## Rejected
 
 Ideas the author has rejected. Do not reintroduce them.
@@ -327,3 +336,4 @@ Ideas the author has rejected. Do not reintroduce them.
 - **The burning tied to Merrivane** (Rowan ordering or allowing it; the temple on Merrivane land).
 - **The mother's poison being a Faith drug.**
 - **Edric and Wren knowing each other before the game** (for example at the academy).
+- **Wren bringing an escort** (pathfinders) to the siege or to the first meeting.
