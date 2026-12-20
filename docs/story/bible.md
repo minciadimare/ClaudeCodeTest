@@ -146,6 +146,12 @@ In fact they fall into four groups:
   **Father Lucan Thorne**. He built a large following quickly, so the sun church declared him a
   **heretic**.
 - **Possible tie to the protagonist (tentative):** Lucan may be Edric's **bastard uncle**.
+- **Author's rule:** neither Edric, nor his father, nor the territory of Merrivane had any part in
+  the burning of the temple.
+- **Why the Faith watches the kingdom:** it tracks possible unrest, using weapon-making and
+  movements of materials (especially secret ones) as the signal.
+- **Idea (author's):** a work of advanced technology, such as one of Edric's creations, might be
+  seen by the Faith as a **holy idol**.
 - Its rituals use **drugs to induce ecstasy**. Candidate names for the drug, to choose among:
   **Ember**, **Kindle**, **Ashglow**, **Ignarite**, **the Spark**.
 - **The Orders** (temporary name): the faith's sacred book.
@@ -185,8 +191,12 @@ prayer recites it and the faithful recite it back.
   connection to Edric is still to be found. **Possible:** she is the Faith's negotiator in the
   Act 1 deal (below).
 - **How they meet (author's plan):** Isolde has been **smuggling iron to Konrad's territory**.
-  The Faith gets wind of it and sends Wren to investigate. Her investigation and Edric's lead them
-  to the same place, where they meet. The first encounter is **hostile**.
+  The Faith gets wind of it and sends Wren to investigate, because (a) the Faith wants iron for
+  itself and (b) secret movements of weapon materials signal unrest in the kingdom. Her
+  investigation and Edric's lead them to the same place, where they meet.
+- The first encounter is **hostile**: each takes the other for one of the smugglers.
+- **Meeting place:** kept open. Options: an abandoned mine shaft, a hidden depot in the forest,
+  a port warehouse.
 - **Rejected:** that they knew each other before (for example at the academy). Their love story
   starts new, in the game.
 
@@ -223,7 +233,8 @@ prayer recites it and the faithful recite it back.
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
 - Which choices win over the sun priestess? What is the church's role and power?
-- Why the Faith cares about Isolde's iron smuggling, and where Edric and Wren meet.
+- Where Edric and Wren meet (options under Wren).
+- Edric's own religion, if any.
 - Is Lucan Thorne Edric's bastard uncle?
 - The first great battle: Isolde's militia or Konrad's army?
 - How the crown becomes involved in the war against Konrad.
@@ -257,3 +268,12 @@ prayer recites it and the faithful recite it back.
   Church of Aurion. This could be the choice that decides whether Seraphine joins.
 - **The crown through the execution.** Executing a count (Albrecht) needs royal judgment, which
   brings the crown in. Albrecht's death also leaves the county of Varn without an heir.
+
+## Rejected
+
+Ideas the author has rejected. Do not reintroduce them.
+
+- **The Faith tied to the railway** (wanting it, backing a route, or treating it as holy work).
+- **The burning tied to Merrivane** (Rowan ordering or allowing it; the temple on Merrivane land).
+- **The mother's poison being a Faith drug.**
+- **Edric and Wren knowing each other before the game** (for example at the academy).
