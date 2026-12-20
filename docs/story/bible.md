@@ -26,7 +26,9 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 - **Weapons:** guns and artillery cannons. Other inspirations, not a closed list: modular arrows
   and javelins (explosive, gas, electrified and so on), shockwave gauntlets, electrified whips.
 - **Vehicles:** armoured trains, hot-air balloons and airships exist. Automatons: maybe later.
-- **Magic:** to be defined later. Two directions the author likes: the sun church's miracles
+- **Magic:** mostly to be defined later. Established: **healing magic** exists. The Church of
+  Aurion calls it **miracles**; whether the church truly believes that or knows it is magic like
+  any other is left vague. Two further directions the author likes: the church's "miracles"
   against the Faith's technology, and "gifts" granted by the Faith's ecstasy drug.
 
 ## Characters
@@ -186,8 +188,10 @@ prayer recites it and the faithful recite it back.
 - The survivor rejoined the other 2 apprentices and the believers with them. Together they
   rebuilt the faith from nothing, this time **militant and violent**, until nobody dared attack
   them again.
-- The three lead the faith together and are called the **Revered Trinity**: **Mother Vesna**
-  (the one who escaped with the child), **Kaspar** and **Malachai**.
+- The three lead the faith together and are called the **Revered Trinity**: **Vesna**
+  (the one who escaped with the child), **Kaspar** and **Malachai**. "Revered Trinity" is their
+  only collective title; individually each may be called "Revered" plus their name (Revered
+  Vesna). Only Lucan held the title "the Father".
 - Each of the three trains a successor. Vesna's successor is the **child she escaped with, Wren**
   (probably a girl). **Wren is not Lucan's daughter.** "The Father" is only Lucan's title in the
   faith.
@@ -239,8 +243,8 @@ marked *(proposal)* are not yet accepted.
 
 **Chapter 4: The poison**
 - **Nell has doubts** about the mother's illness, but cannot prove anything.
-- **Seraphine diagnoses and treats it.** She is medically trained; her cures are not miracles,
-  but **the church sells them to the public as miracles**.
+- **Seraphine diagnoses and treats it**, with medical training and **healing magic**, which the
+  church calls **miracles**.
 - The trail leads to Isolde.
 
 **Chapter 5: The letters**
@@ -262,7 +266,7 @@ marked *(proposal)* are not yet accepted.
 **The crown**
 - Not the whole royal house: a **royal faction** aligned with Edric becomes involved **before**
   the end of Act 1, without direct contact with the barony.
-- The faction has a **secret arrangement with Mother Vesna** (Wren's teacher). Through it, the
+- The faction has a **secret arrangement with Vesna** (Wren's teacher). Through it, the
   faction learns of the smuggled iron and needs someone to stop it, ideally with legitimacy.
 - The crown grants Edric **early majority**, so he becomes baron once and for all.
 - Which prince or princess the faction answers to will be decided later.
