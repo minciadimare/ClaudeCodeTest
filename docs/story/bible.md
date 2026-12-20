@@ -205,24 +205,68 @@ prayer recites it and the faithful recite it back.
 
 ## Story outline
 
-### Act 1: the barony
-- Opens at the **father's funeral**. The protagonist, just home from the academy, feels the
-  stares and hostility of the aunt and the vassals.
-- The aunt moves into the family mansion, and the protagonist cannot stop her.
-- Set at first in the **mansion and the surrounding forest**. Mostly **investigation and
-  exploration**.
-- Agreed: combat appears early (forest beasts, poachers, thugs). The investigation phase lasts
-  about 2 to 4 hours.
-- **End of Act 1:** Isolde is beaten. Edric becomes baron once and for all. **Isolde and
-  Albrecht are executed.** The marriage promise to Lisette is annulled. Konrad, his plans
-  destroyed, **declares war on the barony**.
-- **The first strategic (great) battle** is either against Isolde's militia or against Konrad's
-  army. Undecided.
-- To fight it, Edric needs more allies. **Planned:** he makes a deal with the **Faith of the
-  Way**. The barony supplies iron and weapon blueprints; the Faith supplies troops.
+### Act 1: "The Regent"
+
+Target length: **up to 15 hours** (the author's limit). The structure below is agreed; items
+marked *(proposal)* are not yet accepted.
+
+**Prologue: the funeral** (cinematic)
+- Edric comes home from the academy for his father's funeral. *(proposal: he arrives by
+  steamship at the port.)*
+- **Seraphine, the local sun priestess, officiates the funeral.**
+- Edric feels the stares and hostility of Isolde and the vassals.
+- Isolde arrives with Albrecht and her retinue and, because the mother is too sick, claims the
+  **regency**. At 19, with majority at 21, Edric cannot stop her.
+
+**Chapter 1: A house divided**
+- Isolde's people move into the mansion; her guards take posts. Edric explores the house and
+  meets Greaves, Hale, Nell, Lisette and his bedbound mother.
+- Early combat: forest beasts and poachers. *(proposal: a sparring tutorial with Hale.)*
+- **The secret workshop:** Isolde shuts down Edric's workshop, so he sets one up in secret. This
+  is where crafting starts. Location to be decided.
+- **Isolde announces Lisette's engagement to Konrad.** The siblings are angered and cornered.
+  *(proposal: the wedding date becomes Act 1's deadline.)*
+
+**Chapter 2: The vassals**
+- Edric meets the vassals, assumes they are all traitors, and learns which of the four groups
+  each belongs to. *(proposal: those he wins over fight beside him in the great battle.)*
+
+**Chapter 3: The iron**
+- *(proposal: as an engineer, Edric notices the mine's output does not match the port's records.)*
+- He follows the smuggling route and meets **Wren**. The first encounter is hostile: each takes
+  the other for a smuggler. It ends in an uneasy truce.
+
+**Chapter 4: The poison**
+- **Nell has doubts** about the mother's illness, but cannot prove anything. A doctor or a
+  healing priest must diagnose it and, if possible, cure it. *(proposal: Seraphine.)*
+- The trail leads to Isolde.
+
+**Chapter 5: The letters**
+- **Lisette acts as a spy.** She can go where Edric cannot, such as Isolde's rooms, and finds
+  Isolde's letters to Konrad.
+- *(proposal: the letters prove both the iron deal and the affair, so Albrecht is a bastard.)*
+
+**Chapter 6: The siege**
+- Isolde realises Edric knows and moves first. *(proposal: she tries to kill him and to hand
+  Lisette over to Konrad.)*
+- **The first great battle is against Isolde's militia.**
+- **Edric, Lisette and Wren** fight it; who else joins is open. The **deal with the Faith is in the
+  works, but no Faith troops have been mobilised** by the end of Act 1.
+- Isolde and Albrecht are captured and executed by Edric (rage or the crown's orders; undecided).
+
+**The crown**
+- The crown is involved **before** the end of Act 1, but not through direct contact with the
+  barony. It learns of the smuggled iron, **probably through the Faith**, and needs someone to
+  stop it, ideally with legitimacy.
+- It grants Edric **early majority**, so he becomes baron once and for all.
+
+**Epilogue**
+- The marriage promise to Lisette is annulled. Konrad, his plans destroyed, **declares war on the
+  barony**. The war against him opens Act 2.
 
 ### The first war
-- Against Konrad Ulmstead, at the end of Act 1. The crown becomes involved somehow (undefined).
+- Against Konrad Ulmstead, opening Act 2. Edric's deal with the Faith (iron and weapon blueprints
+  for troops) comes into force.
 
 ### The continental war
 - The Merrivane dispute does **not** itself grow into the continental war.
@@ -239,8 +283,10 @@ prayer recites it and the faithful recite it back.
 - Where Edric and Wren meet (options under Wren).
 - Edric's own religion, if any.
 - Is Lucan Thorne Edric's bastard uncle?
-- The first great battle: Isolde's militia or Konrad's army?
-- How the crown becomes involved in the war against Konrad.
+- How exactly the crown learns of the smuggling and reaches Edric (probably via the Faith).
+- Who else fights in the first great battle besides Edric, Lisette and Wren.
+- Who diagnoses and cures the mother's poisoning (doctor or healing priest; Seraphine?).
+- Is iron the right metal for the barony's mines?
 - The royal succession crisis: who claims, and how Edric becomes relevant.
 - What makes the setting distinctive beyond the steampunk look?
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
