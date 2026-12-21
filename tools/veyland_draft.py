@@ -495,11 +495,11 @@ for k in kept_idx:
     bx0, bx1 = int(min(x0, x1) - r), int(max(x0, x1) + r)
     by0, by1 = int(min(y0, y1) - r), int(max(y0, y1) + r)
     yy, xx = np.mgrid[by0:by1, bx0:bx1].astype(float)
-    xs = xx + (fbm(xx / 30 + 8, yy / 30, 3) - .5) * 8
-    ys = yy + (fbm(xx / 30, yy / 30 + 8, 3) - .5) * 8
+    xs = xx + (fbm(xx / 22 + 8, yy / 22, 4) - .5) * 20 + (fbm(xx / 5 + 3, yy / 5, 3) - .5) * 7
+    ys = yy + (fbm(xx / 22, yy / 22 + 8, 4) - .5) * 20 + (fbm(xx / 5, yy / 5 + 3, 3) - .5) * 7
     vx, vy = x1 - x0, y1 - y0
     t = np.clip(((xs - x0) * vx + (ys - y0) * vy) / max(vx * vx + vy * vy, 1e-6), 0, 1)
-    d = np.hypot(xs - x0 - t * vx, ys - y0 - t * vy) / (w * (.95 + .1 * fbm(xx / 20, yy / 20, 2)))
+    d = np.hypot(xs - x0 - t * vx, ys - y0 - t * vy) / (w * (.85 + .3 * fbm(xx / 14, yy / 14, 3)))
     sub = lakes[by0:by1, bx0:bx1]
     sub[:] = (d < 1) & (land[by0:by1, bx0:bx1] == 1)
 land[lakes] = 2
