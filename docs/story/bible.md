@@ -247,6 +247,10 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
 - **Travel:** at this size, walking across takes months, so the world map is heavily compressed,
   and trains, airships and lake boats carry the player between regions.
 
+- **Draft map:** "Veyland (draft)" in Atlas Desk (map id `mveyland1`), drawn by Claude from the
+  decisions above. Physical geography only; a proposal to redraw freely. Generator:
+  `tools/veyland_draft.py`.
+
 ### Nobility
 
 Edric's kingdom needs many territories not yet mentioned:
