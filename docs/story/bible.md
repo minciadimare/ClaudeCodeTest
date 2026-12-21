@@ -65,7 +65,10 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - She is on the protagonist's side, but is often kept out of events to protect her.
 
 ### Father: Baron Rowan Merrivane (deceased)
-- His death opens the game. The cause is open (see Open questions).
+- His death opens the game. **He was murdered because of the mine.** The mine lies on the border
+  with Varn. He was killed so that he would never find out about it, and so that the county could
+  take full control of the border territory. He never knew the mine existed. Who killed him is
+  still open.
 
 ### The aunt: Isolde Varn, Dowager Countess Varn (born a Merrivane)
 - The **father's sister**. As a girl, her family "sold" her in marriage to a much
@@ -126,13 +129,18 @@ In fact they fall into four groups:
 
 ## The barony
 
-- **Economy:** to be redefined (it was "trade and commerce", which relied on the port).
-  - **No seaport.** Merrivane may be **landlocked** (tentative), which makes the railway more
-    important. The silk-and-spice route was removed; it may return later as a story element.
+- **Economy:** poor and rural (for example farming and timber). A poor barony sitting on a
+  fortune it does not know about.
+  - **Landlocked.** No seaport, which makes the railway more important. The silk-and-spice route
+    was removed; it may return later as a story element.
   - **The mine:** Merrivane has a mine of the **new, invented mineral** (to be defined later;
     "iron" elsewhere in this bible is a placeholder for it). It is one of the best-quality mines
     in the kingdom. It matters because it is the **only mine in a weak territory**, so outside
     forces can easily exploit it.
+  - The mine lies **on the border with Varn**, in a **small mountain range** that separates
+    Merrivane from the county.
+  - **Smuggling route:** by **river**. A river runs from Merrivane through Varn towards the lake
+    country of Ulmstead, and the mineral travels on it by barge.
   - **The mine is secret at the start.** Only the people involved in the smuggling know it exists.
     Discovering it is part of the Act 1 investigation.
   - A **railway** is being built. Whoever gets it routed through their land becomes immensely
@@ -223,7 +231,26 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
 - **Edric's kingdom** lies in the **north-west**, on the coast of the **open ocean**. Its climate
   is **temperate and rainy**.
 - **Climates elsewhere:** arid deserts in the south; glaciers in the north; lakes big enough that
-  sailing across is faster than walking round; temperate Mediterranean regions. More may be added.
+  sailing across is faster than walking round; temperate Mediterranean regions; marshes and fens;
+  prairies and steppes; **several high mountain ranges**; islands and archipelagos; canyons;
+  volcanoes and similar volcanic areas (as regions, not as a country tied to Ignar). Badlands:
+  undecided.
+- **Idea:** volcanic or geothermal heat could be a different way of producing energy.
+- **Mountains:** at least a small range on the Merrivane–Varn border. The other ranges are not yet
+  placed.
+- **Travel:** at this size, walking across takes months, so the world map is heavily compressed,
+  and trains, airships and lake boats carry the player between regions.
+
+### Nobility
+
+Edric's kingdom needs many territories not yet mentioned:
+- the **crown's lands**;
+- **duchies** and one or more **archduchies**;
+- several **marquisates** and **margraviates**;
+- **counties**, plus **court counts**;
+- many **barons** and **baronets**.
+
+Other kingdoms on the continent have their own nobility, probably with different titles.
 - **The mineral** is found in a few mines across the continent.
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
   Merrivane; Ulmstead lies beyond Varn.
@@ -309,7 +336,7 @@ marked *(proposal)* are not yet accepted.
 
 ## Open questions
 
-- Was the father murdered? If so, by whom?
+- Who murdered the father?
 - Did the aunt kill the count?
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
@@ -319,8 +346,9 @@ marked *(proposal)* are not yet accepted.
 - Is Lucan Thorne Edric's bastard uncle?
 - Which prince or princess the royal faction answers to.
 - The new mineral: what it is, what it powers, its name.
-- Is Merrivane landlocked? What is its economy without the port?
-- Did Baron Rowan know about the secret mine?
+- Where the other mountain ranges go.
+- The ranks of nobility: what each title means and how they differ.
+- Badlands: yes or no.
 - The royal succession crisis: who claims, and how Edric becomes relevant.
 - What makes the setting distinctive beyond the steampunk look?
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
