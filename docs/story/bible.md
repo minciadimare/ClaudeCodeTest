@@ -67,8 +67,10 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 ### Father: Baron Rowan Merrivane (deceased)
 - His death opens the game. **He was murdered because of the mine.** The mine lies on the border
   with Varn. He was killed so that he would never find out about it, and so that the county could
-  take full control of the border territory. He never knew the mine existed. Who killed him is
-  still open.
+  take full control of the border territory. He never knew the mine existed. **The trigger:** the
+  **railway survey**. Surveyors marking out the route in the border hills were about to find the
+  mine, so Rowan had to die first; as regent, Isolde can then control the survey and the route.
+  Who killed him is still open.
 
 ### The aunt: Isolde Varn, Dowager Countess Varn (born a Merrivane)
 - The **father's sister**. As a girl, her family "sold" her in marriage to a much
@@ -118,6 +120,10 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   secure his claim to the barony.
 
 ## The vassals
+
+"Vassals" is used loosely: it means **the people who hold power in the barony**, whether or not
+they are nobles or knights. For example the baron's coin master, the village heads, and the head
+butler. A baron has at most a handful of knights.
 
 The protagonist does not know whom to trust, so at first he assumes they are all traitors.
 In fact they fall into four groups:
@@ -250,6 +256,20 @@ Edric's kingdom needs many territories not yet mentioned:
 - **counties**, plus **court counts**;
 - many **barons** and **baronets**.
 
+Ranks in Edric's kingdom, highest first:
+1. **King or queen**, and the **crown's lands**.
+2. **Archdukes:** branches of the royal family holding archduchies. Natural claimants in the
+   succession crisis.
+3. **Dukes:** great provinces.
+4. **Marquesses** and **margraves** (same rank, different roles). **Margraves** hold **active**
+   borders and keep standing armies by royal privilege (which is why Konrad has one).
+   **Marquesses** are old border families whose borders moved long ago: inland, prestigious, with
+   no army privilege.
+5. **Counts**, and **court counts**: royal officials with judicial or administrative power at
+   court, holding little or no land.
+6. **Barons.**
+7. **Baronets:** **not hereditary.** Minor landholders below full nobility.
+
 Other kingdoms on the continent have their own nobility, probably with different titles.
 - **The mineral** is found in a few mines across the continent.
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
@@ -337,6 +357,7 @@ marked *(proposal)* are not yet accepted.
 ## Open questions
 
 - Who murdered the father?
+- The full list of the barony's centres of power.
 - Did the aunt kill the count?
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
@@ -347,7 +368,6 @@ marked *(proposal)* are not yet accepted.
 - Which prince or princess the royal faction answers to.
 - The new mineral: what it is, what it powers, its name.
 - Where the other mountain ranges go.
-- The ranks of nobility: what each title means and how they differ.
 - Badlands: yes or no.
 - The royal succession crisis: who claims, and how Edric becomes relevant.
 - What makes the setting distinctive beyond the steampunk look?
