@@ -47,7 +47,7 @@ code 2 in `land` and water paint over the same pixels.
 ### `vec` contents (sheet pixel coordinates, origin top left)
 
 - `stamps`: `{kind, x, y, size, rot, flipH, flipV, layer}` plus optional `tone`, `sy`. `kind`
-  comes from `meta/catalog`. `size` is a percentage (100 = default), `rot` degrees.
+  comes from `meta/catalog`. `size` is the stamp's width in sheet pixels, `rot` degrees.
 - `texts`: `{text, x, y, font, bold, size, rot, layer, flipH, flipV, col, out:{on,col,a,w},
   shadow:{on,dist,soft,dark}, curve, spacing, lineH, align, opacity, blend, blur}`. `size` × 3 =
   font px. Copy an existing text's style when you can.

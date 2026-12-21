@@ -122,8 +122,17 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 ## The vassals
 
 "Vassals" is used loosely: it means **the people who hold power in the barony**, whether or not
-they are nobles or knights. For example the baron's coin master, the village heads, and the head
-butler. A baron has at most a handful of knights.
+they are nobles or knights. A baron has at most a handful of knights. They form the **vassals'
+council**:
+- the **steward** (the baron's coin master: treasury and rents);
+- the **bailiff** (collects rents, enforces the baron's law, runs the manor court);
+- the **head butler** (Ambrose Greaves);
+- the **master-at-arms** (Tobias Hale);
+- the **village heads** (a believable number for a small barony);
+- the **local priestess** (Seraphine).
+
+Other centres of power **outside the council**: the **forest warden** (the forest, timber, the
+hunt, poachers) and the **bargemaster** (traffic on the river, which is the smuggling route).
 
 The protagonist does not know whom to trust, so at first he assumes they are all traitors.
 In fact they fall into four groups:
@@ -233,7 +242,7 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
 
 - **Continent:** Veyland. **Several kingdoms** share it. Edric's kingdom (name to be decided) is
   one of them, and its succession crisis grows into a continental war.
-- **Size:** about the size of the **United States**.
+- **Size:** roughly the area of the **United States** (a measure of size only; the shape is free).
 - **Edric's kingdom** lies in the **north-west**, on the coast of the **open ocean**. Its climate
   is **temperate and rainy**.
 - **Climates elsewhere:** arid deserts in the south; glaciers in the north; lakes big enough that
@@ -248,8 +257,9 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
   and trains, airships and lake boats carry the player between regions.
 
 - **Draft map:** "Veyland (draft)" in Atlas Desk (map id `mveyland1`), drawn by Claude from the
-  decisions above. Physical geography only; a proposal to redraw freely. Generator:
-  `tools/veyland_draft.py`.
+  decisions above. Physical geography only; a proposal to redraw freely. Coasts use the Land
+  tool's roughness (62 mainland, 45 islands); rivers come from an elevation model and always run
+  downhill into the sea or a lake. Generator: `tools/veyland_draft.py`.
 
 ### Nobility
 
@@ -361,7 +371,7 @@ marked *(proposal)* are not yet accepted.
 ## Open questions
 
 - Who murdered the father?
-- The full list of the barony's centres of power.
+- How many villages Merrivane has.
 - Did the aunt kill the count?
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
 - Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
