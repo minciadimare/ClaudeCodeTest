@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = HERE + '/map2'
+OUT = HERE + '/map3'
 os.makedirs(OUT, exist_ok=True)
 W, H = 2800, 1800
 random.seed(11)
@@ -137,15 +137,21 @@ def dseg(px, py, pts):
 # warp coordinates so ridges wander
 Xw = X + (fbm(X / 260 + 7.1, Y / 260, 4) - .5) * 160
 Yw = Y + (fbm(X / 260, Y / 260 + 3.3, 4) - .5) * 160
-RIDGES = {  # name: (polyline, height, half width px)
-    'coastal': ([(360, 300), (420, 450), (440, 620), (460, 800), (470, 980), (520, 1120)], 1.0, 42),
+RIDGES = {  # name: (polyline, height, half width px). Separate ranges with passes between them.
+    'coastal_n': ([(360, 300), (400, 450), (430, 620)], 1.0, 38),
+    'coastal_s': ([(455, 770), (470, 930), (515, 1090)], .85, 34),
+    'northern': ([(600, 320), (780, 300), (920, 320)], .5, 32),
     'border': ([(995, 500), (1005, 580), (1015, 660), (1025, 725)], .62, 16),
-    'spine': ([(1720, 230), (1740, 420), (1710, 620), (1740, 820), (1710, 1020), (1730, 1210)], 1.55, 62),
-    'southern': ([(560, 1170), (800, 1215), (1050, 1225), (1300, 1200), (1550, 1235), (1690, 1215)], 1.15, 46),
-    'volcanic': ([(1640, 1000), (1700, 1085), (1775, 1165)], 1.2, 30),
+    'spine_n': ([(1720, 230), (1740, 400), (1725, 560)], 1.5, 55),
+    'spine_c': ([(1745, 700), (1720, 830), (1735, 930)], 1.2, 46),
+    'volcanic': ([(1650, 1010), (1705, 1090), (1775, 1170)], 1.15, 32),
+    'south_w': ([(560, 1170), (700, 1200), (860, 1215)], 1.0, 40),
+    'south_c': ([(1010, 1225), (1160, 1215), (1310, 1200)], 1.1, 42),
+    'south_e': ([(1450, 1235), (1560, 1230), (1640, 1215)], .9, 36),
     'eastern': ([(2240, 380), (2340, 600), (2420, 830)], .5, 75),
     'southeast': ([(2100, 1250), (2230, 1300), (2330, 1370)], .7, 38),
-    'northern': ([(560, 330), (760, 300), (960, 320), (1150, 330)], .55, 40),
+    'ne': ([(2270, 270), (2390, 330)], .85, 30),
+    'prairie_hills': ([(1980, 880), (2080, 990)], .42, 45),
 }
 ridge = {}
 peaks = .7 + .6 * fbm(X / 60 + 1.7, Y / 60, 4)
@@ -155,11 +161,12 @@ for name, (pts, h, w) in RIDGES.items():
 RG = sum(ridge.values())
 
 # base slope: cost-distance to the sea or to the lakes' outlet line, with ridges as expensive ground (watersheds)
-outlet = [(1290, 190), (1320, 340), (1350, 540), (1385, 745)]
-seed = (~lg) | (dseg(X, Y, outlet) < 6)
+outlet = [(1290, 190), (1300, 330), (1250, 450), (1450, 520), (1290, 690), (1500, 760), (1300, 900)]
+seed = ~lg
 cost = (1 + 40 * RG) * (.25 + 2.2 * np.clip(fbm(X / 55 + 4, Y / 55, 4) - .25, 0, 1) + .8 * np.clip(fbm(X / 18 + 1, Y / 18 + 6, 3) - .3, 0, 1))
 gorge = dseg(X, Y, [(880, 545), (950, 600), (1075, 645), (1150, 670)]) < 8
 cost[gorge] = .6
+cost[dseg(X, Y, outlet) < 10] = .35
 P = np.full(GH * GW, np.inf)
 hp = []
 for i in np.flatnonzero(seed.ravel()):
@@ -187,9 +194,29 @@ E += RG
 E += .022 * fbm(X / 30 + 3, Y / 30, 3) + .008 * fbm(X / 10, Y / 10 + 8, 2)  # relief that makes rivers meander
 bowl = ((X - 1370) / 330) ** 2 + ((Y - 640) / 290) ** 2
 gl = (fbm(X / 70 + 2, Y / 70, 3) - .5) * .5
-E -= .09 * np.exp(-(((X - 1350) / 115) ** 2 + ((Y - 540) / 80) ** 2)) * (1 + gl)   # the great lake
-E -= .06 * np.exp(-(((X - 1385) / 80) ** 2 + ((Y - 745) / 55) ** 2)) * (1 + gl)    # second big lake
-E += .28 * (fbm(X / 30 + 9, Y / 30, 4) - .5) * np.clip(1.4 - bowl, 0, 1)               # glacial scour: many small basins
+BIG_LAKES = [(1250, 450, 80, 50, .07), (1450, 520, 90, 50, .07), (1290, 690, 70, 42, .06),
+             (1500, 760, 65, 40, .06), (1300, 900, 55, 34, .05), (1160, 600, 40, 28, .05)]
+for (lx, ly, rx, ry, dep) in BIG_LAKES:
+    E -= dep * np.exp(-(((X - lx) / rx) ** 2 + ((Y - ly) / ry) ** 2) ** 1.5) * (1 + gl)
+# small lakes elsewhere (kettle lakes, tarns), never in the deserts
+PITS = []
+pr = random.Random(5)
+while len(PITS) < 70:
+    px, py = pr.uniform(250, 2550), pr.uniform(220, 1500)
+    gi, gj = int(py // CS), int(px // CS)
+    if not lg[gi, gj] or bowl[gi, gj] < 1.3 or RG[gi, gj] > .35:
+        continue
+    if 860 < px < 1920 and py > 1240:   # deserts
+        continue
+    if px < 1100 and py > 1180 and px > 380:  # Mediterranean south-west: few
+        if pr.random() < .7: continue
+    PITS.append((px, py, pr.uniform(7, 16)))
+pitmask = np.zeros_like(E, bool)
+for (px, py, r) in PITS:
+    dd = ((X - px) / r) ** 2 + ((Y - py) / (r * .8)) ** 2
+    E -= .05 * np.exp(-dd * 1.2)
+    pitmask |= dd < 4
+E += .10 * (fbm(X / 30 + 9, Y / 30, 4) - .5) * np.clip(1.4 - bowl, 0, 1)               # glacial scour: many small basins
 E += .08 * np.exp(-(((X - 1300) / 220) ** 2 + ((Y - 1370) / 120) ** 2))  # desert plateau (canyons)
 # the Merrivane river's gorge through the small border range
 river_path = [(880, 545), (935, 590), (985, 612), (1015, 625), (1060, 640), (1110, 655)]
@@ -226,7 +253,7 @@ while heap:
                 heapq.heappush(heap, (ne, j))
 Ef = Ef.reshape(GH, GW)
 depth = Ef - E
-lake_ok = bowl < 1.3
+lake_ok = (bowl < 1.3) | pitmask
 lakeg = (depth > .003) & lg & lake_ok
 lab, n = ndi.label(lakeg)
 sizes = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
@@ -309,9 +336,9 @@ G = lambda m: m[CS // 2::CS, CS // 2::CS][:GH, :GW]   # sample a full-res mask o
 
 # ---------- rain and flow accumulation ----------
 rain = (1.0 + .9 * G(masks['kingdom']) + .9 * G(masks['rainforest']) - .5 * G(masks['glacier'])
-        - .45 * G(masks['prairie']) - .8 * G(masks['desert']) - .4 * G(masks['medSW']) - .4 * G(masks['medSE'])
+        - .45 * G(masks['prairie']) - 1.6 * G(masks['desert']) - .4 * G(masks['medSW']) - .4 * G(masks['medSE'])
         + .6 * np.clip(RG, 0, 1))
-rain = np.clip(rain, .12, 3).ravel()
+rain = np.clip(rain, .03, 3).ravel()
 acc = np.where(lg.ravel(), rain, 0.0)
 for i in reversed(order):
     j = down[i]
@@ -324,7 +351,8 @@ T = 55.0                                    # smallest drawn tributary (rain-wei
 lake_flat = lakeg.ravel()
 landf = lg.ravel()
 glac = (G(masks['glacier']) > .45).ravel()
-is_riv = landf & ~lake_flat & (acc >= T)
+dry = (G(masks['desert']) > .4).ravel()
+is_riv = landf & ~lake_flat & (acc >= np.where(dry, T * 130, T))
 up_count = np.zeros(N, np.int64)
 for i in np.flatnonzero(is_riv):
     j = down[i]
@@ -451,9 +479,9 @@ for step, lo, hi, kindf in ((20, .55, 99, 'm'), (28, .22, .55, 'h')):
                     kind = 'eruptingVolcano' if random.random() < .2 else 'volcano'
                 elif north or r > 1.9:
                     kind = 'snowyMountain'
-                elif ridge_at('coastal', x, y) > .4 or ridge_at('border', x, y) > .3 or ridge_at('northern', x, y) > .3:
+                elif any(ridge_at(k, x, y) > .3 for k in ('coastal_n', 'coastal_s', 'border', 'northern')):
                     kind = random.choice(['greenMountain', 'greenMountain', 'grayMountain'])
-                elif ridge_at('southern', x, y) > .4 or ridge_at('southeast', x, y) > .3:
+                elif any(ridge_at(k, x, y) > .3 for k in ('south_w', 'south_c', 'south_e', 'southeast')):
                     kind = random.choice(['brownMountain', 'brownMountain', 'grayMountain'])
                 else:
                     kind = random.choice(['grayMountain', 'brownMountain', 'grayMountain'])
@@ -473,7 +501,7 @@ def scatter(mask, thr, kinds, step, size, prob=.8, patch=None):
     for gy in np.arange(step / 2, H, step):
         for gx in np.arange(step / 2, W, step):
             x, y = gx + random.uniform(-step * .45, step * .45), gy + random.uniform(-step * .45, step * .45)
-            if at(mask, x, y) < thr or rg_at(x, y) > .3 or random.random() > prob:
+            if at(mask, x, y) < thr or rg_at(x, y) > .3 or random.random() > prob or (at(masks['glacier'], x, y) > .15 and 'snowyTree' not in kinds):
                 continue
             if patch is not None and fbm(np.array([x / patch[0]]), np.array([y / patch[0] + 4]), 3)[0] < patch[1]:
                 continue
@@ -483,11 +511,30 @@ def scatter(mask, thr, kinds, step, size, prob=.8, patch=None):
 
 
 forest_core = np.clip(masks['kingdom'] - masks['rainforest'] - masks['tundra'], 0, 1)
-merr = np.zeros((H, W), np.float32); merr[460:660, 830:985] = 1
-scatter(masks['rainforest'], .5, ['pine', 'pine', 'pine', 'deciduous'], 30, (34, 46), .85)
-scatter(forest_core, .45, ['deciduous', 'deciduous', 'pine', 'birch'], 34, (32, 44), .8, (5.0, .52))
-scatter(merr, .5, ['deciduous', 'autumnTree', 'pine'], 26, (32, 42), .9)
-scatter(masks['tundra'], .45, ['snowyTree', 'pine'], 40, (30, 40), .6)
+merr = np.zeros((H, W), np.float32); merr[460:680, 820:990] = 1
+# forests: dense stands (patchy, with clearings for farmland)
+scatter(masks['rainforest'], .5, ['pine', 'pine', 'pine', 'deciduous'], 17, (30, 40), .9, (4.0, .44))
+scatter(forest_core, .45, ['deciduous', 'deciduous', 'pine', 'birch'], 18, (28, 38), .9, (4.5, .53))
+scatter(merr, .5, ['deciduous', 'autumnTree', 'pine', 'deciduous', 'pine', 'deciduous'], 15, (28, 36), .95)
+scatter(masks['tundra'], .45, ['snowyTree', 'pine'], 24, (26, 34), .7, (3.5, .5))
+# woods in the temperate lowlands outside the kingdom (north of the southern ranges, west of the prairies)
+mid = np.clip(1 - masks['kingdom'] - masks['glacier'] - masks['prairie'] - masks['desert'] - masks['fens'], 0, 1) * (YY < 1150) * (XX < 1900)
+scatter(mid, .5, ['deciduous', 'pine', 'birch'], 20, (28, 36), .85, (5.0, .59))
+# forest-rich mountains: trees among and on the lower slopes of the wet ranges
+def mountain_woods(names, kinds, step=18, prob=.55):
+    for gy in np.arange(step / 2, H, step):
+        for gx in np.arange(step / 2, W, step):
+            x, y = gx + random.uniform(-step * .45, step * .45), gy + random.uniform(-step * .45, step * .45)
+            v = max(ridge_at(k, x, y) for k in names)
+            if not (.2 < v < .6) or random.random() > prob or at(masks['glacier'], x, y) > .15:
+                continue
+            w = random.uniform(26, 34)
+            if fits(x, y, w):
+                add(random.choice(kinds), x, y, w)
+mountain_woods(('coastal_n', 'coastal_s'), ['pine', 'pine', 'deciduous'], 20, .35)
+mountain_woods(('border',), ['deciduous', 'pine', 'autumnTree'], 15, .7)
+mountain_woods(('northern', 'spine_c'), ['pine'], 22, .35)
+mountain_woods(('southeast',), ['sparseTree', 'pine'], 22, .4)
 scatter(masks['fens'], .5, ['reeds', 'swampFronds'], 30, (30, 40), .8)
 scatter(masks['prairie'], .5, ['grass', 'grass', 'bush'], 60, (28, 38), .5)
 scatter(masks['desert'] - masks['canyon'], .5, ['dunes'], 70, (50, 70), .55)
@@ -512,7 +559,7 @@ def text(s, x, y, size=8, **kw):
 
 texts = [
     text('VEYLAND', 1400, 55, 22, spacing=12, col='#E8DFC8'),
-    text('(draft 2: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
+    text('(draft 3: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
     text('Coastal range', 560, 520, 6, rot=-80),
     text('The great spine', 1820, 600, 8, rot=-85),
     text('Southern range', 1100, 1160, 7),
@@ -535,7 +582,7 @@ texts = [
     text("Edric's kingdom (borders not drawn)", 760, 265, 6, col='#FFE9A8'),
 ]
 notes = [{'x': 2640, 'y': 120, 'title': 'About this draft',
-          'html': '<p><b>Draft 2 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
+          'html': '<p><b>Draft 3 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
                   'climate zones. No borders or politics yet.</p>'
                   '<p>Scale: one grid square (50 px) = 100 km. Coasts roughened like the Land tool at roughness 62 '
                   '(mainland) and 45 (islands).</p>'

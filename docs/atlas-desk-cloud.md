@@ -80,3 +80,10 @@ Rules:
 - To delete a map, set the document to `{id, name, deleted: true, savedAt: now}` and delete its assets.
 - Region maps: copy `link` from an existing region map and change it. The parent's region box
   is in parent sheet pixels.
+
+## Checking a map before uploading
+
+`node tools/atlas_render.js DIR OUT` loads `atlas-desk/index.html` (keep it in sync with the live
+artifact) in headless Chromium with a mocked database, opens the map in `DIR`, and saves the app's
+own full-map preview as `OUT-preview.jpg`. Use it to see stamps as the app draws them; a quick
+PIL preview cannot.

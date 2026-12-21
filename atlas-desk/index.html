@@ -7852,6 +7852,107 @@ function artCastle(mat = 'stone') { /* walls, towers, keep and hall in the chose
   /* road from the gate down the mound */
   splatSurf(Bf, (s, t) => { const v = gm[1] + oy - 2 - t * 92, u = gm[0] + ox + (s - .5) * (26 + t * 12) - t * 10; return P0(u, v, mh(u, v) + .6); }, 50, 200, (s, t, x, y) => [...hexRGB('#a58a62').map(q => q * (.85 + fbm(x / 10, y / 10, 3) * .25)), 1]);
 }, (c, P2, rnd) => grassRing(c, rnd, 400, 438, 620, 140)); }
+
+/* ---------- Volcanoes (user, 2026-12-21): Volcano (quiet) and Erupting volcano. Original art: a stratovolcano built as a height field on the ground
+   (concave cone, crater bowl with a lip, radial gullies, old dark lava flows, green lower slopes) seen from above at an angle and drawn by
+   voxel columns at 2× (front to back, so the far rim hides behind the near one), lit from the upper left like the mountains. The erupting one adds
+   glowing lava in the crater and in rivers down the slopes (crusted, cooler downhill), a glow, an ash column lit orange from below, a lava
+   fountain and flying bombs. No ctx.filter (Safari on the iPad doesn't have it): blurs are made by scaling down and up. ---------- */
+function volcanoArt(erupt) { const W = 640, HC = 520, H = erupt ? 860 : HC, oy = H - HC;
+  return artMake(W, H, erupt ? 2213 : 2207, (c, rnd) => {
+  const R = 292, RC = 58, CX = 320, GW = 641, GV = 601, V0 = 300, HM = 420, KV = .42, KZ = .92, Y0 = oy + 386, S = 2;
+  const N = GW * GV, Z = new Float32Array(N).fill(-1), T = new Float32Array(N), LAVA = new Float32Array(N), OLD = new Float32Array(N), GUL = new Float32Array(N);
+  const prof = t => Math.pow(Math.max(0, 1 - t), 1.75), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
+  const oldF = [[Math.PI / 2 - .35, .92, 3], [Math.PI / 2 + .62, .8, 8], [Math.PI - .25, .7, 15], [.3, .75, 21]];
+  const live = erupt ? [[Math.PI / 2 + .12, .97, 31], [Math.PI / 2 - .85, .82, 37], [Math.PI / 2 + 1.0, .74, 43], [.15, .6, 47], [Math.PI - .2, .55, 53]] : [];
+  const flowAt = (fl, r, th, t) => { let best = 0; for (const [a0, len, k] of fl) { if (t > len || r < RC * .85) continue;
+      const ap = a0 + .5 * (fbm(r / 85 + k, k * 1.7, 2) - .5), d = Math.abs(wrap(th - ap)) * r, w = 4 + r * .05 * (.8 + .4 * fbm(r / 30, k, 2));
+      const s = Math.exp(-((d / w) ** 2)) * (1 - ss01(len - .14, len, t)); if (s > best) best = s; } return best; };
+  for (let gv = 0; gv < GV; gv++) for (let gu = 0; gu < GW; gu++) { const i = gv * GW + gu, dx = gu - CX, dv = gv - V0, r = Math.hypot(dx, dv), th = Math.atan2(dv, dx);
+    const R0 = R * (1 + .14 * (fbm(Math.cos(th) * 1.6 + 11, Math.sin(th) * 1.6 + 3, 3) - .5)), t = r / R0; T[i] = t; if (t >= 1) continue;
+    const rimZ = HM * prof(RC / R0); let z = r < RC ? rimZ - (erupt ? 72 : 60) * Math.pow(1 - (r / RC) ** 2, .7) : HM * prof(t);
+    z += 10 * Math.exp(-(((r - RC) / 9) ** 2));
+    const ca = Math.cos(th), sa = Math.sin(th), q1 = fbm(ca * 5 + sa * 1.3 + 40, sa * 5 - ca * 1.3 + r / 160, 3), q2 = fbm(ca * 11 + 7, sa * 11 + r / 90, 2);
+    const rid = 1 - Math.abs(2 * q1 - 1), rid2 = 1 - Math.abs(2 * q2 - 1), band = ss01(RC * 1.15, RC * 2.6, r) * (1 - ss01(.7, 1, t));
+    GUL[i] = band * (Math.pow(1 - rid, 2.2) * .75 + Math.pow(1 - rid2, 3) * .45); z -= 26 * GUL[i] * (.5 + .9 * fbm(ca * 2 + 2, sa * 2 + r / 60, 2));
+    z += (fbm(gu / 26 + 3, gv / 26, 4) - .5) * 14 * (.4 + t) + (fbm(gu / 7, gv / 7, 2) - .5) * 4;
+    const o = flowAt(oldF, r, th, t); OLD[i] = o; z += 4 * o;
+    if (erupt) { const s = Math.max(flowAt(live, r, th, t), r < RC * .78 ? ss01(RC * .78, RC * .5, r) : 0); LAVA[i] = s; z += 5 * s * (r > RC ? 1 : 0); }
+    Z[i] = Math.max(0, z); }
+  /* colour per ground cell */
+  const CR = new Float32Array(N), CG = new Float32Array(N), CB = new Float32Array(N), L = [-.72, .32, .62], ll = Math.hypot(...L), Lx = L[0] / ll, Ly = L[1] / ll, Lz = L[2] / ll;
+  const rk = hexRGB('#5e564e'), rkL = hexRGB('#a49786'), rkD = hexRGB('#28231f'), ash = hexRGB('#857b71'), ox = hexRGB('#94553a'), basalt = hexRGB('#2a2726');
+  const vg = hexRGB(PAL_GREEN.mid), vgL = hexRGB(PAL_GREEN.lit), vgD = hexRGB(PAL_GREEN.deep);
+  const lavaC = s => s > .8 ? [255, 214 + 30 * (s - .8) * 5, 120 + 100 * (s - .8) * 5] : s > .5 ? [255, 120 + 94 * (s - .5) / .3, 30 + 90 * (s - .5) / .3] : [150 + 210 * s, 40 + 160 * s, 20 + 20 * s];
+  const zAt = (u, v) => { u = Math.max(0, Math.min(GW - 1, u)); v = Math.max(0, Math.min(GV - 1, v)); const z = Z[v * GW + u]; return z < 0 ? 0 : z; };
+  for (let gv = 1; gv < GV - 1; gv++) for (let gu = 1; gu < GW - 1; gu++) { const i = gv * GW + gu; if (Z[i] < 0) continue;
+    const gx = (zAt(gu + 1, gv) - zAt(gu - 1, gv)) / 2, gy = (zAt(gu, gv + 1) - zAt(gu, gv - 1)) / 2, nl = Math.hypot(gx, gy, 1), nx = -gx / nl, ny = -gy / nl, nz = 1 / nl;
+    const t = T[i], r = Math.hypot(gu - CX, gv - V0), lam = Math.max(0, nx * Lx + ny * Ly + nz * Lz);
+    const lit = Math.max(0, Math.min(1.05, .14 + lam * .92 - GUL[i] * .12 - (r < RC ? .25 * (1 - r / RC) : 0)));
+    const tone = (A, Lc, D) => [0, 1, 2].map(j => lit > .72 ? A[j] + (Lc[j] - A[j]) * Math.min(1, (lit - .72) * 2.2) : D[j] + (A[j] - D[j]) * Math.min(1, lit / .72));
+    const n1 = fbm(gu / 11 + 7, gv / 11, 3), vegK = Math.min(1, Math.max(0, ss01(.62, .88, t) * (nz * 1.3 - .2) + (n1 - .5) * .7 * ss01(.5, .7, t))) * (1 - OLD[i]);
+    let col = tone(rk, rkL, rkD); const ashK = (1 - ss01(.15, .6, t)) * .35 * (.7 + .6 * n1); col = col.map((v, j) => v + (ash[j] * Math.min(1.1, lit + .2) - v) * ashK);
+    const oxK = Math.exp(-(((r - RC) / 14) ** 2)) * .55 + (r < RC ? .25 : 0); col = col.map((v, j) => v + (ox[j] * Math.min(1, lit + .15) - v) * oxK * (.6 + .5 * n1));
+    col = col.map((v, j) => v + (basalt[j] * (.55 + .6 * lit) - v) * OLD[i] * .85);
+    const vv = tone(vg, vgL, vgD); col = col.map((v, j) => v + (vv[j] - v) * vegK);
+    const g = 1 + (hash2(gu, gv, 5) - .5) * .08; col = col.map(v => v * g);
+    if (LAVA[i] > .05) { const s = LAVA[i], cool = erupt ? ss01(.2, .95, t) : 0, crust = ss01(.45, .62, fbm(gu / 5 + 3, gv / 5, 3) + cool * .35), e = s * (1 - crust * (.55 + .4 * cool));
+      const lc = lavaC(Math.min(1, e * (1.15 - cool * .4))); col = col.map((v, j) => v + (lc[j] - v) * Math.min(1, s * 1.4) * (1 - crust * .75)); LAVA[i] = e; }
+    CR[i] = col[0]; CG[i] = col[1]; CB[i] = col[2]; }
+  /* draw: columns at 2×, front to back */
+  const BW = W * S, BH = H * S, [bc, bx] = layerCanvas(BW, BH), im = bx.createImageData(BW, BH), d = im.data, E = new Float32Array(BW * BH);
+  for (let xs = 0; xs < BW; xs++) { const u = (xs + .5) / S, gu = Math.floor(u), fu = u - gu; if (gu < 0 || gu >= GW - 1) continue; let ymin = BH;
+    for (let v = GV - 1.001; v >= 0; v -= .5 / S) { const gv = Math.floor(v), fv = v - gv, i00 = gv * GW + gu, i10 = i00 + 1, i01 = i00 + GW, i11 = i01 + 1;
+      if (Z[i00] < 0 || Z[i10] < 0 || Z[i01] < 0 || Z[i11] < 0) { const iN = (fv < .5 ? i00 : i01) + (fu < .5 ? 0 : 1); if (Z[iN] < 0) continue; }
+      const bl = A => { const a = A[i00] < 0 && A === Z ? 0 : A[i00]; return (A[i00] * (1 - fu) + A[i10] * fu) * (1 - fv) + (A[i01] * (1 - fu) + A[i11] * fu) * fv; };
+      const ok = Z[i00] >= 0 && Z[i10] >= 0 && Z[i01] >= 0 && Z[i11] >= 0, iN = (fv < .5 ? i00 : i01) + (fu < .5 ? 0 : 1);
+      const z = ok ? bl(Z) : Z[iN], sy = S * (Y0 + (v - V0) * KV - z * KZ), y0 = Math.max(0, Math.ceil(sy)); if (y0 >= ymin) continue;
+      const r_ = ok ? bl(CR) : CR[iN], g_ = ok ? bl(CG) : CG[iN], b_ = ok ? bl(CB) : CB[iN], e = ok ? bl(LAVA) : LAVA[iN], t = ok ? bl(T) : T[iN], a = 255 * (1 - ss01(.9, 1, t));
+      for (let y = y0; y < ymin; y++) { const k = (y * BW + xs) * 4; d[k] = r_; d[k + 1] = g_; d[k + 2] = b_; d[k + 3] = a; E[y * BW + xs] = e; } ymin = y0; } }
+  /* inked silhouette: dark rim on edge pixels against the sky */
+  for (let y = 1; y < BH - 1; y++) for (let x = 1; x < BW - 1; x++) { const k = y * BW + x; if (d[k * 4 + 3] < 200) continue;
+    if (d[(k - BW) * 4 + 3] < 30 || d[(k - 2 * BW > 0 ? k - 2 * BW : k) * 4 + 3] < 30 || d[(k - 1) * 4 + 3] < 30 || d[(k + 1) * 4 + 3] < 30) for (let j = 0; j < 3; j++) d[k * 4 + j] *= .5; }
+  bx.putImageData(im, 0, 0);
+  const cone = document.createElement('canvas'); cone.width = W; cone.height = H; const cc = cone.getContext('2d'); cc.imageSmoothingQuality = 'high'; cc.drawImage(bc, 0, 0, W, H);
+  /* the foot fades into the land, as on the mountains */
+  cc.save(); cc.globalCompositeOperation = 'destination-out'; const fg = cc.createLinearGradient(0, oy + 400, 0, H); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(.55, 'rgba(0,0,0,.5)'); fg.addColorStop(.85, 'rgba(0,0,0,1)'); cc.fillStyle = fg; cc.fillRect(0, oy + 400, W, HC - 400); cc.restore();
+  const rimY = Y0 - (HM * prof(RC / R) + 6) * KZ;   /* screen height of the crater */
+  if (!erupt) { c.drawImage(cone, 0, 0); return; }
+  /* ash column: puffs in a height field, leaning a little with the wind, lit orange from below */
+  const PX0 = 60, PX1 = 600, PY0 = 4, PY1 = Math.ceil(rimY + 30), PW = PX1 - PX0, PH = PY1 - PY0, Hf = new Float32Array(W * H), A = new Float32Array(W * H), puffs = [];
+  for (let k = 0; k < 64; k++) { const t = Math.pow(k / 63, .85), y = rimY - 6 - t * (rimY - 96), lean = 52 * Math.pow(t, 1.7), rad = 30 + 92 * Math.pow(t, 1.2), side = (rnd() - .5) * 2;
+    puffs.push([CX + lean + side * rad * .5, y + (rnd() - .5) * 16, rad * (.5 + rnd() * .28)]); }
+  for (let k = 0; k < 26; k++) { const a = -Math.PI * (.05 + .9 * rnd()), rr = 120 + rnd() * 50; puffs.push([CX + 52 + Math.cos(a) * rr, 118 + Math.sin(a) * rr * .45 + (rnd() - .5) * 18, 22 + rnd() * 26]); }
+  const big = puffs.slice(); for (const [px, py, r] of big) for (let j = 0; j < 4; j++) { const a = rnd() * 6.283, rr = r * (.75 + rnd() * .2); puffs.push([px + Math.cos(a) * rr, py + Math.sin(a) * rr * .9, r * (.22 + rnd() * .18)]); } /* cauliflower bumps */
+  for (let y = PY0; y < PY1; y++) for (let x = PX0; x < PX1; x++) { let sm = 0; for (const [px, py, r] of puffs) { const d2 = ((x - px) ** 2 + (y - py) ** 2) / (r * r); if (d2 < 1) sm += Math.exp(r * Math.sqrt(1 - d2) / 6); }
+    if (!sm) continue; const h = 6 * Math.log(sm); if (h <= 0) continue; const i = y * W + x, n = fbm(x / 11, y / 11, 3);
+    Hf[i] = h * .75 + n * 5; A[i] = Math.min(1, h / 9) * ss01(rimY + 6, rimY - 22, y) * (.88 + .24 * fbm(x / 8, y / 8, 2)); }
+  const plume = hfShade(W, H, Hf, (i, x, y) => { if (A[i] <= 0) return null; const up = ss01(rimY, 40, y), glow = ss01(rimY - 90, rimY, y) * Math.exp(-(((x - CX - 10) / 80) ** 2)) * .6;
+    const n = fbm(x / 30 + 9, y / 30, 3), base = [50 + 78 * up + 20 * (n - .5), 46 + 72 * up + 18 * (n - .5), 44 + 66 * up + 16 * (n - .5)], hot = [232, 104, 40]; return [...base.map((v, j) => v + (hot[j] - v) * glow), .04, 8, A[i] * 255]; }, {amb:.42});
+  /* emissive mask (lava) for the glow */
+  const [em, ec] = layerCanvas(BW, BH), eim = ec.createImageData(BW, BH), ed = eim.data; for (let k = 0; k < E.length; k++) if (E[k] > .05) { ed[k * 4] = 255; ed[k * 4 + 1] = 120 + 90 * E[k]; ed[k * 4 + 2] = 30; ed[k * 4 + 3] = 255 * Math.min(1, E[k] * 1.3); } ec.putImageData(eim, 0, 0);
+  const blur = (src, f) => { const w = Math.max(1, Math.round(W / f)), h = Math.max(1, Math.round(H / f)), [s1, x1] = layerCanvas(w, h); x1.imageSmoothingQuality = 'high'; x1.drawImage(src, 0, 0, w, h); const [s2, x2] = layerCanvas(W, H); x2.imageSmoothingQuality = 'high'; x2.drawImage(s1, 0, 0, W, H); return s2; };
+  c.drawImage(plume, 0, 0);
+  c.drawImage(cone, 0, 0);
+  /* lava fountain and flying bombs */
+  c.save(); c.lineCap = 'round';
+  /* fountain: a glowing spray of molten drops above the vent */
+  const fg2 = c.createRadialGradient(CX, rimY - 6, 2, CX, rimY - 6, 34); fg2.addColorStop(0, 'rgba(255,240,190,.95)'); fg2.addColorStop(.45, 'rgba(255,150,50,.7)'); fg2.addColorStop(1, 'rgba(220,60,20,0)');
+  c.fillStyle = fg2; c.beginPath(); c.ellipse(CX, rimY - 8, 30, 22, 0, 0, 7); c.fill();
+  for (let k = 0; k < 90; k++) { const vx = (rnd() - .5) * 70, vy = -(60 + rnd() * 110), tt = rnd() * .9, x = CX + (rnd() - .5) * 26 + vx * tt, y = rimY - 2 + vy * tt + 150 * tt * tt;
+    const hot = 1 - tt * .8, rr = .8 + rnd() * 1.8; c.fillStyle = `rgba(255,${Math.round(110 + 130 * hot)},${Math.round(30 + 120 * hot * hot)},${.55 + .45 * hot})`; c.beginPath(); c.arc(x, y, rr, 0, 7); c.fill(); }
+  for (let k = 0; k < 10; k++) { const dir = rnd() < .5 ? -1 : 1, vx = dir * (40 + rnd() * 120), vy = -(90 + rnd() * 100), x0 = CX + (rnd() - .5) * 24, y0 = rimY, T1 = .5 + rnd() * .6, pts = [];
+    for (let s = 0; s <= 1.0001; s += .05) { const tt = s * T1; pts.push([x0 + vx * tt, y0 + vy * tt + 260 * tt * tt]); }
+    const n = pts.length; for (let j = Math.max(1, n - 4); j < n; j++) { c.strokeStyle = `rgba(255,${120 + (j - n + 5) * 20},40,${(j - n + 5) / 6})`; c.lineWidth = 1.6; c.beginPath(); c.moveTo(...pts[j - 1]); c.lineTo(...pts[j]); c.stroke(); }
+    const [bx2, by2] = pts[n - 1]; c.fillStyle = '#2a1d16'; c.beginPath(); c.arc(bx2, by2, 2.2 + rnd() * 2, 0, 7); c.fill(); c.fillStyle = 'rgba(255,150,50,.9)'; c.beginPath(); c.arc(bx2 - .6, by2 - .6, 1.1, 0, 7); c.fill(); }
+  c.restore();
+  /* glow: wide and close, kept to where the cone or the ash is (no orange haze on empty sky), added on top */
+  const [gl, gc] = layerCanvas(W, H); gc.globalAlpha = .5; gc.drawImage(blur(em, 10), 0, 0); gc.globalAlpha = .35; gc.drawImage(blur(em, 28), 0, 0); gc.globalAlpha = 1;
+  const rg = gc.createRadialGradient(CX, rimY, 4, CX, rimY, 120); rg.addColorStop(0, 'rgba(255,170,70,.55)'); rg.addColorStop(.4, 'rgba(255,90,30,.18)'); rg.addColorStop(1, 'rgba(255,60,20,0)'); gc.fillStyle = rg; gc.fillRect(CX - 130, rimY - 130, 260, 260);
+  gc.globalCompositeOperation = 'destination-in'; const [mk, mc] = layerCanvas(W, H); mc.drawImage(plume, 0, 0); mc.drawImage(cone, 0, 0); gc.drawImage(mk, 0, 0);
+  c.save(); c.globalCompositeOperation = 'lighter'; c.drawImage(gl, 0, 0); c.restore();
+}); }
+const artVolcano = () => volcanoArt(false), artEruptingVolcano = () => volcanoArt(true);
 /* ---------- end paint kit ---------- */
 const STAMPS = { /* base = width at 100% scale, relative to the mountain */
   greenMountain:{name:'Green mountains', base:1, art:() => (greenMountainMips ||= mountainArt(PAL_GREEN, 1307)), draw:drawGreenMountain},
@@ -7992,7 +8093,7 @@ for (const [vid, name, kind, key] of [['thunderbird', 'Thunderbird', 'thunder', 
 }
 /* batch 10 (user's list, 2026-11-24): plural names as the user wrote them */
 Object.assign(STAMPS, {
-  grayMountain:artStamp('Gray mountains', 1, artGrayMountain), grayTunnel:artStamp('Gray mountain tunnel', 1, artGrayTunnel),
+  grayMountain:artStamp('Gray mountains', 1, artGrayMountain), grayTunnel:artStamp('Gray mountain tunnel', 1, artGrayTunnel), volcano:artStamp('Volcano', 1.1, () => artVolcano()), eruptingVolcano:artStamp('Erupting volcano', 1.1, () => artEruptingVolcano()), /* user, 2026-12-21 */
   snowyTree:artStamp('Snowy trees', .45, artSnowyPine), dunes:artStamp('Dunes', 1.2, artDunes), cliffRamp:artStamp('Cliff ramps', 1.4, artCliffRamp),
   qilin:artStamp('Qilin', 1.1, artQilin), kun:{...artStamp('Kun', 1.7, artKun), lake:true}, kraken:{...artStamp('Krakens', 1.8, artKraken), lake:true},
   werewolf:artStamp('Werewolves', .3, artWerewolf), vampire:artStamp('Vampires', .3, artVampire), witch:artStamp('Witches', .27, artWitch), sorcerer:artStamp('Sorcerers', .27, artSorcerer),
@@ -8146,7 +8247,7 @@ for (const [pk, pn] of VARIANTS.phoenix.pose.opts) { STAMPS['phoenix_' + pk].mat
 const STAMP_LIST = [...Object.keys(STAMPS).filter(k => !STAMPS[k].hidden), ...BRIDGE_MATS.map(([mk]) => 'bridge_' + mk), ...Object.keys(VARIANTS)]; /* every catalog entry */
 /* catalog categories (user's grouping, 2026-11-24), shown as collapsible sections; more will come with new stamps */
 const STAMP_CATS = [
-  ['Mountains', ['greenMountain', 'brownMountain', 'snowyMountain', 'grayMountain', 'greenHills', 'brownHills', 'snowyHills', 'mountainTunnel', 'brownTunnel', 'snowyTunnel', 'grayTunnel']], /* every one placed with a slight random shade, like plain dragons (user, 2026-12-07) */
+  ['Mountains', ['greenMountain', 'brownMountain', 'snowyMountain', 'grayMountain', 'greenHills', 'brownHills', 'snowyHills', 'mountainTunnel', 'brownTunnel', 'snowyTunnel', 'grayTunnel', 'volcano', 'eruptingVolcano']], /* every one placed with a slight random shade, like plain dragons (user, 2026-12-07) */
   ['Rocks & terrain', ['cliffs', 'cliffRamp', 'cave', 'rubble', 'stones', 'dunes']],
   ['Plants', ['tree', 'deciduous', 'pine', 'palm', 'sparseTree', 'deadTree', 'stoneTree', 'stump', 'shatteredStump', 'treeTrunk', 'fallenTree', 'giantRoots', 'cutLogs', 'splitLogs', 'fruitTree', 'birch', 'autumnTree', 'bush', 'whiteFlowerBush', 'autumnBush', 'moss', 'reeds', 'leafyPlant', 'wheat', 'thistle', 'basil', 'dandelion', 'primrose', 'nightshade', 'lilyPads', 'lilyPadsFlower', 'lilyFlower', 'swampFronds', 'boletus', 'flyAgaric', 'polypore', 'grass', 'rose', 'roseBush', 'snowyTree']],
   ['Ships', ['canoe', 'raft', 'sailShip', 'caravel', 'galleon', 'warship', 'wreck', 'ghostShip']],
@@ -8563,7 +8664,7 @@ function lineFinish() { const c = ld.cur; ld.cur = null; LSNAP.hit = null; if (!
 const stamp = {on:false, kind:'greenMountain', bridgeType:'arch', towerMat:'stone', wallMat:'wood', fcityMat:'stone', fortMat:'stone', castleMat:'stone', dragonType:'red', dragonPose:'flying', serpentType:'blue', spiritType:'fire', tbPose:'flying', phPose:'flying', phType:'fire', wyvType:'green', wyvPose:'flying', magSex:'male', bannerCol:'red', flagCol:'red', pennantCol:'red', cloudType:'fair', nobleType:'manor', villaType:'mediterranean', fruitType:'apple', smallCol:'red', tone:null, scale:1, rot:0, flipH:false, flipV:false, layer:0, mouse:null, drag:null, density:100, mode:'place', place:'one', area:40, erase:40};
 for (const [id] of TW_ITEMS) stamp[id + 'Mat'] = 'steel'; /* tools and weapons start in steel */
 for (const [id] of SIEGE_ITEMS) stamp[id + 'Mat'] = 'wood'; stamp.bridgeMat = 'wood'; stamp.horseCol = 'bay'; stamp.wolfCol = 'grey'; stamp.foxCol = 'red'; stamp.askType = 'deer'; stamp.tileMat = 'stone'; stamp.shirtCol = 'white'; stamp.dressCol = 'blue'; stamp.hatCol = 'brown'; stamp.trousersCol = 'brown'; stamp.cloakCol = 'green'; stamp.cowCol = 'bw'; for (const [g] of AS_GRADES) { stamp[`as_${g}Elem`] = 'fire'; stamp[`as_${g}Form`] = 'random'; } stamp.nobleSex = 'male'; stamp.penMat = 'black'; stamp.cpType = 'king'; stamp.cpCol = 'white'; stamp.shieldRoundMat = stamp.shieldSmallMat = stamp.shieldLargeMat = stamp.heaterMat = 'wood'; stamp.sheepCol = 'white'; stamp.pigCol = 'pink'; for (const b of ['eagle', 'raven', 'condor', 'dove', 'nightingale', 'sparrow', 'crow', 'vulture']) stamp[b + 'Pose'] = 'flying'; for (const j of ['crown', 'ring', 'necklace', 'earrings']) stamp[j + 'Mat'] = 'gold'; stamp.roofMat = 'terracotta'; stamp.pgPose = 'flying'; stamp.grPose = 'flying'; stamp.skullType = 'deer'; stamp.wjMat = 'stone'; stamp.wjShape = 'corner'; stamp.pillarMat = 'stone'; stamp.foodType = 'chicken'; Object.assign(stamp, {dockMat:'wood', rtMat:'wood', ltMat:'wood'});
-for (const k of ['greenMountain', 'brownMountain', 'snowyMountain', 'grayMountain', 'greenHills', 'brownHills', 'snowyHills', 'mountainTunnel', 'brownTunnel', 'snowyTunnel', 'grayTunnel']) if (STAMPS[k]) STAMPS[k].plain = true; /* hills and mountains: a slight random shade each (user, 2026-12-07) */
+for (const k of ['greenMountain', 'brownMountain', 'snowyMountain', 'grayMountain', 'greenHills', 'brownHills', 'snowyHills', 'mountainTunnel', 'brownTunnel', 'snowyTunnel', 'grayTunnel', 'volcano', 'eruptingVolcano']) if (STAMPS[k]) STAMPS[k].plain = true; /* hills and mountains: a slight random shade each (user, 2026-12-07) */
 const newTone = () => [Math.round((Math.random() * 2 - 1) * 9), +(.9 + Math.random() * .2).toFixed(3), +(.88 + Math.random() * .27).toFixed(3)]; /* hue ±9°, brightness 0.9–1.1, saturation 0.88–1.15 */
 function stampAt(p, size) { /* the stamp that would be placed at p; plain-coloured dragons and serpents carry the shade waiting for the next placement */
   const st = {kind:stamp.kind, x:p.x, y:p.y, size:size || STAMP_BASE * STAMPS[stamp.kind].base * stamp.scale, rot:stamp.rot, flipH:stamp.flipH, flipV:stamp.flipV, layer:stamp.layer};
