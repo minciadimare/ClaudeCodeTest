@@ -78,7 +78,7 @@ def ring_at(deg):  # the point of the holy ring in a direction (0 = east, 90 = s
 J2 = (1160, 1218)                                       # N/L/D meeting point
 J3 = (470, 875)                                         # K/N/F meeting point, on the coastal range
 J4 = (935, 1222)                                        # N/F/D meeting point
-K_L = [(1110, gedge(1110)), (1140, 470), (1158, 560), (1165, 650), (1150, 740), (1150, 800), (1168, 860), (1176, 925), ring_at(-90)]
+K_L = [(1110, gedge(1110)), (1140, 470), (1158, 560), (1165, 650), (1145, 740), (1115, 790), (1096, 850), (1096, 910), ring_at(-125)]  # west of Ulmstead's lake
 # N: the new landlocked kingdom between Edric's kingdom and the federation; the federation keeps the coast
 K_N = [ring_at(180), (1060, 960), (940, 905), (790, 885), (640, 878), J3]
 K_F = [J3, (380, 868), (290, 860)]
@@ -230,8 +230,8 @@ def isle_lbl(k, s, x, y):  # a small tag in the owner's colour by each island gr
 
 
 texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane', 'Varn')]
-texts += [dict(t, x=1085, y=835) for t in vec['texts'] if t['text'] == 'Ulmstead']   # west shore of its lake, on the border
-texts += [text('(states draft 4, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
+texts += [dict(t, x=1035, y=830) for t in vec['texts'] if t['text'] == 'Ulmstead']   # west shore of its lake, on the border
+texts += [text('(states draft 5, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
 texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 690, 600, 12)
 texts += state_lbl('L', 'THE EASTERN NEIGHBOUR', 'across the lake country', 1450, 560, 10)
 texts += state_lbl('P', 'THE PRAIRIE POWER', 'large inland state', 2180, 700, 12)
@@ -266,8 +266,8 @@ def inside_holy(x, y, pad=8):
 
 
 stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y'])] + [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
-notes = [{'x': 2640, 'y': 120, 'title': 'States draft 4',
-          'html': '<p><b>States draft 4 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
+notes = [{'x': 2640, 'y': 120, 'title': 'States draft 5',
+          'html': '<p><b>States draft 5 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
                   '<ul><li><b>Colour tints</b> show who owns what, islands included: each island takes its owner\'s colour.</li>'
                   '<li><b>Red dashed lines</b> are land borders. They are ordinary lines; the tints are painted, so '
                   'if you move a border, repaint the tint too (or ask Claude to regenerate).</li>'
