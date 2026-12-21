@@ -126,12 +126,15 @@ In fact they fall into four groups:
 
 ## The barony
 
-- **Economy:** trade and commerce are central.
-  - A developed **seaport**. What it trades is open. The silk-and-spice route through Merrivane
-    was **removed**: it would have made Merrivane important in the past. It may return later as a
-    story element.
-  - **Mines of a new, invented mineral**, to be defined precisely later. "Iron" elsewhere in this
-    bible is a placeholder for it.
+- **Economy:** to be redefined (it was "trade and commerce", which relied on the port).
+  - **No seaport.** Merrivane may be **landlocked** (tentative), which makes the railway more
+    important. The silk-and-spice route was removed; it may return later as a story element.
+  - **The mine:** Merrivane has a mine of the **new, invented mineral** (to be defined later;
+    "iron" elsewhere in this bible is a placeholder for it). It is one of the best-quality mines
+    in the kingdom. It matters because it is the **only mine in a weak territory**, so outside
+    forces can easily exploit it.
+  - **The mine is secret at the start.** Only the people involved in the smuggling know it exists.
+    Discovering it is part of the Act 1 investigation.
   - A **railway** is being built. Whoever gets it routed through their land becomes immensely
     rich.
 - **Name:** the **Barony of Merrivane**, on the continent of **Veyland**.
@@ -205,8 +208,7 @@ prayer recites it and the faithful recite it back.
   itself and (b) secret movements of weapon materials signal unrest in the kingdom. Her
   investigation and Edric's lead them to the same place, where they meet.
 - The first encounter is **hostile**: each takes the other for one of the smugglers.
-- **Meeting place:** kept open. Options: an abandoned mine shaft, a hidden depot in the forest,
-  a port warehouse.
+- **Meeting place:** kept open. Options: the secret mine, a hidden depot in the forest.
 - **Rejected:** that they knew each other before (for example at the academy). Their love story
   starts new, in the game.
 
@@ -217,10 +219,16 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
 
 - **Continent:** Veyland. **Several kingdoms** share it. Edric's kingdom (name to be decided) is
   one of them, and its succession crisis grows into a continental war.
-- **Climate of Edric's kingdom:** temperate and rainy.
+- **Size:** about the size of the **United States**.
+- **Edric's kingdom** lies in the **north-west**, on the coast of the **open ocean**. Its climate
+  is **temperate and rainy**.
+- **Climates elsewhere:** arid deserts in the south; glaciers in the north; lakes big enough that
+  sailing across is faster than walking round; temperate Mediterranean regions. More may be added.
+- **The mineral** is found in a few mines across the continent.
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
   Merrivane; Ulmstead lies beyond Varn.
-- **Ulmstead March** borders **another nation**.
+- **Ulmstead March** borders **another nation**. The border region is full of **rivers and many
+  lakes, big and small**.
 - **The Faith's main temple** is in the **second-largest city of the kingdom**. Which city, and
   what it is famous for, will be decided later.
 
@@ -232,8 +240,7 @@ Target length: **up to 15 hours** (the author's limit). The structure below is a
 marked *(proposal)* are not yet accepted.
 
 **Prologue: the funeral** (cinematic)
-- Edric comes home from the academy for his father's funeral. *(proposal: he arrives by
-  steamship at the port.)*
+- Edric comes home from the academy for his father's funeral.
 - **Seraphine, the local sun priestess, officiates the funeral.**
 - Edric feels the stares and hostility of Isolde and the vassals.
 - Isolde arrives with Albrecht and her retinue and, because the mother is too sick, claims the
@@ -253,7 +260,7 @@ marked *(proposal)* are not yet accepted.
   each belongs to. *(proposal: those he wins over fight beside him in the great battle.)*
 
 **Chapter 3: The iron**
-- *(proposal: as an engineer, Edric notices the mine's output does not match the port's records.)*
+- **Discovering that the mine exists** is part of the investigation.
 - He follows the smuggling route and meets **Wren**. The first encounter is hostile: each takes
   the other for a smuggler. It ends in an uneasy truce.
 
@@ -312,6 +319,8 @@ marked *(proposal)* are not yet accepted.
 - Is Lucan Thorne Edric's bastard uncle?
 - Which prince or princess the royal faction answers to.
 - The new mineral: what it is, what it powers, its name.
+- Is Merrivane landlocked? What is its economy without the port?
+- Did Baron Rowan know about the secret mine?
 - The royal succession crisis: who claims, and how Edric becomes relevant.
 - What makes the setting distinctive beyond the steampunk look?
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
@@ -332,7 +341,7 @@ marked *(proposal)* are not yet accepted.
   from it; for example, her dowry or the alliance paid for the port. Her revenge is to take
   back what her sale bought.
 - **The aunt's takeover as gameplay.** She takes over concrete things one by one: the guard,
-  the treasury, the port authority, the mine foremen, the vassals' oaths. Act 1 becomes a race
+  the treasury, the vassals' oaths. Act 1 becomes a race
   to hold or win them back. Winning over undecided vassals decides who joins the party and who
   fights in the great battles.
 - **Sister before she joins.** She notices things the protagonist doesn't, or goes where he
@@ -356,4 +365,6 @@ Ideas the author has rejected. Do not reintroduce them.
 - **The burning tied to Merrivane** (Rowan ordering or allowing it; the temple on Merrivane land).
 - **The mother's poison being a Faith drug.**
 - **Edric and Wren knowing each other before the game** (for example at the academy).
+- **A seaport in Merrivane**, and the silk-and-spice trade through it (may return later as a
+  story element elsewhere).
 - **Wren bringing an escort** (pathfinders) to the siege or to the first meeting.
