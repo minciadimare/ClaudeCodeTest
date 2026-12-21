@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = HERE + '/map4'
+OUT = HERE + '/map5'
 os.makedirs(OUT, exist_ok=True)
 W, H = 2800, 1800
 random.seed(11)
@@ -189,27 +189,28 @@ def skeleton(cx, cy, length, ang, arms):
 
 
 # (centre x, centre y, length, angle, arms, width, depth)
-BIG = [(1180, 520, 190, 2.2, 1, 20, .08), (1500, 470, 230, .35, 2, 22, .08), (1230, 770, 170, 1.4, 1, 15, .07),
-       (1510, 730, 200, 1.9, 1, 17, .07), (1360, 620, 120, .9, 1, 18, .07), (1350, 890, 140, .2, 1, 14, .06),
-       (2030, 285, 380, .05, 2, 30, .10),                     # the great northern lake, on the ice
-       (720, 640, 150, 1.2, 0, 11, .06), (2120, 620, 160, .6, 1, 15, .06), (2430, 1040, 110, 1.0, 1, 12, .06)]
+BIG = [(2010, 335, 210, .1, 1, 20, .1),                    # snowy north: one large lake, well inland
+       (1360, 620, 280, 1.05, 2, 30, .1),                   # lake country: one huge lake...
+       (1520, 935, 170, 2.6, 1, 16, .08), (1600, 740, 170, 1.9, 1, 17, .08), (1160, 870, 160, 1.3, 1, 15, .08),  # ...and three large
+       (720, 640, 140, 1.2, 0, 11, .06), (2130, 640, 150, .6, 1, 13, .06)]   # two near-large minor lakes
 LAKES = [(skeleton(cx, cy, L, a, arms), w, dep) for (cx, cy, L, a, arms, w, dep) in BIG]
-nbig = len(LAKES)
+nbig = 5
+spots = []
 tries = 0
-while len(LAKES) < nbig + 60 and tries < 5000:
+while len(LAKES) < len(BIG) + 8 and tries < 20000:          # eight small lakes, spread out
     tries += 1
     px, py = lr.uniform(250, 2550), lr.uniform(220, 1500)
     gi, gj = int(py // CS), int(px // CS)
-    if not lg[gi, gj] or RG[gi, gj] > .3 or coast[gi, gj] < 40:
+    if not lg[gi, gj] or RG[gi, gj] > .25 or coast[gi, gj] < 90:
         continue
     if 860 < px < 1920 and py > 1240:                         # deserts
         continue
-    if px > 380 and px < 1100 and py > 1180 and lr.random() < .7:
+    if any(math.hypot(px - c[0], py - c[1]) < c[2] * .6 + 120 for c in BIG):
         continue
-    if any(math.hypot(px - c[0], py - c[1]) < c[2] * .7 + 40 for c in BIG):
+    if any(math.hypot(px - q[0], py - q[1]) < 260 for q in spots):
         continue
-    LAKES.append((skeleton(px, py, lr.uniform(18, 60), lr.uniform(0, math.pi), lr.choice([0, 0, 1])),
-                  lr.uniform(5, 9), .05))
+    spots.append((px, py))
+    LAKES.append((skeleton(px, py, lr.uniform(30, 70), lr.uniform(0, math.pi), lr.choice([0, 1])), lr.uniform(6, 9), .05))
 # lake geometry on the grid: distance to the skeleton, with a wavy width for irregular shores
 Xl = X + (fbm(X / 40 + 5, Y / 40, 4) - .5) * 30
 Yl = Y + (fbm(X / 40, Y / 40 + 5, 4) - .5) * 30
@@ -228,11 +229,12 @@ kept = 0
 for k, (dn, dep) in enumerate(LD):
     m = (dn < 1.0) & lg
     if m.sum() < 4:
-        continue
+        print('lake', k, 'too small'); continue
     if (ndi.binary_dilation(m, iterations=3) & lakeg).any():
-        continue                                   # would touch another lake
-    if k >= nbig and (ndi.binary_dilation(m, iterations=2) & ~lg).any():
-        continue                                   # small lakes stay off the coast
+        print('lake', k, 'touches another'); continue   # would touch another lake
+    if (ndi.binary_dilation(m, iterations=12) & ~lg).any():
+        print('lake', k, 'too near the coast: skipped')
+        continue                                   # no lake near the sea: it would read as a bay
     lakeg |= m
     kept += 1
 print('lakes kept', kept, 'of', len(LD))
@@ -597,7 +599,7 @@ def text(s, x, y, size=8, **kw):
 
 texts = [
     text('VEYLAND', 1400, 55, 22, spacing=12, col='#E8DFC8'),
-    text('(draft 4: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
+    text('(draft 5: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
     text('Coastal range', 560, 520, 6, rot=-80),
     text('The great spine', 1820, 600, 8, rot=-85),
     text('Southern range', 1100, 1160, 7),
@@ -620,7 +622,7 @@ texts = [
     text("Edric's kingdom (borders not drawn)", 760, 265, 6, col='#FFE9A8'),
 ]
 notes = [{'x': 2640, 'y': 120, 'title': 'About this draft',
-          'html': '<p><b>Draft 4 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
+          'html': '<p><b>Draft 5 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
                   'climate zones. No borders or politics yet.</p>'
                   '<p>Scale: one grid square (50 px) = 100 km. Coasts roughened like the Land tool at roughness 62 '
                   '(mainland) and 45 (islands).</p>'
