@@ -66,24 +66,24 @@ for i in range(24):
     r = 42 * (1 + .18 * math.sin(3 * a + .7) + .08 * math.sin(5 * a))
     holy.append((HC[0] + math.cos(a) * r * 1.15, HC[1] + math.sin(a) * r * .9))
 holy.append(holy[0])
-H_TOP = min(holy, key=lambda p: abs(p[0] - 1392) + p[1] * .2 * 0 + (0 if p[1] < HC[1] else 1e9))
-H_BOT = min(holy, key=lambda p: abs(p[0] - 1405) + (0 if p[1] > HC[1] else 1e9))
 
 # ---------- borders (shared polylines between neighbours) ----------
-K_L1 = [(1290, gedge(1290)), (1330, 450), (1362, 520), (1370, 600), (1375, 680), (1365, 750), (1345, 835), H_TOP]  # down the lake's midline
-K_L2 = [H_BOT, (1395, 1060), (1410, 1150), (1385, 1212)]
+# Edric's kingdom (K) ends just east of Ulmstead and north of the old southern line;
+# the land it gave up goes to the eastern neighbour (L) and the trading federation (F).
+J1, J2 = (1205, 935), (1160, 1218)                     # K/L/F and F/L/D meeting points
+K_L = [(1200, gedge(1200)), (1235, 470), (1255, 560), (1262, 640), (1285, 720), (1272, 800), (1235, 870), J1]
+K_F = [J1, (1080, 975), (930, 1000), (760, 1005), (600, 995), (470, 990), (300, 985), (272, 985)]
+F_L = [J1, (1185, 1040), (1165, 1130), J2]
+F_D = [J2, (1010, 1226), (935, 1222), (905, 1340), (885, 1470), (870, 1600), (860, 1720)]
+L_D = [J2, (1310, 1200), (1385, 1212), (1450, 1236), (1560, 1231), (1612, 1226)]
 L_P = [(1728, gedge(1728)), (1740, 400), (1726, 560), (1742, 700), (1722, 830), (1738, 930), (1745, 958)]
-K_F = [(330, 1140), (430, 1150), (560, 1172), (700, 1200), (860, 1214), (935, 1222)]
-K_D = [(935, 1222), (1010, 1226), (1160, 1215), (1310, 1200), (1385, 1212)]
-L_D = [(1385, 1212), (1450, 1236), (1560, 1231), (1612, 1226)]
-F_D = [(935, 1222), (905, 1340), (885, 1470), (870, 1600), (860, 1720)]
 L_V = [(1612, 1226), (1592, 1110), (1615, 1000), (1745, 958)]
 P_V = [(1745, 958), (1838, 990), (1885, 1075), (1872, 1140)]
 P_S = [(1872, 1140), (2000, 1160), (2140, 1140), (2300, 1120), (2460, 1105), (2600, 1085), (2720, 1080)]
 V_S = [(1872, 1140), (1850, 1242)]
 V_D = [(1850, 1242), (1735, 1262), (1612, 1226)]
 D_S = [(1850, 1242), (1895, 1380), (1925, 1520), (1945, 1720)]
-BORDERS = [K_L1, K_L2, L_P, K_F, K_D, L_D, F_D, L_V, P_V, P_S, V_S, V_D, D_S]
+BORDERS = [K_L, K_F, F_L, F_D, L_D, L_P, L_V, P_V, P_S, V_S, V_D, D_S]
 
 
 def wiggle(pts, amp, seed, step=6):
@@ -128,16 +128,69 @@ def line(pts, col, size, dash='solid', opacity=1., layer=0, poly=False):
     return o
 
 
-lines = []
+lines, WIG = [], []
 for i, b in enumerate(BORDERS):
-    for run in on_land_runs(wiggle(b, 9, 3 + i)):
+    WIG.append(wiggle(b, 9, 3 + i))
+    for run in on_land_runs(WIG[-1]):
         lines.append(line(run, '#B0322A', 11, opacity=.38))          # soft band
         lines.append(line(run, '#4A100C', 3, 'dashed'))               # the border itself
 hp = wiggle(holy, 4, 77, 5)
 lines.append(line(hp, '#E8B830', 10, opacity=.55, poly=True))
 lines.append(line(hp, '#6A4A08', 3, 'dashed', poly=True))
-for run in on_land_runs(wiggle(frontier, 5, 41)):
+fp = wiggle(frontier, 5, 41)
+for run in on_land_runs(fp):
     lines.append(line(run, '#1E2A38', 5, 'dotted', opacity=1))     # tribal lands: a frontier, not a border
+
+# ---------- territories: land cut by the borders, then coloured ----------
+from PIL import ImageDraw
+bar = Image.new('L', (W, H), 0); bd = ImageDraw.Draw(bar)
+for P in WIG + [hp, fp]:
+    bd.line([tuple(map(float, q)) for q in P], fill=1, width=5)
+bar = np.asarray(bar) > 0
+STATES = {  # key: (name, tint, seed on the mainland)
+    'K': ("Edric's kingdom", '#D23A30', (700, 600)), 'L': ('Eastern neighbour', '#2F6BD8', (1500, 750)),
+    'P': ('Prairie power', '#F08C1A', (2200, 700)), 'F': ('Trading federation', '#18B0A0', (600, 1300)),
+    'S': ('Southern monarchy', '#9A3FD0', (2300, 1250)), 'D': ('Desert state', '#E0C020', (1400, 1450)),
+    'V': ('Volcanic state', '#202020', (1720, 1100)), 'H': ('Holy City of the Sun', '#F0C030', HC),
+    'I': ('Island state', '#30C040', None), 'T': ('Glacier tribes', None, (1900, 200))}
+KEYS = list(STATES)
+lab_all, _ = ndi.label(land > 0)
+mainland = lab_all == np.argmax(np.bincount(lab_all.ravel())[1:]) + 1
+terr = np.zeros((H, W), np.int16)                       # 0 = unassigned, else index+1 into KEYS
+cut, _ = ndi.label(mainland & ~bar)
+for k, (_, _, seed) in STATES.items():
+    if seed: terr[cut == cut[seed[1], seed[0]]] = KEYS.index(k) + 1
+isl, n_isl = ndi.label((land > 0) & ~mainland)
+
+
+def island_owner(cx, cy):
+    if cy < 230: return 'T'                              # northern isles, under the ice
+    if cx < 330: return 'K'                              # western archipelago
+    if cx < 800 and cy > 1480: return 'F'                # volcanic isles
+    if cx > 1950 and cy > 1420: return 'I'               # south-eastern islands: the island state
+    if cx > 2550: return 'P'                             # eastern isles
+    return None
+
+
+ISLES = {}
+for i, (sy, sx) in enumerate(ndi.find_objects(isl), 1):
+    cx, cy = (sx.start + sx.stop) / 2, (sy.start + sy.stop) / 2
+    k = island_owner(cx, cy)
+    if k: terr[isl == i] = KEYS.index(k) + 1; ISLES.setdefault(k, []).append((cx, cy))
+# slivers and the border pixels themselves go to the nearest assigned land
+_, (iy, ix) = ndi.distance_transform_edt(terr == 0, return_indices=True)
+terr = np.where(land > 0, terr[iy, ix], 0)
+paint = paint.astype(float)
+for k, (_, col, _) in STATES.items():
+    if not col: continue
+    m = ((terr == KEYS.index(k) + 1) & (land == 1)).astype(float)
+    m = ndi.gaussian_filter(m, 1.2)[..., None] * .42
+    rgb = np.array([int(col[i:i + 2], 16) for i in (1, 3, 5)], float)
+    paint[..., :3] = paint[..., :3] * (1 - m) + rgb * m
+AREA = {k: int((terr == KEYS.index(k) + 1).sum()) * 4 for k in KEYS}   # 1 px = 2 km x 2 km = 4 km2
+tot = sum(AREA.values())
+for k in KEYS:
+    print(f"{STATES[k][0]:22s} {AREA[k]:>9,} km2  {100 * AREA[k] / tot:5.1f}%")
 
 # ---------- labels ----------
 TXT = {'font': 'IM Fell English SC', 'bold': False, 'size': 8, 'rot': 0, 'layer': 0, 'flipH': False, 'flipV': False,
@@ -150,30 +203,48 @@ def text(s, x, y, size=8, **kw):
     t = dict(TXT, text=s, x=x, y=y, size=size); t.update(kw); return t
 
 
-STATE = dict(col='#FFF1D6', out={'on': True, 'col': '#3A0E0A', 'a': 1, 'w': 1.4}, spacing=4)
-GOV = dict(col='#FFF1D6', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1})
+def dark(col, f=.42):
+    return '#' + ''.join(f'{int(int(col[i:i + 2], 16) * f):02X}' for i in (1, 3, 5))
+
+
+def state_lbl(k, name, sub, x, y, size):
+    col = STATES[k][1]
+    return [text(name, x, y, size, col='#FFF4E0', out={'on': True, 'col': dark(col), 'a': 1, 'w': 1.6}, spacing=4),
+            text(sub, x, y + size * 2.9, 5, col='#FFF4E0', out={'on': True, 'col': dark(col, .3), 'a': 1, 'w': 1})]
+
+
+def isle_lbl(k, s, x, y):  # a small tag in the owner's colour by each island group
+    return text(s, x, y, 7, col='#FFF4E0', out={'on': True, 'col': dark(STATES[k][1], .55), 'a': 1, 'w': 1.6})
+
+
 texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane', 'Varn', 'Ulmstead')]
-texts += [
-    text('(states draft 1, over physical draft 7)', 1400, 1775, 6, col='#E8DFC8'),
-    text("EDRIC'S KINGDOM", 800, 760, 13, **STATE),
-    text('north-western kingdom', 800, 800, 5, **GOV),
-    text('THE EASTERN NEIGHBOUR', 1560, 590, 10, **STATE),
-    text('across the lake country', 1560, 620, 5, **GOV),
-    text('THE PRAIRIE POWER', 2180, 700, 12, **STATE),
-    text('large inland state', 2180, 738, 5, **GOV),
-    text('THE TRADING FEDERATION', 620, 1300, 9, **STATE),
-    text('league of city states, limited suffrage', 620, 1330, 5, **GOV),
-    text('THE SOUTHERN MONARCHY', 2250, 1230, 9, **STATE),
-    text('absolute rule, iron-fisted nobility', 2250, 1258, 5, **GOV),
-    text('THE DESERT STATE', 1380, 1380, 10, **STATE),
-    text('scattered: oases and caravan routes', 1380, 1410, 5, **GOV),
-    text('THE VOLCANIC STATE', 1735, 1060, 6, **STATE),
-    text('geothermal power', 1735, 1082, 4, **GOV),
-    text('HOLY CITY OF THE SUN', 1400, 1030, 6, col='#FFE6A0', out={'on': True, 'col': '#3A2A04', 'a': 1, 'w': 1.2}, spacing=2),
-    text('pope and cardinals', 1400, 1050, 4, **GOV),
-    text('GLACIER TRIBES', 1950, 240, 10, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}, spacing=4),
-    text('many small tribes, no state', 1950, 272, 5, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}),
-]
+texts += [text('(states draft 2, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
+texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 720, 690, 12)
+texts += state_lbl('L', 'THE EASTERN NEIGHBOUR', 'across the lake country', 1520, 560, 10)
+texts += state_lbl('P', 'THE PRAIRIE POWER', 'large inland state', 2180, 700, 12)
+texts += state_lbl('F', 'THE TRADING FEDERATION', 'league of city states, limited suffrage', 640, 1300, 9)
+texts += state_lbl('S', 'THE SOUTHERN MONARCHY', 'absolute rule, iron-fisted nobility', 2250, 1230, 9)
+texts += state_lbl('D', 'THE DESERT STATE', 'scattered: oases and caravan routes', 1380, 1380, 10)
+texts += state_lbl('V', 'THE VOLCANIC STATE', 'geothermal power', 1735, 1060, 6)
+texts += state_lbl('I', 'THE ISLAND STATE', 'insular state, government undecided', 2420, 1700, 9)
+texts += [text('HOLY CITY OF THE SUN', 1400, 1030, 6, col='#FFE6A0', out={'on': True, 'col': '#3A2A04', 'a': 1, 'w': 1.2}, spacing=2),
+          text('pope and cardinals', 1400, 1050, 4, col='#FFF4E0', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1}),
+          text('GLACIER TRIBES', 1950, 240, 10, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}, spacing=4),
+          text('many small tribes, no state', 1950, 272, 5, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}),
+          ]
+# a dashed ring in the owner's colour round each island group, with its name on top
+RING = {'K': "Edric's kingdom", 'F': 'Trading federation', 'P': 'Prairie power', 'I': 'Island state'}
+for k, tag in RING.items():
+    m = np.isin(isl, [i for i, (sy, sx) in enumerate(ndi.find_objects(isl), 1)
+                      if island_owner((sx.start + sx.stop) / 2, (sy.start + sy.stop) / 2) == k])
+    ys, xs = np.nonzero(m)
+    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
+    rx, ry = (xs.max() - xs.min()) / 2 + 45, (ys.max() - ys.min()) / 2 + 45
+    ring = [(cx + rx * math.cos(a), cy + ry * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 73)]
+    lines.append(line(ring, STATES[k][1], 4, 'dashed', opacity=.95, poly=True))
+    texts.append(isle_lbl(k, tag, cx, cy - ry - 14))
+
+
 def inside_holy(x, y, pad=8):
     a = math.atan2((y - HC[1]) / .9, (x - HC[0]) / 1.15)
     r = 42 * (1 + .18 * math.sin(3 * a + .7) + .08 * math.sin(5 * a))
@@ -181,16 +252,15 @@ def inside_holy(x, y, pad=8):
 
 
 stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y'])] + [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
-notes = [{'x': 2640, 'y': 120, 'title': 'States draft 1',
-          'html': '<p><b>States draft 1 by Claude</b>, drawn over physical draft 7. Names are placeholders.</p>'
-                  '<ul><li><b>Red dashed lines</b> are state borders. They follow ridges, lake midlines and desert edges.</li>'
-                  '<li><b>Gold ring</b>: the Holy City of the Sun, an enclave at the centre between Edric\'s kingdom and the eastern neighbour.</li>'
-                  '<li><b>Blue dotted line</b>: the edge of the glacier tribes\' lands. A frontier, not a state border.</li>'
-                  '<li>Island ownership: western archipelago to Edric\'s kingdom, volcanic isles to the federation, '
-                  'south-eastern islands to the southern monarchy, eastern isles to the prairie power, northern isles to the tribes.</li></ul>'
-                  '<p>Borders are ordinary lines: move or redraw them freely.</p>'}]
+notes = [{'x': 2640, 'y': 120, 'title': 'States draft 2',
+          'html': '<p><b>States draft 2 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
+                  '<ul><li><b>Colour tints</b> show who owns what, islands included: each island takes its owner\'s colour.</li>'
+                  '<li><b>Red dashed lines</b> are land borders. They are ordinary lines; the tints are painted, so '
+                  'if you move a border, repaint the tint too (or ask Claude to regenerate).</li>'
+                  '<li><b>Gold ring</b>: the Holy City of the Sun, an enclave inside the eastern neighbour.</li>'
+                  '<li><b>Blue dotted line</b>: the edge of the glacier tribes\' lands. A frontier, not a border.</li></ul>'}]
 json.dump({'stamps': stamps, 'lines': lines, 'shapes': vec.get('shapes', []), 'texts': texts, 'notes': notes},
           open(f'{OUT}/vec.json', 'w'))
-for f in ('land.png', 'paint.png'):
-    Image.open(f'{SRC}/{f}').save(f'{OUT}/{f}')
+Image.open(f'{SRC}/land.png').save(f'{OUT}/land.png')
+Image.fromarray(paint.round().clip(0, 255).astype(np.uint8), 'RGBA').save(f'{OUT}/paint.png')
 print('lines', len(lines), 'texts', len(texts), 'glacier x', GX0, GX1)
