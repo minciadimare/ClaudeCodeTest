@@ -193,7 +193,7 @@ BIG = [(2010, 335, 210, .1, 1, 20, .1),                    # snowy north: one la
        (1360, 620, 280, 1.05, 2, 30, .1),                   # lake country: one huge lake...
        (1520, 935, 170, 2.6, 1, 16, .08), (1600, 740, 170, 1.9, 1, 17, .08), (1160, 870, 160, 1.3, 1, 15, .08),  # ...and three large
        (720, 640, 140, 1.2, 0, 11, .06), (2130, 640, 150, .6, 1, 13, .06)]   # two near-large minor lakes
-OVAL = {4, 6}                                              # roughly elliptic: the south-western large lake, the prairie lake
+OVAL = {1, 4, 6}                                           # compact shapes: the huge lake, the south-western large lake, the prairie lake
 LAKES = []
 for k, (cx, cy, L, a, arms, w, dep) in enumerate(BIG):
     if k in OVAL:
@@ -232,13 +232,27 @@ Xl = X + (fbm(X / 40 + 5, Y / 40, 4) - .5) * 30
 Yl = Y + (fbm(X / 40, Y / 40 + 5, 4) - .5) * 30
 wmod = .55 + .9 * fbm(X / 25 + 2, Y / 25 + 2, 3)
 LD = []
-Xo = X + (fbm(X / 30 + 8, Y / 30, 3) - .5) * 8              # ovals: only a slightly uneven shore
-Yo = Y + (fbm(X / 30, Y / 30 + 8, 3) - .5) * 8
+
+
+def oval_dist(xx, yy, ln, w):
+    """Compact lake: distance to a short axis, scaled by width, with rough shores (bigger lakes, bigger bays)."""
+    (x0, y0), (x1, y1) = ln[0], ln[-1]
+    sf = max(1.0, w / 30)
+    xs = xx + (fbm(xx / (22 * sf) + 8, yy / (22 * sf), 4) - .5) * 20 * sf + (fbm(xx / 5 + 3, yy / 5, 3) - .5) * 7
+    ys = yy + (fbm(xx / (22 * sf), yy / (22 * sf) + 8, 4) - .5) * 20 * sf + (fbm(xx / 5, yy / 5 + 3, 3) - .5) * 7
+    vx, vy = x1 - x0, y1 - y0
+    t = np.clip(((xs - x0) * vx + (ys - y0) * vy) / max(vx * vx + vy * vy, 1e-6), 0, 1)
+    return np.hypot(xs - x0 - t * vx, ys - y0 - t * vy) / (w * (.85 + .3 * fbm(xx / (14 * sf), yy / (14 * sf), 3)))
+
+
 for (lines, w, dep, oval) in LAKES:
+    if oval:
+        LD.append((oval_dist(X, Y, lines[0], w), dep))
+        continue
     d = np.full(X.shape, 1e9)
     for ln in lines:
-        d = np.minimum(d, dseg(Xo, Yo, ln) if oval else dseg(Xl, Yl, ln))
-    LD.append((d / (w * (.95 + .1 * fbm(X / 20, Y / 20, 2)) if oval else w * wmod), dep))
+        d = np.minimum(d, dseg(Xl, Yl, ln))
+    LD.append((d / (w * wmod), dep))
 
 
 # lake shapes: where the wavy distance to the skeleton is under 1; drop any lake that would touch another
@@ -491,15 +505,11 @@ for k in kept_idx:
     if not oval:
         continue
     (x0, y0), (x1, y1) = lines[0][0], lines[0][-1]
-    r = w * 1.1 + 6
-    bx0, bx1 = int(min(x0, x1) - r), int(max(x0, x1) + r)
-    by0, by1 = int(min(y0, y1) - r), int(max(y0, y1) + r)
+    r = w * 1.3 + 25 * max(1.0, w / 30)
+    bx0, bx1 = max(0, int(min(x0, x1) - r)), min(W, int(max(x0, x1) + r))
+    by0, by1 = max(0, int(min(y0, y1) - r)), min(H, int(max(y0, y1) + r))
     yy, xx = np.mgrid[by0:by1, bx0:bx1].astype(float)
-    xs = xx + (fbm(xx / 22 + 8, yy / 22, 4) - .5) * 20 + (fbm(xx / 5 + 3, yy / 5, 3) - .5) * 7
-    ys = yy + (fbm(xx / 22, yy / 22 + 8, 4) - .5) * 20 + (fbm(xx / 5, yy / 5 + 3, 3) - .5) * 7
-    vx, vy = x1 - x0, y1 - y0
-    t = np.clip(((xs - x0) * vx + (ys - y0) * vy) / max(vx * vx + vy * vy, 1e-6), 0, 1)
-    d = np.hypot(xs - x0 - t * vx, ys - y0 - t * vy) / (w * (.85 + .3 * fbm(xx / 14, yy / 14, 3)))
+    d = oval_dist(xx, yy, lines[0], w)
     sub = lakes[by0:by1, bx0:bx1]
     sub[:] = (d < 1) & (land[by0:by1, bx0:bx1] == 1)
 land[lakes] = 2
