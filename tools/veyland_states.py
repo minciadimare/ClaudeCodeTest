@@ -75,11 +75,17 @@ def ring_at(deg):  # the point of the holy ring in a direction (0 = east, 90 = s
     return min(holy, key=lambda p: abs(math.degrees(math.atan2(p[1] - HC[1], p[0] - HC[0])) - deg))
 
 
-J2 = (1160, 1218)                                       # F/L/D meeting point
+J2 = (1160, 1218)                                       # N/L/D meeting point
+J3 = (470, 875)                                         # K/N/F meeting point, on the coastal range
+J4 = (935, 1222)                                        # N/F/D meeting point
 K_L = [(1110, gedge(1110)), (1140, 470), (1158, 560), (1165, 650), (1150, 740), (1150, 800), (1168, 860), (1176, 925), ring_at(-90)]
-K_F = [ring_at(180), (1060, 960), (940, 905), (790, 885), (640, 878), (480, 870), (340, 862), (290, 860)]
-F_L = [ring_at(90), (1170, 1130), J2]
-F_D = [J2, (1010, 1226), (935, 1222), (905, 1340), (885, 1470), (870, 1600), (860, 1720)]
+# N: the new landlocked kingdom between Edric's kingdom and the federation; the federation keeps the coast
+K_N = [ring_at(180), (1060, 960), (940, 905), (790, 885), (640, 878), J3]
+K_F = [J3, (380, 868), (290, 860)]
+N_F = [J3, (478, 960), (498, 1060), (530, 1150), (560, 1172), (700, 1200), (860, 1214), J4]
+N_L = [ring_at(90), (1170, 1130), J2]
+N_D = [J2, (1010, 1226), J4]
+F_D = [J4, (905, 1340), (885, 1470), (870, 1600), (860, 1720)]
 L_D = [J2, (1310, 1200), (1385, 1212), (1450, 1236), (1560, 1231), (1612, 1226)]
 L_P = [(1728, gedge(1728)), (1740, 400), (1726, 560), (1742, 700), (1722, 830), (1738, 930), (1745, 958)]
 L_V = [(1612, 1226), (1592, 1110), (1615, 1000), (1745, 958)]
@@ -88,7 +94,7 @@ P_S = [(1872, 1140), (2000, 1160), (2140, 1140), (2300, 1120), (2460, 1105), (26
 V_S = [(1872, 1140), (1850, 1242)]
 V_D = [(1850, 1242), (1735, 1262), (1612, 1226)]
 D_S = [(1850, 1242), (1895, 1380), (1925, 1520), (1945, 1720)]
-BORDERS = [K_L, K_F, F_L, F_D, L_D, L_P, L_V, P_V, P_S, V_S, V_D, D_S]
+BORDERS = [K_L, K_N, K_F, N_F, N_L, N_D, F_D, L_D, L_P, L_V, P_V, P_S, V_S, V_D, D_S]
 
 
 def wiggle(pts, amp, seed, step=6):
@@ -155,6 +161,7 @@ bar = np.asarray(bar) > 0
 STATES = {  # key: (name, tint, seed on the mainland)
     'K': ("Edric's kingdom", '#D23A30', (700, 600)), 'L': ('Eastern neighbour', '#2F6BD8', (1500, 750)),
     'P': ('Prairie power', '#F08C1A', (2200, 700)), 'F': ('Trading federation', '#18B0A0', (600, 1300)),
+    'N': ('Inland kingdom', '#FF4FD8', (720, 1040)),
     'S': ('Southern monarchy', '#9A3FD0', (2300, 1250)), 'D': ('Desert state', '#E0C020', (1400, 1450)),
     'V': ('Volcanic state', '#202020', (1720, 1100)), 'H': ('Holy City of the Sun', '#F0C030', HC),
     'I': ('Island state', '#30C040', None), 'T': ('Glacier tribes', None, (1900, 200))}
@@ -224,10 +231,11 @@ def isle_lbl(k, s, x, y):  # a small tag in the owner's colour by each island gr
 
 texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane', 'Varn')]
 texts += [dict(t, x=1085, y=835) for t in vec['texts'] if t['text'] == 'Ulmstead']   # west shore of its lake, on the border
-texts += [text('(states draft 3, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
+texts += [text('(states draft 4, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
 texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 690, 600, 12)
 texts += state_lbl('L', 'THE EASTERN NEIGHBOUR', 'across the lake country', 1450, 560, 10)
 texts += state_lbl('P', 'THE PRAIRIE POWER', 'large inland state', 2180, 700, 12)
+texts += state_lbl('N', 'THE INLAND KINGDOM', 'landlocked, government undecided', 740, 1030, 9)
 texts += state_lbl('F', 'THE TRADING FEDERATION', 'league of city states, limited suffrage', 640, 1300, 9)
 texts += state_lbl('S', 'THE SOUTHERN MONARCHY', 'absolute rule, iron-fisted nobility', 2250, 1230, 9)
 texts += state_lbl('D', 'THE DESERT STATE', 'scattered: oases and caravan routes', 1380, 1380, 10)
@@ -258,12 +266,12 @@ def inside_holy(x, y, pad=8):
 
 
 stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y'])] + [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
-notes = [{'x': 2640, 'y': 120, 'title': 'States draft 3',
-          'html': '<p><b>States draft 3 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
+notes = [{'x': 2640, 'y': 120, 'title': 'States draft 4',
+          'html': '<p><b>States draft 4 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
                   '<ul><li><b>Colour tints</b> show who owns what, islands included: each island takes its owner\'s colour.</li>'
                   '<li><b>Red dashed lines</b> are land borders. They are ordinary lines; the tints are painted, so '
                   'if you move a border, repaint the tint too (or ask Claude to regenerate).</li>'
-                  '<li><b>Gold ring</b>: the Holy City of the Sun, where Edric\'s kingdom, the eastern neighbour and the federation meet.</li>'
+                  '<li><b>Gold ring</b>: the Holy City of the Sun, where Edric\'s kingdom, the inland kingdom and the eastern neighbour meet.</li>'
                   '<li><b>Blue dotted line</b>: the edge of the glacier tribes\' lands. A frontier, not a border.</li></ul>'}]
 json.dump({'stamps': stamps, 'lines': lines, 'shapes': vec.get('shapes', []), 'texts': texts, 'notes': notes},
           open(f'{OUT}/vec.json', 'w'))
