@@ -59,7 +59,7 @@ def gedge(x):
 frontier = [(GX0 + 5, 40)] + [(x, y) for x, y in zip(edge_x, edge_y)] + [(GX1 - 5, 40)]
 
 # ---------- holy city-state of the Sun: a small enclave at the continent's centre ----------
-HC = (1400, 950)
+HC = (1165, 1000)   # where Edric's kingdom, the eastern neighbour and the federation meet
 holy = []
 for i in range(24):
     a = i / 24 * 2 * math.pi
@@ -68,12 +68,17 @@ for i in range(24):
 holy.append(holy[0])
 
 # ---------- borders (shared polylines between neighbours) ----------
-# Edric's kingdom (K) ends just east of Ulmstead and north of the old southern line;
+# Edric's kingdom (K): east border down the midline of Ulmstead's lake, south border ~880 px;
+# the three borders end on the Holy City's ring.
 # the land it gave up goes to the eastern neighbour (L) and the trading federation (F).
-J1, J2 = (1205, 935), (1160, 1218)                     # K/L/F and F/L/D meeting points
-K_L = [(1200, gedge(1200)), (1235, 470), (1255, 560), (1262, 640), (1285, 720), (1272, 800), (1235, 870), J1]
-K_F = [J1, (1080, 975), (930, 1000), (760, 1005), (600, 995), (470, 990), (300, 985), (272, 985)]
-F_L = [J1, (1185, 1040), (1165, 1130), J2]
+def ring_at(deg):  # the point of the holy ring in a direction (0 = east, 90 = south)
+    return min(holy, key=lambda p: abs(math.degrees(math.atan2(p[1] - HC[1], p[0] - HC[0])) - deg))
+
+
+J2 = (1160, 1218)                                       # F/L/D meeting point
+K_L = [(1110, gedge(1110)), (1140, 470), (1158, 560), (1165, 650), (1150, 740), (1150, 800), (1168, 860), (1176, 925), ring_at(-90)]
+K_F = [ring_at(180), (1060, 960), (940, 905), (790, 885), (640, 878), (480, 870), (340, 862), (290, 860)]
+F_L = [ring_at(90), (1170, 1130), J2]
 F_D = [J2, (1010, 1226), (935, 1222), (905, 1340), (885, 1470), (870, 1600), (860, 1720)]
 L_D = [J2, (1310, 1200), (1385, 1212), (1450, 1236), (1560, 1231), (1612, 1226)]
 L_P = [(1728, gedge(1728)), (1740, 400), (1726, 560), (1742, 700), (1722, 830), (1738, 930), (1745, 958)]
@@ -217,18 +222,19 @@ def isle_lbl(k, s, x, y):  # a small tag in the owner's colour by each island gr
     return text(s, x, y, 7, col='#FFF4E0', out={'on': True, 'col': dark(STATES[k][1], .55), 'a': 1, 'w': 1.6})
 
 
-texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane', 'Varn', 'Ulmstead')]
-texts += [text('(states draft 2, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
-texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 720, 690, 12)
-texts += state_lbl('L', 'THE EASTERN NEIGHBOUR', 'across the lake country', 1520, 560, 10)
+texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane', 'Varn')]
+texts += [dict(t, x=1085, y=835) for t in vec['texts'] if t['text'] == 'Ulmstead']   # west shore of its lake, on the border
+texts += [text('(states draft 3, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
+texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 690, 600, 12)
+texts += state_lbl('L', 'THE EASTERN NEIGHBOUR', 'across the lake country', 1450, 560, 10)
 texts += state_lbl('P', 'THE PRAIRIE POWER', 'large inland state', 2180, 700, 12)
 texts += state_lbl('F', 'THE TRADING FEDERATION', 'league of city states, limited suffrage', 640, 1300, 9)
 texts += state_lbl('S', 'THE SOUTHERN MONARCHY', 'absolute rule, iron-fisted nobility', 2250, 1230, 9)
 texts += state_lbl('D', 'THE DESERT STATE', 'scattered: oases and caravan routes', 1380, 1380, 10)
 texts += state_lbl('V', 'THE VOLCANIC STATE', 'geothermal power', 1735, 1060, 6)
 texts += state_lbl('I', 'THE ISLAND STATE', 'insular state, government undecided', 2420, 1700, 9)
-texts += [text('HOLY CITY OF THE SUN', 1400, 1030, 6, col='#FFE6A0', out={'on': True, 'col': '#3A2A04', 'a': 1, 'w': 1.2}, spacing=2),
-          text('pope and cardinals', 1400, 1050, 4, col='#FFF4E0', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1}),
+texts += [text('HOLY CITY OF THE SUN', 1310, 990, 6, col='#FFE6A0', out={'on': True, 'col': '#3A2A04', 'a': 1, 'w': 1.2}, spacing=2),
+          text('pope and cardinals', 1310, 1010, 4, col='#FFF4E0', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1}),
           text('GLACIER TRIBES', 1950, 240, 10, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}, spacing=4),
           text('many small tribes, no state', 1950, 272, 5, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}),
           ]
@@ -252,12 +258,12 @@ def inside_holy(x, y, pad=8):
 
 
 stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y'])] + [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
-notes = [{'x': 2640, 'y': 120, 'title': 'States draft 2',
-          'html': '<p><b>States draft 2 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
+notes = [{'x': 2640, 'y': 120, 'title': 'States draft 3',
+          'html': '<p><b>States draft 3 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
                   '<ul><li><b>Colour tints</b> show who owns what, islands included: each island takes its owner\'s colour.</li>'
                   '<li><b>Red dashed lines</b> are land borders. They are ordinary lines; the tints are painted, so '
                   'if you move a border, repaint the tint too (or ask Claude to regenerate).</li>'
-                  '<li><b>Gold ring</b>: the Holy City of the Sun, an enclave inside the eastern neighbour.</li>'
+                  '<li><b>Gold ring</b>: the Holy City of the Sun, where Edric\'s kingdom, the eastern neighbour and the federation meet.</li>'
                   '<li><b>Blue dotted line</b>: the edge of the glacier tribes\' lands. A frontier, not a border.</li></ul>'}]
 json.dump({'stamps': stamps, 'lines': lines, 'shapes': vec.get('shapes', []), 'texts': texts, 'notes': notes},
           open(f'{OUT}/vec.json', 'w'))
