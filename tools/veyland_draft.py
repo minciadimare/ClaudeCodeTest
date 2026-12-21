@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = HERE + '/map6'
+OUT = HERE + '/map7'
 os.makedirs(OUT, exist_ok=True)
 W, H = 2800, 1800
 random.seed(11)
@@ -223,7 +223,10 @@ while len(LAKES) < len(BIG) + 8 and tries < 20000:          # eight small lakes,
         LAKES.append(([[(px - math.cos(a0) * hl, py - math.sin(a0) * hl), (px + math.cos(a0) * hl, py + math.sin(a0) * hl)]],
                       lr.uniform(12, 16), .05, True))
     else:
-        LAKES.append((skeleton(px, py, lr.uniform(30, 70), lr.uniform(0, math.pi), lr.choice([0, 1])), lr.uniform(6, 9), .05, False))
+        sk = skeleton(px, py, lr.uniform(30, 70), lr.uniform(0, math.pi), lr.choice([0, 1]))
+        ww = lr.uniform(6, 9)
+        LAKES.append((sk, ww, .05, False))
+LAKES.append(([[(2330, 1000), (2330.01, 1000)]], 30, .05, True))   # one roughly circular lake, on the eastern plains
 # lake geometry on the grid: distance to the skeleton, with a wavy width for irregular shores
 Xl = X + (fbm(X / 40 + 5, Y / 40, 4) - .5) * 30
 Yl = Y + (fbm(X / 40, Y / 40 + 5, 4) - .5) * 30
@@ -241,6 +244,7 @@ for (lines, w, dep, oval) in LAKES:
 # lake shapes: where the wavy distance to the skeleton is under 1; drop any lake that would touch another
 lakeg = np.zeros(X.shape, bool)
 kept = 0
+kept_idx = []
 for k, (dn, dep) in enumerate(LD):
     m = (dn < 1.0) & lg
     if m.sum() < 4:
@@ -252,6 +256,7 @@ for k, (dn, dep) in enumerate(LD):
         continue                                   # no lake near the sea: it would read as a bay
     lakeg |= m
     kept += 1
+    kept_idx.append(k)
 print('lakes kept', kept, 'of', len(LD))
 SINK = (~lg) | lakeg                               # the sea and the lakes: where rivers end
 
@@ -480,6 +485,23 @@ rmask = np.asarray(rimg) > 0
 # lakes at full resolution, smooth shores
 lk = Image.fromarray((lakeg * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2.5))
 lakes = (np.asarray(lk) > 120) & (land == 1)
+# oval and circular lakes: redraw at full resolution so their shores are smooth
+for k in kept_idx:
+    lines, w, dep, oval = LAKES[k]
+    if not oval:
+        continue
+    (x0, y0), (x1, y1) = lines[0][0], lines[0][-1]
+    r = w * 1.1 + 6
+    bx0, bx1 = int(min(x0, x1) - r), int(max(x0, x1) + r)
+    by0, by1 = int(min(y0, y1) - r), int(max(y0, y1) + r)
+    yy, xx = np.mgrid[by0:by1, bx0:bx1].astype(float)
+    xs = xx + (fbm(xx / 30 + 8, yy / 30, 3) - .5) * 8
+    ys = yy + (fbm(xx / 30, yy / 30 + 8, 3) - .5) * 8
+    vx, vy = x1 - x0, y1 - y0
+    t = np.clip(((xs - x0) * vx + (ys - y0) * vy) / max(vx * vx + vy * vy, 1e-6), 0, 1)
+    d = np.hypot(xs - x0 - t * vx, ys - y0 - t * vy) / (w * (.95 + .1 * fbm(xx / 20, yy / 20, 2)))
+    sub = lakes[by0:by1, bx0:bx1]
+    sub[:] = (d < 1) & (land[by0:by1, bx0:bx1] == 1)
 land[lakes] = 2
 land[rmask & (land == 1)] = 2
 Image.fromarray(land).save(f'{OUT}/land.png')
@@ -614,7 +636,7 @@ def text(s, x, y, size=8, **kw):
 
 texts = [
     text('VEYLAND', 1400, 55, 22, spacing=12, col='#E8DFC8'),
-    text('(draft 6: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
+    text('(draft 7: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
     text('Coastal range', 560, 520, 6, rot=-80),
     text('The great spine', 1820, 600, 8, rot=-85),
     text('Southern range', 1100, 1160, 7),
@@ -637,7 +659,7 @@ texts = [
     text("Edric's kingdom (borders not drawn)", 760, 265, 6, col='#FFE9A8'),
 ]
 notes = [{'x': 2640, 'y': 120, 'title': 'About this draft',
-          'html': '<p><b>Draft 6 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
+          'html': '<p><b>Draft 7 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
                   'climate zones. No borders or politics yet.</p>'
                   '<p>Scale: one grid square (50 px) = 100 km. Coasts roughened like the Land tool at roughness 62 '
                   '(mainland) and 45 (islands).</p>'
