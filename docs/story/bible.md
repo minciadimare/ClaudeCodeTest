@@ -338,7 +338,7 @@ marked *(proposal)* are not yet accepted.
 - **Why the mother is kept sick rather than dead.** Sick, she cannot be regent, so the aunt is.
   Dead, the crown might appoint an outside guardian. So the poisoner wants her alive and useless.
 - **Why the aunt targets the children.** The late father arranged her marriage or profited
-  from it; for example, her dowry or the alliance paid for the port. Her revenge is to take
+  from it; for example, her dowry or the alliance paid the family's debts. Her revenge is to take
   back what her sale bought.
 - **The aunt's takeover as gameplay.** She takes over concrete things one by one: the guard,
   the treasury, the vassals' oaths. Act 1 becomes a race
