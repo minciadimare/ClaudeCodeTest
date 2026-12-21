@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = HERE + '/map3'
+OUT = HERE + '/map4'
 os.makedirs(OUT, exist_ok=True)
 W, H = 2800, 1800
 random.seed(11)
@@ -160,83 +160,126 @@ for name, (pts, h, w) in RIDGES.items():
     ridge[name] = h * np.exp(-(d / w) ** 2) * peaks
 RG = sum(ridge.values())
 
-# base slope: cost-distance to the sea or to the lakes' outlet line, with ridges as expensive ground (watersheds)
-outlet = [(1290, 190), (1300, 330), (1250, 450), (1450, 520), (1290, 690), (1500, 760), (1300, 900)]
-seed = ~lg
-cost = (1 + 40 * RG) * (.25 + 2.2 * np.clip(fbm(X / 55 + 4, Y / 55, 4) - .25, 0, 1) + .8 * np.clip(fbm(X / 18 + 1, Y / 18 + 6, 3) - .3, 0, 1))
-gorge = dseg(X, Y, [(880, 545), (950, 600), (1075, 645), (1150, 670)]) < 8
-cost[gorge] = .6
-cost[dseg(X, Y, outlet) < 10] = .35
-P = np.full(GH * GW, np.inf)
-hp = []
-for i in np.flatnonzero(seed.ravel()):
-    P[i] = 0.0
-for i in np.flatnonzero((seed & ndi.binary_dilation(~seed, structure=np.ones((3, 3)))).ravel()):
-    hp.append((0.0, int(i)))
-heapq.heapify(hp)
-cflat = cost.ravel()
-while hp:
-    p, i = heapq.heappop(hp)
-    if p > P[i]:
-        continue
-    y0, x0 = divmod(i, GW)
-    for dy, dx in ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)):
-        yy, xx = y0 + dy, x0 + dx
-        if 0 <= yy < GH and 0 <= xx < GW:
-            j = yy * GW + xx
-            q = p + (cflat[i] + cflat[j]) * (.7071 if dx and dy else .5)
-            if q < P[j]:
-                P[j] = q
-                heapq.heappush(hp, (q, j))
-P = P.reshape(GH, GW)
-E = .0035 * P
-E += RG
-E += .022 * fbm(X / 30 + 3, Y / 30, 3) + .008 * fbm(X / 10, Y / 10 + 8, 2)  # relief that makes rivers meander
-bowl = ((X - 1370) / 330) ** 2 + ((Y - 640) / 290) ** 2
-gl = (fbm(X / 70 + 2, Y / 70, 3) - .5) * .5
-BIG_LAKES = [(1250, 450, 80, 50, .07), (1450, 520, 90, 50, .07), (1290, 690, 70, 42, .06),
-             (1500, 760, 65, 40, .06), (1300, 900, 55, 34, .05), (1160, 600, 40, 28, .05)]
-for (lx, ly, rx, ry, dep) in BIG_LAKES:
-    E -= dep * np.exp(-(((X - lx) / rx) ** 2 + ((Y - ly) / ry) ** 2) ** 1.5) * (1 + gl)
-# small lakes elsewhere (kettle lakes, tarns), never in the deserts
-PITS = []
-pr = random.Random(5)
-while len(PITS) < 70:
-    px, py = pr.uniform(250, 2550), pr.uniform(220, 1500)
+# ---------- lakes: irregular shapes grown from skeletons (a bent main axis plus side arms) ----------
+lr = random.Random(23)
+
+
+def skeleton(cx, cy, length, ang, arms):
+    n = 4
+    step = length / n
+    x, y, a = cx - math.cos(ang) * length / 2, cy - math.sin(ang) * length / 2, ang
+    main = [(x, y)]
+    for _ in range(n):
+        a += lr.uniform(-.45, .45)
+        x, y = x + math.cos(a) * step, y + math.sin(a) * step
+        main.append((x, y))
+    lines = [main]
+    for _ in range(arms):
+        k = lr.randint(1, n - 1)
+        bx, by = main[k]
+        ba = ang + lr.choice([-1, 1]) * lr.uniform(.7, 1.4)
+        al = length * lr.uniform(.25, .5)
+        arm = [(bx, by)]
+        for _ in range(2):
+            ba += lr.uniform(-.4, .4)
+            bx, by = bx + math.cos(ba) * al / 2, by + math.sin(ba) * al / 2
+            arm.append((bx, by))
+        lines.append(arm)
+    return lines
+
+
+# (centre x, centre y, length, angle, arms, width, depth)
+BIG = [(1180, 520, 190, 2.2, 1, 20, .08), (1500, 470, 230, .35, 2, 22, .08), (1230, 770, 170, 1.4, 1, 15, .07),
+       (1510, 730, 200, 1.9, 1, 17, .07), (1360, 620, 120, .9, 1, 18, .07), (1350, 890, 140, .2, 1, 14, .06),
+       (2030, 285, 380, .05, 2, 30, .10),                     # the great northern lake, on the ice
+       (720, 640, 150, 1.2, 0, 11, .06), (2120, 620, 160, .6, 1, 15, .06), (2430, 1040, 110, 1.0, 1, 12, .06)]
+LAKES = [(skeleton(cx, cy, L, a, arms), w, dep) for (cx, cy, L, a, arms, w, dep) in BIG]
+nbig = len(LAKES)
+tries = 0
+while len(LAKES) < nbig + 60 and tries < 5000:
+    tries += 1
+    px, py = lr.uniform(250, 2550), lr.uniform(220, 1500)
     gi, gj = int(py // CS), int(px // CS)
-    if not lg[gi, gj] or bowl[gi, gj] < 1.3 or RG[gi, gj] > .35:
+    if not lg[gi, gj] or RG[gi, gj] > .3 or coast[gi, gj] < 40:
         continue
-    if 860 < px < 1920 and py > 1240:   # deserts
+    if 860 < px < 1920 and py > 1240:                         # deserts
         continue
-    if px < 1100 and py > 1180 and px > 380:  # Mediterranean south-west: few
-        if pr.random() < .7: continue
-    PITS.append((px, py, pr.uniform(7, 16)))
-pitmask = np.zeros_like(E, bool)
-for (px, py, r) in PITS:
-    dd = ((X - px) / r) ** 2 + ((Y - py) / (r * .8)) ** 2
-    E -= .05 * np.exp(-dd * 1.2)
-    pitmask |= dd < 4
-E += .10 * (fbm(X / 30 + 9, Y / 30, 4) - .5) * np.clip(1.4 - bowl, 0, 1)               # glacial scour: many small basins
-E += .08 * np.exp(-(((X - 1300) / 220) ** 2 + ((Y - 1370) / 120) ** 2))  # desert plateau (canyons)
-# the Merrivane river's gorge through the small border range
-river_path = [(880, 545), (935, 590), (985, 612), (1015, 625), (1060, 640), (1110, 655)]
+    if px > 380 and px < 1100 and py > 1180 and lr.random() < .7:
+        continue
+    if any(math.hypot(px - c[0], py - c[1]) < c[2] * .7 + 40 for c in BIG):
+        continue
+    LAKES.append((skeleton(px, py, lr.uniform(18, 60), lr.uniform(0, math.pi), lr.choice([0, 0, 1])),
+                  lr.uniform(5, 9), .05))
+# lake geometry on the grid: distance to the skeleton, with a wavy width for irregular shores
+Xl = X + (fbm(X / 40 + 5, Y / 40, 4) - .5) * 30
+Yl = Y + (fbm(X / 40, Y / 40 + 5, 4) - .5) * 30
+wmod = .55 + .9 * fbm(X / 25 + 2, Y / 25 + 2, 3)
+LD = []
+for (lines, w, dep) in LAKES:
+    d = np.full(X.shape, 1e9)
+    for ln in lines:
+        d = np.minimum(d, dseg(Xl, Yl, ln))
+    LD.append((d / (w * wmod), dep))
+
+
+# lake shapes: where the wavy distance to the skeleton is under 1; drop any lake that would touch another
+lakeg = np.zeros(X.shape, bool)
+kept = 0
+for k, (dn, dep) in enumerate(LD):
+    m = (dn < 1.0) & lg
+    if m.sum() < 4:
+        continue
+    if (ndi.binary_dilation(m, iterations=3) & lakeg).any():
+        continue                                   # would touch another lake
+    if k >= nbig and (ndi.binary_dilation(m, iterations=2) & ~lg).any():
+        continue                                   # small lakes stay off the coast
+    lakeg |= m
+    kept += 1
+print('lakes kept', kept, 'of', len(LD))
+SINK = (~lg) | lakeg                               # the sea and the lakes: where rivers end
+
+
+def cost_distance(cost):
+    P = np.full(GH * GW, np.inf)
+    P[SINK.ravel()] = 0.0
+    hp = [(0.0, int(i)) for i in np.flatnonzero((SINK & ndi.binary_dilation(~SINK, structure=np.ones((3, 3)))).ravel())]
+    heapq.heapify(hp)
+    cflat = cost.ravel()
+    while hp:
+        p, i = heapq.heappop(hp)
+        if p > P[i]:
+            continue
+        y0, x0 = divmod(i, GW)
+        for dy, dx in ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)):
+            yy, xx = y0 + dy, x0 + dx
+            if 0 <= yy < GH and 0 <= xx < GW:
+                j = yy * GW + xx
+                q = p + (cflat[i] + cflat[j]) * (.7071 if dx and dy else .5)
+                if q < P[j]:
+                    P[j] = q
+                    heapq.heappush(hp, (q, j))
+    return P.reshape(GH, GW)
+
+
+NB = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
+N = GW * GH
+cost = (1 + 40 * RG) * (.25 + 2.2 * np.clip(fbm(X / 55 + 4, Y / 55, 4) - .25, 0, 1)
+                        + .8 * np.clip(fbm(X / 18 + 1, Y / 18 + 6, 3) - .3, 0, 1))
+cost[dseg(X, Y, [(880, 545), (950, 600), (1075, 645), (1150, 670)]) < 8] = .6   # the Merrivane gorge
+P = cost_distance(cost)
+E = .0035 * P + RG
+E += .022 * fbm(X / 30 + 3, Y / 30, 3) + .008 * fbm(X / 10, Y / 10 + 8, 2)       # relief that makes rivers meander
+E += .08 * np.exp(-(((X - 1300) / 220) ** 2 + ((Y - 1370) / 120) ** 2))       # desert plateau (canyons)
 gm = np.exp(-(dseg(X, Y, [(950, 600), (1075, 645)]) / 10) ** 2)
 E = E * (1 - gm) + (.0035 * P + .01) * gm
-E[~lg] = 0
-
-# ---------- priority flood (drainage tree) ----------
-N = GW * GH
+E[SINK] = 0
+# priority flood from the sea and the lake shores: the drainage tree
 Ef = E.ravel().copy()
-seen = (~lg).ravel().copy()
+seen = SINK.ravel().copy()
 down = np.full(N, -1, np.int64)
-heap = []
-oc = ~lg
-edge = oc & ndi.binary_dilation(lg, structure=np.ones((3, 3)))
-for i in np.flatnonzero(edge.ravel()):
-    heapq.heappush(heap, (0.0, int(i)))
+heap = [(0.0, int(i)) for i in np.flatnonzero((SINK & ndi.binary_dilation(~SINK, structure=np.ones((3, 3)))).ravel())]
+heapq.heapify(heap)
 order = []
-NB = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
-EPS = 1e-6
 while heap:
     e, i = heapq.heappop(heap)
     order.append(i)
@@ -247,17 +290,12 @@ while heap:
             j = yy * GW + xx
             if not seen[j]:
                 seen[j] = True
-                ne = max(Ef[j], e + EPS)
+                ne = max(Ef[j], e + 1e-6)
                 Ef[j] = ne
                 down[j] = i
                 heapq.heappush(heap, (ne, j))
 Ef = Ef.reshape(GH, GW)
 depth = Ef - E
-lake_ok = (bowl < 1.3) | pitmask
-lakeg = (depth > .003) & lg & lake_ok
-lab, n = ndi.label(lakeg)
-sizes = ndi.sum(np.ones_like(lab), lab, range(1, n + 1))
-lakeg = np.isin(lab, np.where(sizes >= 4)[0] + 1)
 flats = (depth > .004) & lg & ~lakeg
 print('flat cells outside lakes', int(flats.sum()))
 
@@ -559,7 +597,7 @@ def text(s, x, y, size=8, **kw):
 
 texts = [
     text('VEYLAND', 1400, 55, 22, spacing=12, col='#E8DFC8'),
-    text('(draft 3: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
+    text('(draft 4: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
     text('Coastal range', 560, 520, 6, rot=-80),
     text('The great spine', 1820, 600, 8, rot=-85),
     text('Southern range', 1100, 1160, 7),
@@ -582,12 +620,12 @@ texts = [
     text("Edric's kingdom (borders not drawn)", 760, 265, 6, col='#FFE9A8'),
 ]
 notes = [{'x': 2640, 'y': 120, 'title': 'About this draft',
-          'html': '<p><b>Draft 3 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
+          'html': '<p><b>Draft 4 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
                   'climate zones. No borders or politics yet.</p>'
                   '<p>Scale: one grid square (50 px) = 100 km. Coasts roughened like the Land tool at roughness 62 '
                   '(mainland) and 45 (islands).</p>'
                   '<p>Rivers come from an elevation model: they start in the hills and mountains, run downhill, and end '
-                  'in the sea or in a lake. Lakes sit in the basins the water fills.</p>'
+                  'in the sea or in a lake. Lakes are closed basins: rivers flow in, none flows out, and no lake connects to another.</p>'
                   '<ul><li><b>Coastal range</b> on the north-west coast catches the ocean rain.</li>'
                   '<li><b>The great spine</b> runs north to south; glaciers at its north end, a volcanic belt in the south.</li>'
                   '<li><b>Southern range</b> separates the temperate north from the deserts.</li>'

@@ -259,7 +259,8 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
 - **Draft map:** "Veyland (draft)" in Atlas Desk (map id `mveyland1`), drawn by Claude from the
   decisions above. Physical geography only; a proposal to redraw freely. Coasts use the Land
   tool's roughness (62 mainland, 45 islands); rivers come from an elevation model and always run
-  downhill into the sea or a lake. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
+  downhill into the sea or a lake. **Lakes are closed basins:** rivers flow in, none flows out, and no
+  lake connects to another. A huge lake lies in the snowy north. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
 
 ### Nobility
 
