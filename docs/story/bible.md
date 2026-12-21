@@ -127,7 +127,9 @@ In fact they fall into four groups:
 ## The barony
 
 - **Economy:** trade and commerce are central.
-  - A developed **seaport**, through which silks and spices arrive.
+  - A developed **seaport**. What it trades is open. The silk-and-spice route through Merrivane
+    was **removed**: it would have made Merrivane important in the past. It may return later as a
+    story element.
   - **Mines of a new, invented mineral**, to be defined precisely later. "Iron" elsewhere in this
     bible is a placeholder for it.
   - A **railway** is being built. Whoever gets it routed through their land becomes immensely
@@ -207,6 +209,20 @@ prayer recites it and the faithful recite it back.
   a port warehouse.
 - **Rejected:** that they knew each other before (for example at the academy). Their love story
   starts new, in the game.
+
+## World
+
+Order of work: physical geography, then politics, then what lies beyond the borders, history,
+culture and daily life, and finally Merrivane in detail (the Act 1 maps).
+
+- **Continent:** Veyland. **Several kingdoms** share it. Edric's kingdom (name to be decided) is
+  one of them, and its succession crisis grows into a continental war.
+- **Climate of Edric's kingdom:** temperate and rainy.
+- **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
+  Merrivane; Ulmstead lies beyond Varn.
+- **Ulmstead March** borders **another nation**.
+- **The Faith's main temple** is in the **second-largest city of the kingdom**. Which city, and
+  what it is famous for, will be decided later.
 
 ## Story outline
 
