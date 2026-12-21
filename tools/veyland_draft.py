@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = HERE + '/map5'
+OUT = HERE + '/map6'
 os.makedirs(OUT, exist_ok=True)
 W, H = 2800, 1800
 random.seed(11)
@@ -193,7 +193,15 @@ BIG = [(2010, 335, 210, .1, 1, 20, .1),                    # snowy north: one la
        (1360, 620, 280, 1.05, 2, 30, .1),                   # lake country: one huge lake...
        (1520, 935, 170, 2.6, 1, 16, .08), (1600, 740, 170, 1.9, 1, 17, .08), (1160, 870, 160, 1.3, 1, 15, .08),  # ...and three large
        (720, 640, 140, 1.2, 0, 11, .06), (2130, 640, 150, .6, 1, 13, .06)]   # two near-large minor lakes
-LAKES = [(skeleton(cx, cy, L, a, arms), w, dep) for (cx, cy, L, a, arms, w, dep) in BIG]
+OVAL = {4, 6}                                              # roughly elliptic: the south-western large lake, the prairie lake
+LAKES = []
+for k, (cx, cy, L, a, arms, w, dep) in enumerate(BIG):
+    if k in OVAL:
+        hl = L * .3                                        # a short straight axis: an ellipse-like stadium
+        LAKES.append(([[(cx - math.cos(a) * hl, cy - math.sin(a) * hl), (cx + math.cos(a) * hl, cy + math.sin(a) * hl)]],
+                      w * 1.9, dep, True))
+    else:
+        LAKES.append((skeleton(cx, cy, L, a, arms), w, dep, False))
 nbig = 5
 spots = []
 tries = 0
@@ -210,17 +218,24 @@ while len(LAKES) < len(BIG) + 8 and tries < 20000:          # eight small lakes,
     if any(math.hypot(px - q[0], py - q[1]) < 260 for q in spots):
         continue
     spots.append((px, py))
-    LAKES.append((skeleton(px, py, lr.uniform(30, 70), lr.uniform(0, math.pi), lr.choice([0, 1])), lr.uniform(6, 9), .05))
+    if len(spots) == 3:                                    # one small lake is a plain oval too
+        a0, hl = lr.uniform(0, math.pi), lr.uniform(8, 16)
+        LAKES.append(([[(px - math.cos(a0) * hl, py - math.sin(a0) * hl), (px + math.cos(a0) * hl, py + math.sin(a0) * hl)]],
+                      lr.uniform(12, 16), .05, True))
+    else:
+        LAKES.append((skeleton(px, py, lr.uniform(30, 70), lr.uniform(0, math.pi), lr.choice([0, 1])), lr.uniform(6, 9), .05, False))
 # lake geometry on the grid: distance to the skeleton, with a wavy width for irregular shores
 Xl = X + (fbm(X / 40 + 5, Y / 40, 4) - .5) * 30
 Yl = Y + (fbm(X / 40, Y / 40 + 5, 4) - .5) * 30
 wmod = .55 + .9 * fbm(X / 25 + 2, Y / 25 + 2, 3)
 LD = []
-for (lines, w, dep) in LAKES:
+Xo = X + (fbm(X / 30 + 8, Y / 30, 3) - .5) * 8              # ovals: only a slightly uneven shore
+Yo = Y + (fbm(X / 30, Y / 30 + 8, 3) - .5) * 8
+for (lines, w, dep, oval) in LAKES:
     d = np.full(X.shape, 1e9)
     for ln in lines:
-        d = np.minimum(d, dseg(Xl, Yl, ln))
-    LD.append((d / (w * wmod), dep))
+        d = np.minimum(d, dseg(Xo, Yo, ln) if oval else dseg(Xl, Yl, ln))
+    LD.append((d / (w * (.95 + .1 * fbm(X / 20, Y / 20, 2)) if oval else w * wmod), dep))
 
 
 # lake shapes: where the wavy distance to the skeleton is under 1; drop any lake that would touch another
@@ -599,7 +614,7 @@ def text(s, x, y, size=8, **kw):
 
 texts = [
     text('VEYLAND', 1400, 55, 22, spacing=12, col='#E8DFC8'),
-    text('(draft 5: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
+    text('(draft 6: physical geography only)', 1400, 1775, 6, col='#E8DFC8'),
     text('Coastal range', 560, 520, 6, rot=-80),
     text('The great spine', 1820, 600, 8, rot=-85),
     text('Southern range', 1100, 1160, 7),
@@ -622,7 +637,7 @@ texts = [
     text("Edric's kingdom (borders not drawn)", 760, 265, 6, col='#FFE9A8'),
 ]
 notes = [{'x': 2640, 'y': 120, 'title': 'About this draft',
-          'html': '<p><b>Draft 5 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
+          'html': '<p><b>Draft 6 by Claude.</b> Physical geography only: coasts, mountain ranges, lakes, rivers and '
                   'climate zones. No borders or politics yet.</p>'
                   '<p>Scale: one grid square (50 px) = 100 km. Coasts roughened like the Land tool at roughness 62 '
                   '(mainland) and 45 (islands).</p>'
