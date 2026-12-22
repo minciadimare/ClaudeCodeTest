@@ -264,7 +264,9 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
   south of it, **one huge and three large**; up to **ten minor lakes** elsewhere (none in the
   deserts), two of them near-large. Merrivane's river crosses Varn and ends in a lake by Ulmstead. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
   The far north, from the glaciers to the north coast, is all ice, and so are the northern isles
-  (`tools/veyland_ice.py`, physical draft 8). Render: `docs/maps/veyland-physical.jpg`.
+  (`tools/veyland_ice.py`, physical draft 8). The capital's bay is carved on the west coast and the
+  southern coastal range now starts further south, opening the valley behind the port
+  (`tools/veyland_bay.py`, physical draft 9). Render: `docs/maps/veyland-physical.jpg`.
 
 ### The states of Veyland (final layout)
 
@@ -293,6 +295,12 @@ All names are placeholders.
 - **No female succession.** The crown alone can allow a woman to inherit, as a rare exception. The
   few recorded cases happened only when every male relative of a noble house was dead. (This is why
   Isolde cannot claim Merrivane: Edric is alive.)
+- **Kept open:** a princess faction in the succession crisis, perhaps an **ambitious princess**
+  character. A choice for later.
+- **Capital:** a royal **port on a sheltered bay** on the west coast, where the kingdom's river leaves
+  the gap between the two coastal ranges. Name to be decided.
+- **Second-largest city:** an **industrial city on the kingdom's large lake**, about 440 km from
+  Merrivane and 840 km from the capital. It holds the **main temple of the Faith of the Way**.
 
 ### Nobility
 
@@ -304,7 +312,8 @@ Edric's kingdom needs many territories not yet mentioned:
 - many **barons** and **baronets**.
 
 Ranks in Edric's kingdom, highest first:
-1. **King**, and the **crown's lands**. (Women do not inherit; see Government above.)
+1. **King**, and the **crown's lands**. The **queen** is the king's wife. (Women do not inherit; see
+   Government above.)
 2. **Archdukes:** branches of the royal family holding archduchies. Natural claimants in the
    succession crisis.
 3. **Dukes:** great provinces.
@@ -324,8 +333,8 @@ Other kingdoms on the continent have their own nobility, probably with different
 - **Ulmstead March** borders **another nation** (the eastern neighbour). The border region is full
   of **rivers and many lakes, big and small**. Ulmstead's lake, where Merrivane's river ends, lies
   just across the border, in the eastern neighbour; the Holy City sits on its south shore.
-- **The Faith's main temple** is in the **second-largest city of the kingdom**. Which city, and
-  what it is famous for, will be decided later.
+- **The Faith of the Way's main temple** is in the **second-largest city of the kingdom**, the
+  industrial lake city (see Government of Edric's kingdom).
 
 ## Story outline
 

@@ -231,7 +231,7 @@ def isle_lbl(k, s, x, y):  # a small tag in the owner's colour by each island gr
 
 texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane', 'Varn')]
 texts += [dict(t, x=1035, y=830) for t in vec['texts'] if t['text'] == 'Ulmstead']   # west shore of its lake, on the border
-texts += [text('(states draft 5, over physical draft 8)', 1400, 1775, 6, col='#E8DFC8')]
+texts += [text('(states final layout, over physical draft 9)', 1400, 1775, 6, col='#E8DFC8')]
 texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 690, 600, 12)
 texts += state_lbl('L', 'THE EASTERN NEIGHBOUR', 'across the lake country', 1450, 560, 10)
 texts += state_lbl('P', 'THE PRAIRIE POWER', 'large inland state', 2180, 700, 12)
@@ -253,7 +253,8 @@ for k, tag in RING.items():
                       if island_owner((sx.start + sx.stop) / 2, (sy.start + sy.stop) / 2) == k])
     ys, xs = np.nonzero(m)
     cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
-    rx, ry = (xs.max() - xs.min()) / 2 + 45, (ys.max() - ys.min()) / 2 + 45
+    pad = 22 if k == 'K' else 45                      # the archipelago sits close to the mainland
+    rx, ry = (xs.max() - xs.min()) / 2 + pad, (ys.max() - ys.min()) / 2 + pad
     ring = [(cx + rx * math.cos(a), cy + ry * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 73)]
     lines.append(line(ring, STATES[k][1], 4, 'dashed', opacity=.95, poly=True))
     texts.append(isle_lbl(k, tag, cx, cy - ry - 14))
@@ -265,9 +266,24 @@ def inside_holy(x, y, pad=8):
     return math.hypot((x - HC[0]) / 1.15, (y - HC[1]) / .9) < r + pad
 
 
-stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y'])] + [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
-notes = [{'x': 2640, 'y': 120, 'title': 'States draft 5',
-          'html': '<p><b>States draft 5 by Claude</b>, drawn over physical draft 8. Names are placeholders.</p>'
+CITIES = [  # (x, y, stamp width, name, note)
+    (446, 745, 84, 'THE CAPITAL', 'royal port on the bay; name to be decided'),
+    (711, 738, 66, 'THE SECOND CITY', "industrial lake city; the Faith of the Way's main temple")]
+
+
+def near_city(x, y):
+    return any(abs(x - cx) < w * .7 and abs(y - cy) < w * .6 for cx, cy, w, _, _ in CITIES)
+
+
+stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y']) and not near_city(s['x'], s['y'])]
+stamps += [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
+stamps += [{'kind': 'city', 'x': x, 'y': y, 'size': w, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}
+           for x, y, w, _, _ in CITIES]
+for x, y, w, name, sub in CITIES:
+    texts += [text(name, x, y + w * .55 + 6, 6, col='#FFF4E0', out={'on': True, 'col': '#3A0E0A', 'a': 1, 'w': 1.4}, spacing=2),
+              text(sub, x, y + w * .55 + 22, 4, col='#FFF4E0', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1})]
+notes = [{'x': 2640, 'y': 120, 'title': 'States final layout',
+          'html': '<p><b>States final layout by Claude</b>, drawn over physical draft 9. Names are placeholders.</p>'
                   '<ul><li><b>Colour tints</b> show who owns what, islands included: each island takes its owner\'s colour.</li>'
                   '<li><b>Red dashed lines</b> are land borders. They are ordinary lines; the tints are painted, so '
                   'if you move a border, repaint the tint too (or ask Claude to regenerate).</li>'
