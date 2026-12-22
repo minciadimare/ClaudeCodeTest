@@ -342,6 +342,17 @@ Ranks in Edric's kingdom, highest first:
 6. **Barons.**
 7. **Baronets:** **not hereditary.** Minor landholders below full nobility.
 
+**Numbers (fixed):** 2 archdukes, 5 dukes, **10 margraves**, **25 marquesses**, **355 counts** and
+**250 court counts**. Barons, baronets and landed knights: proposed, not yet fixed.
+
+**Who can hold of whom:**
+- Margraves and marquesses can have **counts** under them (as dukes and archdukes can).
+- A count can have **barons, baronets and landed knights** under them.
+- **Baronets are never directly under barons.**
+- The **crown lands** are not all kept by the crown: the crown grants small fiefs out of them to
+  **landed knights, new baronets and court counts**.
+- A noble family averages about **10 people**.
+
 Other kingdoms on the continent have their own nobility, probably with different titles.
 - **The mineral** is found in a few mines across the continent.
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
