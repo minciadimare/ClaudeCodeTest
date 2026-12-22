@@ -1,13 +1,14 @@
 // Make a linked region map with Atlas Desk's own Region tool, headless, against a mocked cloud db.
-// usage: node tools/atlas_region.js PARENTDIR PARENTDOC.json CLICKX CLICKY EXTRA.json NAME OUTDIR
+// usage: node tools/atlas_region.js PARENTDIR PARENTDOC.json CLICKX CLICKY EXTRA.json NAME OUTDIR [ZOOM]
 //   PARENTDIR     land.png, paint.png, vec.json of the parent map (as in the cloud)
 //   PARENTDOC     the parent's cloud doc (id, name, savedAt, scale, ...); asset ids are replaced
 //   CLICKX/Y      a point inside the area; the "State lines" mode selects what the borders enclose
 //   EXTRA.json    [[x, y], ...] islands to add whole, as the "Landmass" mode selects them
 //   NAME          the region map's name
+//   ZOOM          optional zoom (the tool's slider, within its range); default: the tool's automatic fit
 // Writes OUTDIR/docs.json (every map doc the app saved to the cloud) and OUTDIR/<assetId> blobs.
 const {chromium} = require('playwright'); const fs = require('fs'); const path = require('path');
-const [D, DOCF, CX, CY, EXF, NAME, OUT] = process.argv.slice(2);
+const [D, DOCF, CX, CY, EXF, NAME, OUT, ZOOM] = process.argv.slice(2);
 fs.mkdirSync(OUT, {recursive: true});
 const blobs = {L1: fs.readFileSync(D + '/land.png'), P1: fs.readFileSync(D + '/paint.png'), V1: fs.readFileSync(D + '/vec.json')};
 const doc = {...JSON.parse(fs.readFileSync(DOCF)), land: 'L1', paint: 'P1', vec: 'V1', landHash: '', paintHash: '', vecHash: '', preview: null, previewAt: 0};
@@ -35,7 +36,7 @@ const extra = JSON.parse(fs.readFileSync(EXF));
   await p.goto('http://localhost:8767/');
   for (let i = 0; i < 60; i++) { await p.waitForTimeout(1500); if (await p.evaluate(id => { const a = window.__app; return !!a && a.MAP_ID === id && a.L.b.some(v => v > 0); }, doc.id)) break; }
   await p.waitForTimeout(2000);
-  const info = await p.evaluate(({cx, cy, extra, name}) => {
+  const info = await p.evaluate(({cx, cy, extra, name, zoom}) => {
     const A = window.__app, toasts = [];
     let mask = null; window.__cap = m => { mask = m; };
     // 1. State lines: the area the borders enclose around the click
@@ -46,8 +47,10 @@ const extra = JSON.parse(fs.readFileSync(EXF));
     if (!mask) return {err: 'no area', toasts};
     A.rgMaskPending(mask);
     const P = A.REG.pend; document.getElementById('rgName').value = name;
-    return {bb: P.bb, zFit: P.zFit, size: A.rgSize(), rings: P.rings.length};
-  }, {cx: +CX, cy: +CY, extra, name: NAME});
+    if (zoom) { const r = document.getElementById('rgZoom'); if (zoom > +r.max + 1e-9) return {err: 'zoom above the tool maximum ' + r.max};
+      r.value = zoom; r.dispatchEvent(new Event('input')); }   // as if the slider were moved: the object zoom follows
+    return {bb: P.bb, zFit: P.zFit, zMax: +document.getElementById('rgZoom').max, size: A.rgSize(), rings: P.rings.length};
+  }, {cx: +CX, cy: +CY, extra, name: NAME, zoom: ZOOM ? +ZOOM : 0});
   console.log('region', JSON.stringify(info));
   if (info.err) { await b.close(); srv.close(); process.exit(1); }
   await p.evaluate(() => document.getElementById('rgCreate').click());
