@@ -163,6 +163,8 @@ In fact they fall into four groups:
 - **Name:** the **Barony of Merrivane**, on the continent of **Veyland**.
 - **Locations so far:** the family mansion and the forest around it.
 - The barony was too small to matter much in the past.
+- **Rule:** the Merrivanes are a **landed baron family**, and Merrivane is a **small territory in the
+  scope of the kingdom**: a few hundred to a thousand km² out of about 2.26 million.
 
 ## Religion
 
@@ -298,6 +300,12 @@ with Atlas Desk's Region tool ("State lines" around the kingdom plus the western
 The kingdom's internal division (crown lands, duchies, marches, counties) is drawn there.
 
 ### Government of Edric's kingdom
+- **Size and people:** about **2.33 million km²** in all (2.26 million of land; measured on the
+  region map), and **about 75 million people** (about 33 per km²; England and Wales in 1851 had
+  about 119). Working estimates for the other states give Veyland about 270 million in all.
+- **Army:** a standing army in the hundreds of thousands is reasonable (roughly 0.5–1.3% of the
+  population); a general war could mobilise millions. **Knights** here means **cavalry**; their
+  numbers are to be worked out later.
 - A **monarchy**. A **noble parliament** exists, but it is in no way democratic: only nobles sit
   in it.
 - **No female succession.** The crown alone can allow a woman to inherit, as a rare exception. The
