@@ -337,13 +337,19 @@ Ranks in Edric's kingdom, highest first:
    borders and keep standing armies by royal privilege (which is why Konrad has one).
    **Marquesses** are old border families whose borders moved long ago: inland, prestigious, with
    no army privilege.
-5. **Counts**, and **court counts**: royal officials with judicial or administrative power at
-   court, holding little or no land.
+5. **Counts**, **palatine counts** (run the five great royal palaces and their palatinates for the
+   king) and **court counts**: royal officials with judicial or administrative power at court,
+   holding little land (small crown fiefs).
 6. **Barons.**
-7. **Baronets:** **not hereditary.** Minor landholders below full nobility.
+7. **Baronets:** **not hereditary.** Minor landholders below full nobility. Never directly under
+   a baron.
+8. **Landed knights:** **not hereditary** (a knighthood is for life). They hold small fiefs (a manor,
+   about 12–15 km²) from the crown, a count or a greater lord, and serve as **cavalry**.
 
 **Numbers (fixed):** 2 archdukes, 5 dukes, **10 margraves**, **25 marquesses**, **355 counts** and
-**250 court counts**. Plus **5 palatine counts** on top of the 355 counts (below). Barons, baronets and landed knights: proposed, not yet fixed.
+**250 court counts**. Plus **5 palatine counts** on top of the 355 counts (below). About **1,178 barons**, **3,562 baronets** and about **20,500 landed knights**. With about 10
+   people per family, titled and knightly families total about 259,000 people (0.35% of the
+   population); the rest of the nobility, if any, is untitled.
 
 **The royal demesne** (the land the crown keeps, about 163,000 km² of about 271,000 km² of crown
 lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
