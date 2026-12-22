@@ -291,6 +291,11 @@ All names are placeholders.
 | **The Holy City of the Sun** | A small city-state on the south shore of Ulmstead's lake, where Edric's kingdom, the inland kingdom and the eastern neighbour meet. | Centre of the Church of Aurion. A pope and a council of cardinals (titles to be decided). Prosperous. Good to decent relations with every nation thanks to its **messengers of the sun** (half priests, half diplomats; one per foreign nation) and its dense web of priests. |
 | **The glacier tribes** | The northern ice and the northern isles. | No state: many small tribes. |
 
+Region map: **"Edric's kingdom"** (map id `mmxxz24o5866f`), a linked region of the states map made
+with Atlas Desk's Region tool ("State lines" around the kingdom plus the western archipelago), at
+×1.8: one grid square = 55.6 km. Render `docs/maps/edric-kingdom.jpg`; harness `tools/atlas_region.js`.
+The kingdom's internal division (crown lands, duchies, marches, counties) is drawn there.
+
 ### Government of Edric's kingdom
 - A **monarchy**. A **noble parliament** exists, but it is in no way democratic: only nobles sit
   in it.

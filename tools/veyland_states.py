@@ -247,17 +247,51 @@ texts += [text('HOLY CITY OF THE SUN', 1310, 990, 6, col='#FFE6A0', out={'on': T
           text('many small tribes, no state', 1950, 272, 5, col='#2E3E50', out={'on': True, 'col': '#F2F2F2', 'a': 1, 'w': 1}),
           ]
 # a dashed ring in the owner's colour round each island group, with its name on top
+MAIN_D = ndi.distance_transform_edt(~mainland)
 RING = {'K': "Edric's kingdom", 'F': 'Trading federation', 'P': 'Prairie power', 'I': 'Island state'}
+def ring_round(m, cx, cy, pad, clear=12, n=180, gap=6):
+    """an ellipse round the islands in m, pulled in along each ray to stay `clear` px off the mainland"""
+    ys, xs = np.nonzero(m)
+    rx, ry = (xs.max() - xs.min()) / 2 + pad, (ys.max() - ys.min()) / 2 + pad
+    angs = np.linspace(0, 2 * math.pi, n, endpoint=False)
+    R = []
+    for a in angs:
+        ca, sa = math.cos(a), math.sin(a)
+        r_ell = 1 / math.sqrt((ca / rx) ** 2 + (sa / ry) ** 2)
+        r_isl, r_main = 0., r_ell
+        for r in np.arange(0, r_ell + 1, 1.):
+            x, y = int(cx + ca * r), int(cy + sa * r)
+            if not (0 <= x < W and 0 <= y < H): break
+            if m[y, x]: r_isl = r
+            if MAIN_D[y, x] < clear: r_main = min(r_main, r); break
+        R.append(max(r_isl + gap, min(r_ell, r_main)))
+    R = ndi.gaussian_filter1d(np.array(R), 2.5 if gap > 4 else 1, mode='wrap')
+    ring = [(cx + math.cos(a) * r, cy + math.sin(a) * r) for a, r in zip(angs, R)]
+    return ring + [ring[0]]
+
+
+def ring_ok(ring, clear=6):
+    return all(MAIN_D[min(H - 1, max(0, int(y))), min(W - 1, max(0, int(x)))] >= clear for x, y in ring)
+
+
 for k, tag in RING.items():
-    m = np.isin(isl, [i for i, (sy, sx) in enumerate(ndi.find_objects(isl), 1)
-                      if island_owner((sx.start + sx.stop) / 2, (sy.start + sy.stop) / 2) == k])
+    ids = [i for i, (sy, sx) in enumerate(ndi.find_objects(isl), 1)
+           if island_owner((sx.start + sx.stop) / 2, (sy.start + sy.stop) / 2) == k]
+    m = np.isin(isl, ids)
     ys, xs = np.nonzero(m)
     cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
-    pad = 22 if k == 'K' else 45                      # the archipelago sits close to the mainland
-    rx, ry = (xs.max() - xs.min()) / 2 + pad, (ys.max() - ys.min()) / 2 + pad
-    ring = [(cx + rx * math.cos(a), cy + ry * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 73)]
-    lines.append(line(ring, STATES[k][1], 4, 'dashed', opacity=.95, poly=True))
-    texts.append(isle_lbl(k, tag, cx, cy - ry - 14))
+    rings = [ring_round(m, cx, cy, 45)]
+    if not ring_ok(rings[0]):                          # the group wraps round the coast: ring each island instead
+        rings = []
+        for i in ids:
+            mi = isl == i; yy, xx = np.nonzero(mi)
+            for pad, gap in ((14, 6), (8, 4), (6, 3)):       # tighter rings for islands close to the coast
+                r1 = ring_round(mi, (xx.min() + xx.max()) / 2, (yy.min() + yy.max()) / 2, pad, clear=7, n=120, gap=gap)
+                if ring_ok(r1, 4): rings.append(r1); break            # an island hugging the coast gets no ring: its tint shows the owner
+    for ring in rings:
+        lines.append(line(ring, STATES[k][1], 4, 'dashed', opacity=.95, poly=True))
+    top = min((q for r in rings for q in r), key=lambda q: q[1])
+    texts.append(isle_lbl(k, tag, top[0], top[1] - 14))
 
 
 def inside_holy(x, y, pad=8):
