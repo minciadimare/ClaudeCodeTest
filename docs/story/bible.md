@@ -266,7 +266,9 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
   The far north, from the glaciers to the north coast, is all ice, and so are the northern isles
   (`tools/veyland_ice.py`, physical draft 8). The capital's bay is carved on the west coast and the
   southern coastal range now starts further south, opening the valley behind the port
-  (`tools/veyland_bay.py`, physical draft 9). Render: `docs/maps/veyland-physical.jpg`.
+  (`tools/veyland_bay.py`, physical draft 9). The smallest minor lake, south-east of the Holy City,
+  was removed with its feeder streams, leaving **ten minor lakes** (`tools/veyland_droplake.py`,
+  physical draft 10). Render: `docs/maps/veyland-physical.jpg`.
 
 ### The states of Veyland (final layout)
 
