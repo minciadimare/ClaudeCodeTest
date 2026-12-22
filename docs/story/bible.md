@@ -343,7 +343,23 @@ Ranks in Edric's kingdom, highest first:
 7. **Baronets:** **not hereditary.** Minor landholders below full nobility.
 
 **Numbers (fixed):** 2 archdukes, 5 dukes, **10 margraves**, **25 marquesses**, **355 counts** and
-**250 court counts**. Barons, baronets and landed knights: proposed, not yet fixed.
+**250 court counts**. Plus **5 palatine counts** on top of the 355 counts (below). Barons, baronets and landed knights: proposed, not yet fixed.
+
+**The royal demesne** (the land the crown keeps, about 163,000 km² of about 271,000 km² of crown
+lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
+- about **39% around the capital** (about 63,000 km²);
+- **5 palatinates**, each around one of the five most important royal palaces away from the capital,
+  run for the king by a **palatine count** (5 palatine counts in all). One holds the eastern part of
+  the large southern island (**about 35,000 km²**); the other four about 10,000 km² each;
+- the rest (about 24,000 km²) in small scattered royal estates.
+
+**The islands (fixed):**
+- **Large southern island** (about 151,000 km²): the **island palatinate** in the east (about 35,000
+  km²), **one of the two archduchies** (about 82,000 km²) and **one marquisate** (about 34,000 km²),
+  each with minor nobility under it.
+- **Northern island** (about 20,000 km²): one marquess.
+- **Eastern island** (about 16,000 km²) with the **small middle island** (about 4,000 km²): one
+  marquess.
 
 **Who can hold of whom:**
 - Margraves and marquesses can have **counts** under them (as dukes and archdukes can).
