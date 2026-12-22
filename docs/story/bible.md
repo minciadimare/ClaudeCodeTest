@@ -341,8 +341,8 @@ Ranks in Edric's kingdom, highest first:
    king) and **court counts**: royal officials with judicial or administrative power at court,
    holding little land (small crown fiefs).
 6. **Barons.**
-7. **Baronets:** **not hereditary.** Minor landholders below full nobility. Never directly under
-   a baron.
+7. **Baronets:** **not hereditary.** Minor landholders below full nobility, holding about 41 km²
+   each on average. Never directly under a baron.
 8. **Landed knights:** **not hereditary** (a knighthood is for life). They hold small fiefs (a manor,
    about 12–15 km²) from the crown, a count or a greater lord, and serve as **cavalry**.
 
