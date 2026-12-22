@@ -164,14 +164,17 @@ STATES = {  # key: (name, tint, seed on the mainland)
     'N': ('Inland kingdom', '#FF4FD8', (720, 1040)),
     'S': ('Southern monarchy', '#9A3FD0', (2300, 1250)), 'D': ('Desert state', '#E0C020', (1400, 1450)),
     'V': ('Volcanic state', '#202020', (1720, 1100)), 'H': ('Holy City of the Sun', '#F0C030', HC),
-    'I': ('Island state', '#30C040', None), 'T': ('Glacier tribes', None, (1900, 200))}
+    'I': ('Island state', '#30C040', None), 'T': ('Glacier tribes', None, (1900, 300))}
 KEYS = list(STATES)
 lab_all, _ = ndi.label(land > 0)
 mainland = lab_all == np.argmax(np.bincount(lab_all.ravel())[1:]) + 1
 terr = np.zeros((H, W), np.int16)                       # 0 = unassigned, else index+1 into KEYS
 cut, _ = ndi.label(mainland & ~bar)
 for k, (_, _, seed) in STATES.items():
-    if seed: terr[cut == cut[seed[1], seed[0]]] = KEYS.index(k) + 1
+    if seed:
+        c = cut[seed[1], seed[0]]
+        assert c, f'seed of {k} is not inside a territory'      # else every unlabelled pixel would join it
+        terr[cut == c] = KEYS.index(k) + 1
 isl, n_isl = ndi.label((land > 0) & ~mainland)
 
 
@@ -199,6 +202,7 @@ for k, (_, col, _) in STATES.items():
     m = ndi.gaussian_filter(m, 1.2)[..., None] * .42
     rgb = np.array([int(col[i:i + 2], 16) for i in (1, 3, 5)], float)
     paint[..., :3] = paint[..., :3] * (1 - m) + rgb * m
+if os.environ.get("TERR_OUT"): np.save(os.environ["TERR_OUT"], terr); json.dump(KEYS, open(os.environ["TERR_OUT"] + ".keys.json", "w"))   # optional: the territory raster, for analysis
 AREA = {k: int((terr == KEYS.index(k) + 1).sum()) * 4 for k in KEYS}   # 1 px = 2 km x 2 km = 4 km2
 tot = sum(AREA.values())
 for k in KEYS:
