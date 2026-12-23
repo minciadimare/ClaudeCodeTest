@@ -29,6 +29,11 @@ def alloc(N):
     while sum(c.values()) < N: m = max(raw, key=lambda n: raw[n] - c[n]); c[m] += 1
     return c
 NC, NB = alloc(188), alloc(615)
+# author: counties inside the three duchies are 12% bigger; every other county shrinks so that the total county land is unchanged
+TOT = {n: GR[n] * .92 - NB[n] * 400 for n in F}
+DUCHY = ('Duke E', 'Duke N', 'Duke C'); TD = sum(TOT[n] for n in DUCHY); TA = sum(TOT.values())
+SCALE = {n: 1.12 if n in DUCHY else 1 - 0.12 * TD / (TA - TD) for n in F}
+print(f'county land {TA:,.0f}; in duchies {TD:,.0f}; other counties scaled by {SCALE["S1"]:.4f}')
 OLDNAME = {'E1': 'E4', 'M17': 'Q24', 'M18': 'Q25'}   # renamed by the author; seeds keep the old names
 BORDER = {'S1': 1, 'S2': 2, 'S3': 2, 'S4': 1, 'E1': 2, 'N1': 1, 'N2': 1, 'Duke E': 2}   # counties allowed on the active border
 SEAT = {'Duke N': (476, 354), 'Duke C': (704, 568)}
@@ -106,7 +111,7 @@ for n in F:
         pick = choose(sorted([c for c in cells if not c['seat']], key=lambda c: -c['ds']), k, [])
     assert len(pick) == k, (n, len(pick), k)
     # regrow: each county from its cell's middle to its own target size; the lord's land from the seat and the rest of the border
-    w = rg.lognormal(0, .15, k); sizes = tot * w / w.sum()
+    w = rg.lognormal(0, .15, k); sizes = tot * SCALE[n] * w / w.sum()       # cells and picks use the unscaled size, so counties keep their places
     bcells = [c['i'] for c in pick if c['b']]
     # counties grow first (only against each other), kept off the seat and off the border except their own stretch
     block = np.zeros_like(f); yy, xx = np.ogrid[:f.shape[0], :f.shape[1]]; block |= (xx - sx) ** 2 + (yy - sy) ** 2 < 10 ** 2
@@ -128,18 +133,23 @@ for n in F:
             nz = ndi.gaussian_filter(rs.random(f.shape), rs.uniform(3, 6)) + .6 * ndi.gaussian_filter(rs.random(f.shape), 1.5)
             nz = (nz - nz.min()) / (nz.max() - nz.min()); cstj.append(cst * (0.3 + 6 * nz ** 3))
         else: cstj.append(cst)
-    lab2 = np.zeros_like(lab); cnt_ = [0] * k; pq = []
-    for j in range(k):
-        for x, y in seeds[j]: pq.append((0.0, j, x, y))
-    heapq.heapify(pq)
-    while pq:
-        d, j, x, y = heapq.heappop(pq)
-        if lab2[y, x] or cnt_[j] * 4 >= sizes[j] or block[y, x]: continue
-        lab2[y, x] = j + 1; cnt_[j] += 0 if lk[y, x] else 1
-        dm_, cj = dirmul[j], cstj[j]
-        for q_, (dx, dy, wt) in enumerate(N8):
-            X, Y = x + dx, y + dy
-            if 0 <= X < f.shape[1] and 0 <= Y < f.shape[0] and f[Y, X] and not block[Y, X] and not lab2[Y, X]: heapq.heappush(pq, (d + wt * dm_[q_] * cj[Y, X], j, X, Y))
+    rad = [np.sqrt(z_ / cs) for z_ in sizes]                      # bigger targets spread faster, so no county is shut in by its neighbours
+    for _round in range(6):                                          # a county left >5% short gets a head start and the growth is redone
+        lab2 = np.zeros_like(lab); cnt_ = [0] * k; pq = []
+        for j in range(k):
+            for x, y in seeds[j]: pq.append((0.0, j, x, y))
+        heapq.heapify(pq)
+        while pq:
+            d, j, x, y = heapq.heappop(pq)
+            if lab2[y, x] or cnt_[j] * 4 >= sizes[j] or block[y, x]: continue
+            lab2[y, x] = j + 1; cnt_[j] += 0 if lk[y, x] else 1
+            dm_, cj = dirmul[j], cstj[j]
+            for q_, (dx, dy, wt) in enumerate(N8):
+                X, Y = x + dx, y + dy
+                if 0 <= X < f.shape[1] and 0 <= Y < f.shape[0] and f[Y, X] and not block[Y, X] and not lab2[Y, X]: heapq.heappush(pq, (d + wt * dm_[q_] * cj[Y, X] / rad[j], j, X, Y))
+        short = [j for j in range(k) if cnt_[j] * 4 < 0.95 * sizes[j]]
+        if not short: break
+        for j in short: rad[j] *= 1.3
     lab = onepiece(lab2, k, 0); lab[f & (lab == 0)] = k + 1
     # small pockets of the lord's land shut in between counties (not the seat, not on the border) join the smallest neighbouring county
     l4, n4 = ndi.label(lab == k + 1)
@@ -154,16 +164,20 @@ for n in F:
         cid += 1; m = full == j; CTY[m] = cid
         info.append((cid, n, j, D(m), round(sizes[j - 1]), int((lab == j)[bs].sum())))
     ca = [c[3] for c in info if c[1] == n]
-    msg = f'{n:8s} counties {k:2d} avg {np.mean(ca):5,.0f} (target {cs:5,.0f}) range {min(ca):,}-{max(ca):,}; lord shows {Dl(dm) / Dl(f):.0%} (target {1 - tot / Dl(f):.0%}); lord pieces {ndi.label(dm)[1]}'
+    msg = f'{n:8s} counties {k:2d} avg {np.mean(ca):5,.0f} (target {cs * SCALE[n]:5,.0f}) range {min(ca):,}-{max(ca):,}; lord shows {Dl(dm) / Dl(f):.0%} (target {1 - tot * SCALE[n] / Dl(f):.0%}); lord pieces {ndi.label(dm)[1]}'
     if bs.any(): msg += f'; border counties {sum(1 for c in info if c[1] == n and c[5])} (allowed {nb}); lord holds {int((bs & dm).sum()) / int(bs.sum()):.0%} of border'
     print(msg, flush=True)
 print('shapes:', SHAPES)
 a = np.array([c[3] for c in info])
 print(f'counties {len(info)}; avg {a.mean():,.0f} km2, min {a.min():,} max {a.max():,}; short of target by >10%:',
       [(c[1], c[2], c[3], c[4]) for c in info if c[3] < .9 * c[4]])
-cen = {c[0]: np.argwhere(CTY == c[0]).mean(0) for c in info}
-order = sorted(cen, key=lambda i: (int(cen[i][0] // 60), cen[i][1]))
-NUM = {cid_: j for j, cid_ in enumerate(order, 1)}
+import json, os
+if os.path.exists('county_numbers.json'):                          # fixed numbers: C1-C188 as first published
+    FIX = json.load(open('county_numbers.json')); NUM = {c[0]: FIX[f'{c[1]}|{c[2]}'] for c in info}
+else:                                                               # first run: north to south, west to east (bands of 60 px)
+    cen = {c[0]: np.argwhere(CTY == c[0]).mean(0) for c in info}
+    order = sorted(cen, key=lambda i: (int(cen[i][0] // 60), cen[i][1]))
+    NUM = {cid_: j for j, cid_ in enumerate(order, 1)}
 info = [(NUM[c[0]],) + tuple(c[1:]) for c in info]
 CTY = np.where(CTY > 0, np.vectorize(lambda v: NUM.get(v, 0))(CTY), 0).astype(np.int16)
 info.sort()

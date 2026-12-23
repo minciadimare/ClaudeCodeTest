@@ -36,3 +36,6 @@ Renamed by the author: E4 → **E1**, Q24 → **M17**, Q25 → **M18** (older fi
   irregular, following their own coarse noise); slivers and
   islets too small for a whole county are skipped. Border lords may put 1 county on the active border
   (2 for S2, S3, E1, Duke E) and keep most of the border themselves (85–96% as drawn).
+- Duchy counties are drawn 12% larger and all other counties 2.9% smaller (same total county land);
+  counties keep their places and their numbers (`county_numbers.json` fixes C1–C188). A county shut in
+  by its neighbours gets a head start and the growth is redone, so none ends up more than 5% short.

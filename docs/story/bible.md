@@ -428,6 +428,8 @@ Both are shared in proportion to the land each great lord grants out (from the d
 | M9 / M10 / M11 / M12 | 3 / 5 / 4 / 5 | 8 / 17 / 12 / 16 |
 | M13 / M14 / M15 / M16 | 6 / 5 / 7 / 6 | 19 / 17 / 24 / 21 |
 
+**Counties inside the three duchies are about 12% larger** than the others (author's rule); every
+other county is correspondingly a little smaller, so the total county land is unchanged.
 Of the land a great lord grants out, 8% goes to baronets and landed knights; on the map
 that land shows as the great lord's own. The counties are sketched in `work/fiefs/counties-layout.jpg`
 (built by `work/fiefs/counties.py`); the baronies are not drawn yet.
