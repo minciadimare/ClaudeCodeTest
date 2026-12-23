@@ -23,10 +23,11 @@ then `python3 dots.py` (current layout) and `python3 absorb2.py 4 && python3 ren
   must be re-rendered from `kid-vec3.json`, which has the capital moved).
 
 ## Counties under the great lords
-- `counties-layout.jpg` — 188 counties (pale cells) inside the great fiefs; the lord's own land (with
+- `counties-layout.jpg` — 188 counties (pale cells, tagged **C1–C188**, numbered north to south and west
+  to east across the whole kingdom) inside the great fiefs; the lord's own land (with
   the baronies still to draw and the baronet/knight land) is the darker colour.
 - `counties.py` — builds it from `fiefs2.npz` (run after `fiefs2.py`); `counties.npz` holds the result
-  (`CTY` county id per pixel; `info` rows: id, number within the fief, km², target km², border pixels).
+  (`CTY` county number per pixel; `info` rows: id, number within the fief, km², target km², border pixels).
 - Method: each fief is tiled into county-sized cells; counties take the cells farthest from the lord's
   seat (border lords: farthest from the active border), then regrow to their target size, each in its own
   metric for shape variety (about 55% ordinary, 25% stretched 2–4× along a random direction, 20% lobed and

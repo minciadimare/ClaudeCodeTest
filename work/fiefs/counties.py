@@ -160,6 +160,12 @@ print('shapes:', SHAPES)
 a = np.array([c[3] for c in info])
 print(f'counties {len(info)}; avg {a.mean():,.0f} km2, min {a.min():,} max {a.max():,}; short of target by >10%:',
       [(c[1], c[2], c[3], c[4]) for c in info if c[3] < .9 * c[4]])
+cen = {c[0]: np.argwhere(CTY == c[0]).mean(0) for c in info}
+order = sorted(cen, key=lambda i: (int(cen[i][0] // 60), cen[i][1]))
+NUM = {cid_: j for j, cid_ in enumerate(order, 1)}
+info = [(NUM[c[0]],) + tuple(c[1:]) for c in info]
+CTY = np.where(CTY > 0, np.vectorize(lambda v: NUM.get(v, 0))(CTY), 0).astype(np.int16)
+info.sort()
 np.savez_compressed('counties.npz', CTY=CTY, info=np.array([(c[0], c[2], c[3], c[4], c[5]) for c in info]), names=np.array([c[1] for c in info]))
 # ---- render
 from PIL import Image, ImageDraw, ImageFont
@@ -190,5 +196,11 @@ for t, m, sc, fs in labels:
     l2, n2 = ndi.label(m & (CTY == 0)); m = l2 == np.argmax(np.bincount(l2.ravel())[1:]) + 1
     dt = ndi.distance_transform_edt(np.pad(m, 1))[1:-1, 1:-1]; y, x = np.unravel_index(np.argmax(dt), dt.shape)
     dr.text(((x - X0) * PS, (y - Y0) * PS), t, font=F_, anchor='mm', fill='white', stroke_width=4, stroke_fill=sc)
+FC_ = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 14)
+for c in info:                                                    # county tags: C + number, at each county's most interior point
+    m = CTY == c[0]; ys, xs = np.nonzero(m); y0_, x0_ = ys.min(), xs.min()
+    sub = m[y0_:ys.max() + 1, x0_:xs.max() + 1]
+    dt = ndi.distance_transform_edt(np.pad(sub, 1))[1:-1, 1:-1]; y, x = np.unravel_index(np.argmax(dt), dt.shape)
+    dr.text(((x + x0_ - X0) * PS, (y + y0_ - Y0) * PS), f'C{c[0]}', font=FC_, anchor='mm', fill=(25, 25, 25), stroke_width=2, stroke_fill=(255, 255, 255))
 img.convert('RGB').save('scratchpad/counties.jpg', quality=88)
 print('saved')
