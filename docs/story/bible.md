@@ -315,7 +315,7 @@ The kingdom's internal division (crown lands, duchies, marches, marquisates) is 
 - **Kept open:** a princess faction in the succession crisis, perhaps an **ambitious princess**
   character. A choice for later.
 - **Capital:** a royal **port on the northern shore of a sheltered bay** on the west coast. Name to be
-  decided. (Moved there from the bay's east shore; the Atlas maps still show the old site.)
+  decided. (Moved there from the bay's east shore.)
 - **Second-largest city:** an **industrial city on the south-eastern shore of the kingdom's large
   lake**, about 510 km from Merrivane and 750 km from the capital (straight line). It lies in the
   marquisate **M16**, and holds the **main temple of the Faith of the Way**.

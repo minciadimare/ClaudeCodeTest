@@ -304,22 +304,23 @@ def inside_holy(x, y, pad=8):
     return math.hypot((x - HC[0]) / 1.15, (y - HC[1]) / .9) < r + pad
 
 
-CITIES = [  # (x, y, stamp width, name, note)
-    (446, 745, 84, 'THE CAPITAL', 'royal port on the bay; name to be decided'),
-    (747, 717, 66, 'THE SECOND CITY', "industrial lake city; the Faith of the Way's main temple")]
+CITIES = [  # (x, y, stamp width, name, note, labels above the stamp?)
+    (374, 690, 84, 'THE CAPITAL', 'royal port on the bay; name to be decided', True),   # the bay's north shore
+    (747, 717, 66, 'THE SECOND CITY', "industrial lake city; the Faith of the Way's main temple", False)]
 
 
 def near_city(x, y):
-    return any(abs(x - cx) < w * .7 and abs(y - cy) < w * .6 for cx, cy, w, _, _ in CITIES)
+    return any(abs(x - cx) < w * .7 and abs(y - cy) < w * .6 for cx, cy, w, *_ in CITIES)
 
 
 stamps = [s for s in vec['stamps'] if not inside_holy(s['x'], s['y']) and not near_city(s['x'], s['y'])]
 stamps += [{'kind': 'city', 'x': HC[0], 'y': HC[1], 'size': 52, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}]
 stamps += [{'kind': 'city', 'x': x, 'y': y, 'size': w, 'rot': 0, 'flipH': False, 'flipV': False, 'layer': 0}
-           for x, y, w, _, _ in CITIES]
-for x, y, w, name, sub in CITIES:
-    texts += [text(name, x, y + w * .55 + 6, 6, col='#FFF4E0', out={'on': True, 'col': '#3A0E0A', 'a': 1, 'w': 1.4}, spacing=2),
-              text(sub, x, y + w * .55 + 22, 4, col='#FFF4E0', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1})]
+           for x, y, w, *_ in CITIES]
+for x, y, w, name, sub, above in CITIES:
+    ty, sy = (y - w * .494, y - w * .367) if above else (y + w * .55 + 6, y + w * .55 + 22)   # above: clear of the water below
+    texts += [text(name, x, ty, 6, col='#FFF4E0', out={'on': True, 'col': '#3A0E0A', 'a': 1, 'w': 1.4}, spacing=2),
+              text(sub, x, sy, 4, col='#FFF4E0', out={'on': True, 'col': '#1E1A16', 'a': 1, 'w': 1})]
 notes = [{'x': 2640, 'y': 120, 'title': 'States final layout',
           'html': '<p><b>States final layout by Claude</b>, drawn over physical draft 9. Names are placeholders.</p>'
                   '<ul><li><b>Colour tints</b> show who owns what, islands included: each island takes its owner\'s colour.</li>'
