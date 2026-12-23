@@ -407,10 +407,10 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     and N2 (3.0%); **M9** the west-coast tip beside the crown lands (1.0%); **M10** west coast (1.6%);
     **M11** centre-west, north-east of the crown lands (1.9%); **M12** between the crown lands and
     Duchy C (2.4%); **M13** west of the great lake, north of S2 (2.5%); **M14** east of Duchy C (2.6%);
-    **M15** in the east, between M14, Duchy E, N2 and E4, **holding Merrivane** (2.6%); **M16** round
+    **M15** in the east, between M14, Duchy E, N2 and E4 (2.6%); **M16** round
     the great lake's southern shore, **holding the second city** (2.1%).
 - **Merrivane and Varn** are not placed yet. They border each other (the mine lies on that border), so
-  they will be placed together; Varn has been taken off the maps until then.
+  they will be placed together; both have been taken off the maps until then.
 
 **Counties per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other 188 hold of
 great lords. Their split among the great lords is to be worked out from the land each lord grants

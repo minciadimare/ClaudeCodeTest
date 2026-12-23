@@ -233,7 +233,7 @@ def isle_lbl(k, s, x, y):  # a small tag in the owner's colour by each island gr
     return text(s, x, y, 7, col='#FFF4E0', out={'on': True, 'col': dark(STATES[k][1], .55), 'a': 1, 'w': 1.6})
 
 
-texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean', 'Merrivane')]   # Varn left off until Merrivane is placed
+texts = [t for t in vec['texts'] if t['text'] in ('VEYLAND', 'Open ocean')]   # Merrivane and Varn left off until they are placed
 texts += [dict(t, x=1035, y=830) for t in vec['texts'] if t['text'] == 'Ulmstead']   # west shore of its lake, on the border
 texts += [text('(states final layout, over physical draft 9)', 1400, 1775, 6, col='#E8DFC8')]
 texts += state_lbl('K', "EDRIC'S KINGDOM", 'north-western kingdom', 690, 600, 12)
