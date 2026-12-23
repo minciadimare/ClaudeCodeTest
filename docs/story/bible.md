@@ -370,8 +370,7 @@ lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs
   One holds the eastern part of the large southern island (**about 35,000 km²**); one is the small
   palatinate **C1** in the south-east (about 5,000 km²); the other four about 10,000 km² each:
   **M** in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
-  **L** **between the duchy D1 and the great lake** (on land of the former mainland archduchy's
-  side), **N** in the
+  **L** **between the duchy D1 and the great lake**, **N** in the
   **east** (between D5, Q8 and Q13), and **H** in the **north**, on the site of the former marquisate
   Q20 (between Q1, D3 and Q6). The land cut from them went to crown counts;
 - the rest (about 24,000 km²) in small scattered royal estates.
