@@ -13,14 +13,14 @@ foreign = ~main & (Lw == 1)
 for nm in isl: foreign &= ~isl[nm]
 fb = ndi.binary_dilation(foreign, iterations=2)
 F = {'Archduke': big, 'Duke E': own_all == 8, 'Duke N': own_all == 50, 'Duke C': own_all == 51}
-for i, nm in enumerate(['S1', 'S2', 'S3', 'S4', 'E4', 'N1', 'N2'], 1): F[nm] = own_all == i
-F['Q24'] = isl['Q24']; F['Q25'] = isl['Q25']
+for i, nm in enumerate(['S1', 'S2', 'S3', 'S4', 'E1', 'N1', 'N2'], 1): F[nm] = own_all == i
+F['M17'] = isl['Q24']; F['M18'] = isl['Q25']          # island marquisates (Q24/Q25 in the old work)
 for i in range(1, 17): F[f'M{i}'] = mqn == i
-KEEP = {'Archduke': .619, 'Duke E': .760, 'Duke N': .518, 'Duke C': .611, 'S1': .747, 'S2': .633, 'S3': .602, 'S4': .648, 'E4': .738,
-        'N1': .594, 'N2': .601, 'Q24': .417, 'Q25': .472}
+KEEP = {'Archduke': .619, 'Duke E': .760, 'Duke N': .518, 'Duke C': .611, 'S1': .747, 'S2': .633, 'S3': .602, 'S4': .648, 'E1': .738,
+        'N1': .594, 'N2': .601, 'M17': .417, 'M18': .472}
 for i, k in enumerate([34.1, 68.2, 50.0, 53.8, 47.8, 31.2, 57.2, 58.6, 55.4, 41.5, 61.8, 61.1, 54.3, 61.2, 45.6, 43.8], 1): KEEP[f'M{i}'] = k / 100
 AREA = {'Archduke': 151296, 'Duke E': 140000, 'Duke N': 135212, 'Duke C': 131996, 'S1': 32024, 'S2': 106936, 'S3': 104256, 'S4': 31112,
-        'E4': 117188, 'N1': 70916, 'N2': 91856, 'Q24': 20280, 'Q25': 19180}
+        'E1': 117188, 'N1': 70916, 'N2': 91856, 'M17': 20280, 'M18': 19180}
 for i, a in enumerate([19340, 56700, 47372, 59260, 40724, 47032, 51928, 64984, 22872, 36160, 40708, 52740, 53868, 56364, 56796, 46452], 1): AREA[f'M{i}'] = a
 for n in F: assert abs(D(F[n]) - AREA[n]) < 50, (n, D(F[n]), AREA[n])
 GR = {n: AREA[n] * (1 - KEEP[n]) for n in F}; GT = sum(GR.values())
@@ -29,7 +29,8 @@ def alloc(N):
     while sum(c.values()) < N: m = max(raw, key=lambda n: raw[n] - c[n]); c[m] += 1
     return c
 NC, NB = alloc(188), alloc(615)
-BORDER = {'S1': 1, 'S2': 2, 'S3': 2, 'S4': 1, 'E4': 2, 'N1': 1, 'N2': 1, 'Duke E': 2}   # counties allowed on the active border
+OLDNAME = {'E1': 'E4', 'M17': 'Q24', 'M18': 'Q25'}   # renamed by the author; seeds keep the old names
+BORDER = {'S1': 1, 'S2': 2, 'S3': 2, 'S4': 1, 'E1': 2, 'N1': 1, 'N2': 1, 'Duke E': 2}   # counties allowed on the active border
 SEAT = {'Duke N': (476, 354), 'Duke C': (704, 568)}
 rng = np.random.default_rng(188)
 bstrip = {n: F[n] & fb for n in F}
@@ -77,7 +78,7 @@ for n in F:
     f = F[n][y0:y1, x0:x1]; cst = cost[y0:y1, x0:x1]; lk = lake[y0:y1, x0:x1]; bs = bstrip[n][y0:y1, x0:x1]; fbc = fb[y0:y1, x0:x1]
     Dl = lambda m: int((m & ~lk).sum()) * 4
     k = NC[n]; tot = GR[n] * .92 - NB[n] * 400; cs = tot / k
-    rg = np.random.default_rng(sum(map(ord, n)) * 7919)
+    rg = np.random.default_rng(sum(map(ord, OLDNAME.get(n, n))) * 7919)
     ncell = max(k + 2, round(Dl(f) / cs)); lr, sd = tile(f, ncell, rg, cst, lk)
     sx, sy = (SEAT[n][0] - x0, SEAT[n][1] - y0) if n in SEAT else interior(f)
     nb = BORDER.get(n, 0) if bs.any() else 0
@@ -116,7 +117,7 @@ for n in F:
     lab = onepiece(lab, k, 0)
     # shape variety: each county grows in its own metric. Most are ordinary; some are stretched along a random
     # direction; some follow their own coarse noise and come out lobed and irregular
-    rs = np.random.default_rng(sum(map(ord, n)) * 31)
+    rs = np.random.default_rng(sum(map(ord, OLDNAME.get(n, n))) * 31)
     dirmul, cstj = [], []
     for j in range(k):
         kind = rs.choice(['plain', 'long', 'odd'], p=[.55, .27, .18]); SHAPES[kind] += 1

@@ -30,7 +30,7 @@ for nm in ('C1', 'Pal M', 'Pal L', 'Pal N', 'Pal H'):
     print(f'{nm}: {D(m0):,} -> {a:,} km2 (+{100 * (a / D(m0) - 1):.0f}%)')
 # ---- borders: 7 margraviates + 1 duchy (old E1-E3), grown inward together from their current land
 M = {r[1]: r[5].copy() for r in g['rows'] if r[0] == 'M'}
-regions = [('S1', M['S1']), ('S2', M['S2']), ('S3', M['S3']), ('S4', M['S4']), ('E4', M['E4']), ('N1', M['N1']), ('N2', M['N2']),
+regions = [('S1', M['S1']), ('S2', M['S2']), ('S3', M['S3']), ('S4', M['S4']), ('E1', M['E4']), ('N1', M['N1']), ('N2', M['N2']),
            ('DE', M['E1'] | M['E2'] | M['E3'])]
 core = g['royal'] | g['grants']                                     # the capital's crown core: never a march
 taken |= core
@@ -247,8 +247,8 @@ cen_q = [(np.nonzero(mqf == i_)[0].mean(), np.nonzero(mqf == i_)[1].mean()) for 
 oq = sorted(range(NQ), key=lambda i_: (int(cen_q[i_][0] // 120), cen_q[i_][1]))       # number north to south, west to east
 mqn = np.zeros_like(mqf)
 for new_, old_ in enumerate(oq, 1): mqn[mqf == old_ + 1] = new_
-# ---- user: Duchy E, E4 and N2 each take ~5,000 km2 from M15, growing in from their shared borders
-m15 = mqn == 15; GIVE_T = {8: 5000, 5: 3000, 7: 5000}; takers = [8, 5, 7]                   # lab ids: DE, E4, N2
+# ---- user: Duchy E, E1 and N2 each take ~5,000 km2 from M15, growing in from their shared borders
+m15 = mqn == 15; GIVE_T = {8: 5000, 5: 3000, 7: 5000}; takers = [8, 5, 7]                   # lab ids: DE, E1, N2
 cnt_ = {t: 0 for t in takers}; pq = []
 for t in takers:
     for y_, x_ in np.argwhere(m15 & ndi.binary_dilation(own_all == t, iterations=1)): heapq.heappush(pq, (0.0, t, int(x_), int(y_)))
@@ -312,7 +312,7 @@ for nm, m in pals.items():
     paint(m, (235, 175, 40, 170), (120, 80, 0, 255)); labels.append(({'Pal M': 'PC1', 'Pal H': 'PC2', 'Pal N': 'PC3', 'Pal L': 'PC4', 'C1': 'PC5'}[nm], m, (120, 80, 0)))   # palatinates PC1-PC5, north to south
 paint(big, (150, 40, 170, 125), (90, 10, 110, 255)); labels.append(('ARCHDUCHY', big, (90, 10, 110)))
 for nm in ('Q24', 'Q25'):
-    paint(isl[nm], (40, 90, 210, 120), (10, 40, 120, 255)); labels.append((nm, isl[nm], (10, 40, 120)))
+    paint(isl[nm], (40, 90, 210, 120), (10, 40, 120, 255)); labels.append(({'Q24': 'M17', 'Q25': 'M18'}[nm], isl[nm], (10, 40, 120)))
 img = Image.alpha_composite(pv, Image.fromarray(col, 'RGBA')); dr = ImageDraw.Draw(img)
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 28)
 for t, m, sc in labels:

@@ -15,7 +15,8 @@ Restore: extract into a scratch folder, set `S` in `marches.py` to that folder's
 then `python3 dots.py` (current layout) and `python3 absorb2.py 4 && python3 rend_ab.py` (test).
 
 ## Layout 2 (current)
-- `fiefs-layout2.jpg` — island archduchy, Q24/Q25, 5 palatinates, 7 border margraviates (~25%),
+Renamed by the author: E4 → **E1**, Q24 → **M17**, Q25 → **M18** (older files keep the old codes).
+- `fiefs-layout2.jpg` — island archduchy, island marquisates M17/M18 (Q24/Q25 in older files), 5 palatinates, 7 border margraviates (~25%),
   3 duchies (E, N, C), crown lands round the capital (moved to the bay's north shore) with 6 crown
   counties CC1–CC6, palatinates PC1–PC5, and 16 mainland marquisates M1–M16 (all numbered north to
   south, west to east).
@@ -34,4 +35,4 @@ then `python3 dots.py` (current layout) and `python3 absorb2.py 4 && python3 ren
   metric for shape variety (about 55% ordinary, 25% stretched 2–4× along a random direction, 20% lobed and
   irregular, following their own coarse noise); slivers and
   islets too small for a whole county are skipped. Border lords may put 1 county on the active border
-  (2 for S2, S3, E4, Duke E) and keep most of the border themselves (85–96% as drawn).
+  (2 for S2, S3, E1, Duke E) and keep most of the border themselves (85–96% as drawn).

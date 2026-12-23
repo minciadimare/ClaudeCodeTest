@@ -366,8 +366,8 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 **marquesses** mean 50%, sd 12. Draws (seed 20261223, `work/fiefs/kept_share_draws.py`):
 - Archduke 61.9%. Dukes: E (east) 76.0%, N (north) 51.8%, C (centre) 61.1%. (E's and N's draws
   were swapped by the author.)
-- Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E4 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
-- Marquesses: northern island 41.7%, eastern islands 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
+- Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E1 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
+- Marquesses: M17 (northern island) 41.7%, M18 (eastern islands) 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
   M4 53.8%, M5 47.8%, M6 31.2%, M7 57.2%, M8 58.6%, M9 55.4%, M10 41.5%, M11 61.8%, M12 61.1%,
   M13 54.3%, M14 61.2%, M15 45.6%, M16 43.8%.
 
@@ -386,20 +386,20 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     by a palatine count: **PC1** on the north-west coast, north-west of the northern duchy; **PC2** in
     the north, below the north coast; **PC3** in the east; **PC4** south of the
     central duchy, by the great lake near the second city; **PC5** (the smallest) in the far
-    south-east, where S4 meets E4.
+    south-east, where S4 meets E1.
 - **The archduchy** (6.9%): the whole large southern island.
 - **3 duchies** (about 18.5%):
-  - **Duchy E** (6.4%) on the **eastern border**, between N2 and E4.
+  - **Duchy E** (6.4%) on the **eastern border**, between N2 and E1.
   - **Duchy N** (6.2%) in the **north-west**, inland from the coast.
   - **Duchy C** (6.0%) in the **centre**, round the northern half of the great lake.
 - **7 margraviates** on the active borders (about 25%):
   - **S1–S4** along the **southern border** with the inland kingdom, west to east: S1 (1.5%), S2
     (4.9%), S3 (4.8%), S4 (1.4%).
-  - **E4, Ulmstead's march** (5.3%), in the south-east, on the border with the eastern neighbour.
+  - **E1, Ulmstead's march** (5.3%), in the south-east, on the border with the eastern neighbour.
     **Ulmstead** lies in it.
   - **N1** (3.2%) and **N2** (4.2%) in the **north-east**, on the border with the glacier tribes.
 - **18 marquisates** (about 35% together; average mainland marquisate about 2.1%):
-  - Islands: the **northern island** (0.9%) and the **eastern islands** (0.9%).
+  - Islands: **M17**, the **northern island** (0.9%), and **M18**, the **eastern islands** (0.9%).
   - Mainland, numbered north to south and west to east: **M1** north-west coast (0.9%); **M2** north
     coast, west of PC2 (2.6%); **M3** north-centre, south of PC2 (2.2%); **M4** north coast, east
     of PC2 (2.7%); **M5** west, beside Duchy N (1.9%); **M6** west, between Duchy N and the crown
@@ -407,7 +407,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     and N2 (3.0%); **M9** the west-coast tip beside the crown lands (1.0%); **M10** west coast (1.6%);
     **M11** centre-west, north-east of the crown lands (1.9%); **M12** between the crown lands and
     Duchy C (2.4%); **M13** west of the great lake, north of S2 (2.5%); **M14** east of Duchy C (2.6%);
-    **M15** in the east, between M14, Duchy E, N2 and E4 (2.6%); **M16** round
+    **M15** in the east, between M14, Duchy E, N2 and E1 (2.6%); **M16** round
     the great lake's southern shore, **holding the second city** (2.1%).
 - **Merrivane and Varn** are not placed yet. They border each other (the mine lies on that border), so
   they will be placed together; both have been taken off the maps until then.
@@ -421,8 +421,8 @@ Both are shared in proportion to the land each great lord grants out (from the d
 | Archduke | 14 | 45 |
 | Duke E / Duke N / Duke C | 8 / 16 / 12 | 26 / 51 / 40 |
 | S1 / S2 / S3 / S4 | 2 / 9 / 10 / 3 | 6 / 31 / 33 / 9 |
-| E4 / N1 / N2 | 7 / 7 / 9 | 24 / 23 / 29 |
-| Northern island / eastern islands | 3 / 2 | 9 / 8 |
+| E1 / N1 / N2 | 7 / 7 / 9 | 24 / 23 / 29 |
+| M17 (northern island) / M18 (eastern islands) | 3 / 2 | 9 / 8 |
 | M1 / M2 / M3 / M4 | 3 / 4 / 6 / 7 | 10 / 14 / 19 / 22 |
 | M5 / M6 / M7 / M8 | 5 / 8 / 5 / 7 | 17 / 26 / 18 / 21 |
 | M9 / M10 / M11 / M12 | 3 / 5 / 4 / 5 | 8 / 17 / 12 / 16 |
@@ -433,7 +433,7 @@ that land shows as the great lord's own. The counties are sketched in `work/fief
 (built by `work/fiefs/counties.py`); the baronies are not drawn yet.
 
 **Active borders (author's rule):** a margrave or Duke E may put **one county** on the active border
-(**two** for the larger ones: S2, S3, E4 and Duke E), but **never a barony**. Margraves and Duke E must
+(**two** for the larger ones: S2, S3, E1 and Duke E), but **never a barony**. Margraves and Duke E must
 still hold **most of their active border** themselves.
 
 **Map legend (fief sketches** `work/fiefs/fiefs-layout2.jpg` **and** `work/fiefs/counties-layout.jpg`**):**
@@ -446,13 +446,14 @@ The base is the Atlas region map of the kingdom; neighbouring states are faded.
 | **PC1–PC5** | palatinates, each run by a palatine count | amber |
 | **ARCHDUCHY** | the island archduchy | purple |
 | **DUCHY E / N / C** | the eastern, northern and central duchies | green |
-| **S1–S4, E4, N1, N2** | margraviates: S = southern border, E = eastern border, N = north-eastern border | red |
-| **Q24** / **Q25** | marquisates of the northern island / the eastern islands | blue |
+| **S1–S4, E1, N1, N2** | margraviates: S = southern border, E = eastern border, N = north-eastern border | red |
 | **M1–M16** | mainland marquisates | blue |
+| **M17** / **M18** | marquisates of the northern island / the eastern islands | blue |
 | **C1–C188** | counties held of a great lord (county sketch only) | pale tint of the lord's colour, thin dark outline |
 
 - Every code with a number is numbered **north to south, then west to east** (CC1–CC6 run west to
-  east along the crown's border with S1 and S2).
+  east along the crown's border with S1 and S2; the island marquisates M17 and M18 come after the
+  mainland ones).
 - Inside a great fief, the **full colour** is the lord's own land: what he keeps, the baronies still to
   be drawn, and the baronet and knight land. The **pale cells** are its counties.
 - A county's number says where it is, not who holds it: read the lord from the colour round it.
