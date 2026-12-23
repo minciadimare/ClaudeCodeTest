@@ -338,7 +338,7 @@ Ranks in Edric's kingdom, highest first:
    borders and keep standing armies by royal privilege (which is why Konrad has one).
    **Marquesses** are old border families whose borders moved long ago: inland, prestigious, with
    no army privilege.
-5. **Counts**, **palatine counts** (run the five great royal palaces and their palatinates for the
+5. **Counts**, **palatine counts** (run the six great royal palaces and their palatinates for the
    king) and **court counts**: royal officials with judicial or administrative power at court,
    holding little land (small crown fiefs).
 6. **Barons.**
@@ -347,40 +347,43 @@ Ranks in Edric's kingdom, highest first:
 8. **Landed knights:** **not hereditary** (a knighthood is for life). They hold small fiefs (a manor,
    about 12–15 km²) from the crown, a count or a greater lord, and serve as **cavalry**.
 
-**Numbers (fixed):** 2 archdukes, 5 dukes, **10 margraves**, **25 marquesses**, **344 counts** and
-**250 court counts**. Plus **5 palatine counts** on top of the 344 counts (below). About **1,145 barons**,
-**3,465 baronets** and about **20,060 landed knights**. (The counts were cut from 355 to 344 because
-some great fiefs have too little land, mostly because of lakes; each county cut also removed its 3
-barons, about 9 baronets and about 40 knights.) With about 10 people per family, titled and knightly
-families total about 253,000 people (0.34% of the population); the rest of the nobility, if any, is
+**Numbers (fixed):** 2 archdukes, 5 dukes, **10 margraves**, **24 marquesses**, **348 counts** and
+**250 court counts**. Plus **6 palatine counts** on top of the 348 counts (below). About **1,157 barons**,
+**3,500 baronets** and about **20,220 landed knights**. (Counts: 355, cut to 344 because some great
+fiefs have too little land, mostly because of lakes; then the marquisate Q20 became a palatinate,
+taking its 5 counties with it, and the land cut from the palatinates made 9 new crown counties:
+344 − 5 + 9 = 348. Each county brings 3 barons, about 9 baronets and about 40 knights.) With about 10
+people per family, titled and knightly families total about 255,000 people (0.34% of the population); the rest of the nobility, if any, is
 untitled.
 
-**Counts are not court counts.** The **344 counts** hold real counties (about 4,500 km² each,
+**Counts are not court counts.** The **348 counts** hold real counties (about 4,500 km² each,
 with barons, baronets and knights inside). Some hold their county **of a great lord**; the rest hold
 it **directly of the crown** ("crown counts" in the placement work: tenants-in-chief, ordinary
 territorial counts, not officials). The **250 court counts** are a different thing: royal officials
-at court with small crown fiefs (about 150 km²). The **5 palatine counts** run palatinates for the
+at court with small crown fiefs (about 150 km²). The **6 palatine counts** run palatinates for the
 king.
 
-**Counties per great fief** (sized to the land each fief really has; 238 in all, plus **106 counties
-held directly of the crown** = 344):
+**Counties per great fief** (sized to the land each fief really has; 233 in all, plus **115 counties
+held directly of the crown** = 348):
 - **Margraviates** (50): E4 (Ulmstead) 7; S2, S3, N2 6; E2, S1, N1 5; E3 4; E1, S4 3.
 - **Archduchies** (21): the island archduchy AD2 14; the mainland archduchy AD 7 (the great lake
   takes much of its land).
 - **Duchies** (48): D1–D4 10 each; D5 8.
-- **Marquisates** (119): mainland 5 each, except Q11, Q14 and Q21 with 4 (lakes); on the islands Q23
-  6, Q24 (northern island) 3, Q25 (eastern islands) 3.
+- **Marquisates** (114): mainland 5 each, except Q11, Q14 and Q21 with 4 (lakes); on the islands Q23
+  6, Q24 (northern island) 3, Q25 (eastern islands) 3. (Q20 is no longer a marquisate: it is the
+  palatinate H.)
 
-**The royal demesne** (the land the crown keeps, about 163,000 km² of about 271,000 km² of crown
-lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
+**The royal demesne** (the land the crown keeps, about 167,000 km² of about 271,000 km² of crown
+lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs) is **scattered** across the kingdom:
 - about **39% around the capital** (about 63,000 km²);
-- **5 palatinates**, each around one of the five most important royal palaces away from the capital,
-  run for the king by a **palatine count** (5 palatine counts in all). One holds the eastern part of
-  the large southern island (**about 35,000 km²**); one is the small palatinate **C1** in the
-  south-east (about 5,000 km²); the other three about 11,700 km² each (35,000 km² split three
-  ways): one in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
-  one **between the duchy D1 and the mainland archduchy**, near the great lake, and one in the
-  **north-east** (between Q3, Q6, Q7 and Q8);
+- **6 palatinates** (about 80,000 km² in all), each around one of the six most important royal
+  palaces away from the capital, run for the king by a **palatine count** (6 palatine counts in all).
+  One holds the eastern part of the large southern island (**about 35,000 km²**); one is the small
+  palatinate **C1** in the south-east (about 5,000 km²); the other four about 10,000 km² each:
+  **M** in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
+  **L** **between the duchy D1 and the mainland archduchy**, near the great lake, **N** in the
+  **east** (between D5, Q8 and Q13), and **H** in the **north**, on the site of the former marquisate
+  Q20 (between Q1, D3 and Q6). The land cut from them went to crown counts;
 - the rest (about 24,000 km²) in small scattered royal estates.
 
 **The islands (fixed):**
@@ -408,8 +411,8 @@ lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
 **The south-eastern pocket** (between the duchy D2, the southern march S4 and Ulmstead's march E4;
 working labels from the placement sketch):
 - **C1**, about 5,000 km², in the corner where S4 meets E4: a **palatinate** (palatine county), held
-  for the king by a palatine count. It is one of the five palatinates; at about 5,000 km² it is
-  smaller than the other mainland ones (about 11,700 km² each).
+  for the king by a palatine count. It is one of the six palatinates; at about 5,000 km² it is
+  smaller than the other mainland ones (about 10,000 km² each).
 - North of it, **4 baronies** (about 700 km² each): 1 under E4, 1 under S4, 2 under D2.
 - **11 baronetcies** (about 40–44 km² each), spread along their overlords' edges: 4 under D2, 2
   under C1, 3 under S4, 2 under E4.
