@@ -21,3 +21,13 @@ then `python3 dots.py` (current layout) and `python3 absorb2.py 4 && python3 ren
   No land is left unassigned.
 - `fiefs2.py` — builds it (needs `dots.py` and inputs from the tarball; the region-map base image
   must be re-rendered from `kid-vec3.json`, which has the capital moved).
+
+## Counties under the great lords
+- `counties-layout.jpg` — 188 counties (pale cells) inside the great fiefs; the lord's own land (with
+  the baronies still to draw and the baronet/knight land) is the darker colour.
+- `counties.py` — builds it from `fiefs2.npz` (run after `fiefs2.py`); `counties.npz` holds the result
+  (`CTY` county id per pixel; `info` rows: id, number within the fief, km², target km², border pixels).
+- Method: each fief is tiled into county-sized cells; counties take the cells farthest from the lord's
+  seat (border lords: farthest from the active border), then regrow to their target size; slivers and
+  islets too small for a whole county are skipped. Border lords may put 1 county on the active border
+  (2 for S2, S3, E4, Duke E) and keep most of the border themselves (85–96% as drawn).

@@ -350,12 +350,11 @@ Ranks in Edric's kingdom, highest first:
 
 **The peerage (fixed): 1,023 titled nobles**, from the king down to barons: the **king**, **1
 archduke** (the island one), **3 dukes**, **7 margraves**, **18 marquesses**, **5 palatine counts**,
-**194 counts**, **108 court counts** and **686 barons**. With families of a little over 10, that is
+**194 counts**, **108 court counts** and **686 barons** (71 of them **court barons**). With families of a little over 10, that is
 about **10,000 nobles** in all. Baronets and landed knights are below the peerage and not counted
 here (their numbers are being revised; with them the nobility stays under 1% of the population).
 
-**Counts are not court counts.** The **194 counts** hold real counties (with barons, baronets
-and knights inside). Some hold their county **of a great lord**; the rest hold
+**Counts are not court counts.** The **194 counts** hold real counties. **Counts have no barons under them.** Some hold their county **of a great lord**; the rest hold
 it **directly of the crown** ("crown counts" in the placement work: tenants-in-chief, ordinary
 territorial counts, not officials). The **108 court counts** are a different thing: royal officials
 at court with small crown fiefs. The **5 palatine counts** run palatinates for the
@@ -380,8 +379,8 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     the western mountains. Along its border with the southern marches S1 and S2 lie **6 crown
     counties, CC1–CC6** (west to east; CC1 on the coast between the bay and S1), held directly of
     the crown. These and the palatine counts are the only counts holding directly of the crown;
-    **no crown counts or crown barons are scattered elsewhere.** The rest of the block is **royal
-    demesne**, out of which the court counts, crown barons and crown baronets receive **very small
+    **no crown counts or barons are scattered elsewhere.** The rest of the block is **royal
+    demesne**, out of which the court counts, the **71 court barons** and crown baronets receive **very small
     fiefs**.
   - **5 palatinates** (about 2.5% together), each run for the king by a palatine count: **M** on
     the north-west coast, north-west of the northern duchy; **H** in the north, below the north
@@ -412,18 +411,38 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 - **Merrivane and Varn** are not placed yet. They border each other (the mine lies on that border), so
   they will be placed together; both have been taken off the maps until then.
 
-**Counties per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other 188 hold of
-great lords. Their split among the great lords is to be worked out from the land each lord grants
-out (see the draws above).
+**Counties and baronies per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other
+**188** hold of great lords. Of the 686 barons, 71 are court barons; the other **615** hold of great lords.
+Both are shared in proportion to the land each great lord grants out (from the draws above):
+
+| Great lord | Counties | Baronies |
+|---|---|---|
+| Archduke | 14 | 45 |
+| Duke E / Duke N / Duke C | 8 / 16 / 12 | 26 / 51 / 40 |
+| S1 / S2 / S3 / S4 | 2 / 9 / 10 / 3 | 6 / 31 / 33 / 9 |
+| E4 / N1 / N2 | 7 / 7 / 9 | 24 / 23 / 29 |
+| Northern island / eastern islands | 3 / 2 | 9 / 8 |
+| M1 / M2 / M3 / M4 | 3 / 4 / 6 / 7 | 10 / 14 / 19 / 22 |
+| M5 / M6 / M7 / M8 | 5 / 8 / 5 / 7 | 17 / 26 / 18 / 21 |
+| M9 / M10 / M11 / M12 | 3 / 5 / 4 / 5 | 8 / 17 / 12 / 16 |
+| M13 / M14 / M15 / M16 | 6 / 5 / 7 / 6 | 19 / 17 / 24 / 21 |
+
+Of the land a great lord grants out, 8% goes to baronets and landed knights; on the map
+that land shows as the great lord's own. The counties are sketched in `work/fiefs/counties-layout.jpg`
+(built by `work/fiefs/counties.py`); the baronies are not drawn yet.
+
+**Active borders (author's rule):** a margrave or Duke E may put **one county** on the active border
+(**two** for the larger ones: S2, S3, E4 and Duke E), but **never a barony**. Margraves and Duke E must
+still hold **most of their active border** themselves.
 
 **Who can hold of whom:**
 - Margraves and marquesses can have **counts** under them (as dukes and the archduke can).
-- A count can have **barons, baronets and landed knights** under them.
+- **Counts have no barons under them.** Every county and every barony holds directly of its great lord.
 - **Every great lord** (archduke, duke, margrave, marquess) can also confer **baronies and
   baronetcies** directly, out of their own land: such barons and baronets hold of the great lord,
   with no count in between.
 - **Baronets are never directly under barons.**
-- The crown grants its small fiefs (court counts, crown barons, crown baronets, landed knights)
+- The crown grants its small fiefs (court counts, court barons, crown baronets, landed knights)
   only out of its block round the capital.
 - A noble family averages about **10 people**.
 
