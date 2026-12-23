@@ -316,14 +316,14 @@ The kingdom's internal division (crown lands, duchies, marches, counties) is dra
 - **Capital:** a royal **port on a sheltered bay** on the west coast, where the kingdom's river leaves
   the gap between the two coastal ranges. Name to be decided.
 - **Second-largest city:** an **industrial city on the south-eastern shore of the kingdom's large
-  lake**, about 510 km from Merrivane and 600 km from the capital (straight line). It lies **inside
-  the archduchy** and holds the **main temple of the Faith of the Way**.
+  lake**, about 510 km from Merrivane and 600 km from the capital (straight line). It lay inside the mainland
+  archduchy, which no longer exists (its new overlord is open), and holds the **main temple of the Faith of the Way**.
 
 ### Nobility
 
 Edric's kingdom needs many territories not yet mentioned:
 - the **crown's lands**;
-- **duchies** and one or more **archduchies**;
+- **duchies** and **one archduchy** (on the large southern island);
 - several **marquisates** and **margraviates**;
 - **counties**, plus **court counts**;
 - many **barons** and **baronets**.
@@ -331,8 +331,8 @@ Edric's kingdom needs many territories not yet mentioned:
 Ranks in Edric's kingdom, highest first:
 1. **King**, and the **crown's lands**. The **queen** is the king's wife. (Women do not inherit; see
    Government above.)
-2. **Archdukes:** branches of the royal family holding archduchies. Natural claimants in the
-   succession crisis.
+2. **Archduke:** there is **only one**, a branch of the royal family holding the **island
+   archduchy** on the large southern island. A natural claimant in the succession crisis.
 3. **Dukes:** great provinces.
 4. **Marquesses** and **margraves** (same rank, different roles). **Margraves** hold **active**
    borders and keep standing armies by royal privilege (which is why Konrad has one).
@@ -370,14 +370,15 @@ lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs
   One holds the eastern part of the large southern island (**about 35,000 km²**); one is the small
   palatinate **C1** in the south-east (about 5,000 km²); the other four about 10,000 km² each:
   **M** in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
-  **L** **between the duchy D1 and the mainland archduchy**, near the great lake, **N** in the
+  **L** **between the duchy D1 and the great lake** (on land of the former mainland archduchy's
+  side), **N** in the
   **east** (between D5, Q8 and Q13), and **H** in the **north**, on the site of the former marquisate
   Q20 (between Q1, D3 and Q6). The land cut from them went to crown counts;
 - the rest (about 24,000 km²) in small scattered royal estates.
 
 **The islands (fixed):**
 - **Large southern island** (about 151,000 km²): the **island palatinate** in the east (about 35,000
-  km²), **one of the two archduchies** (about 82,000 km²) and **one marquisate** (about 34,000 km²),
+  km²), **the archduchy** (the only one; about 82,000 km²) and **one marquisate** (about 34,000 km²),
   each with minor nobility under it.
 - **Northern island** (about 20,000 km²): one marquess.
 - **Eastern island** (about 16,000 km²) with the **small middle island** (about 4,000 km²): one
