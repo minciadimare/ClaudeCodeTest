@@ -247,6 +247,30 @@ cen_q = [(np.nonzero(mqf == i_)[0].mean(), np.nonzero(mqf == i_)[1].mean()) for 
 oq = sorted(range(NQ), key=lambda i_: (int(cen_q[i_][0] // 120), cen_q[i_][1]))       # number north to south, west to east
 mqn = np.zeros_like(mqf)
 for new_, old_ in enumerate(oq, 1): mqn[mqf == old_ + 1] = new_
+# ---- user: Duchy E, E4 and N2 each take ~5,000 km2 from M15, growing in from their shared borders
+m15 = mqn == 15; GIVE_T = {8: 5000, 5: 3000, 7: 5000}; takers = [8, 5, 7]                   # lab ids: DE, E4, N2
+cnt_ = {t: 0 for t in takers}; pq = []
+for t in takers:
+    for y_, x_ in np.argwhere(m15 & ndi.binary_dilation(own_all == t, iterations=1)): heapq.heappush(pq, (0.0, t, int(x_), int(y_)))
+got_ = np.zeros(m15.shape, np.int16)
+while pq:
+    d_, t, x_, y_ = heapq.heappop(pq)
+    if got_[y_, x_] or cnt_[t] * 4 >= GIVE_T[t]: continue
+    got_[y_, x_] = t
+    if not lake[y_, x_]: cnt_[t] += 1
+    for dx, dy, w in N8:
+        X, Y = x_ + dx, y_ + dy
+        if m15[Y, X] and not got_[Y, X]: heapq.heappush(pq, (d_ + w * cost[Y, X], t, X, Y))
+for t in takers:
+    own_all[got_ == t] = t; lab[got_ == t] = t; mqn[got_ == t] = 0
+l4, n4 = ndi.label(mqn == 15)                                      # M15 stays in one piece
+if n4 > 1:
+    keep = np.argmax(np.bincount(l4.ravel())[1:]) + 1; stray = (l4 > 0) & (l4 != keep)
+    ix_ = ndi.distance_transform_edt(~(np.isin(own_all, takers) & ~stray), return_distances=False, return_indices=True)
+    own_all[stray] = own_all[ix_[0][stray], ix_[1][stray]]; mqn[stray] = 0
+    for t in takers: lab[stray & (own_all == t)] = t
+    print('M15 cut-off piece', D(stray), 'km2 went to', {int(k): D(stray & (own_all == k)) for k in np.unique(own_all[stray])})
+print('taken from M15 (km2):', {[nm for nm, _ in regions][t - 1]: D(got_ == t) for t in takers})
 qa = [D(mqn == i_) for i_ in range(1, NQ + 1)]
 print('marquisates M1-M16 (km2):', qa)
 print(f'mainland marquisates: avg {np.mean(qa):,.0f} km2 ({100 * np.mean(qa) / TOTAL:.2f}%), largest {max(qa):,} (M{int(np.argmax(qa)) + 1}, {100 * max(qa) / TOTAL:.2f}%), smallest {min(qa):,} (M{int(np.argmin(qa)) + 1}, {100 * min(qa) / TOTAL:.2f}%)')
