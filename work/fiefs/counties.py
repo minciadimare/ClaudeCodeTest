@@ -186,7 +186,9 @@ for n, f in F.items():
 crown = own_all == 40; cc = Z['ccounties']
 paint(crown, (255, 215, 0, 150), (150, 95, 0, 255), 3); labels.append(('CROWN', crown, (120, 70, 0), 26))
 for i_ in range(1, int(cc.max()) + 1): paint(cc == i_, (230, 160, 20, 175), (110, 60, 0, 255), 2)
-for j, nm in enumerate(['C1', 'Pal M', 'Pal L', 'Pal N', 'Pal H']): paint(own_all == 41 + j, (235, 175, 40, 170), (120, 80, 0, 255))
+for j, nm in enumerate(['C1', 'Pal M', 'Pal L', 'Pal N', 'Pal H']):
+    paint(own_all == 41 + j, (235, 175, 40, 170), (120, 80, 0, 255)); labels.append(({'Pal M': 'PC1', 'Pal H': 'PC2', 'Pal N': 'PC3', 'Pal L': 'PC4', 'C1': 'PC5'}[nm], own_all == 41 + j, (120, 80, 0), 20))
+for i_ in range(1, int(cc.max()) + 1): labels.append((f'CC{i_}', cc == i_, (110, 60, 0), 14))
 for c in info:
     fc, lc = FILL[RANK(c[1])]; m = CTY == c[0]
     paint(m, tuple(int(v * .45 + 255 * .55) for v in fc) + (170,), (40, 40, 40, 255), 1)

@@ -382,10 +382,11 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     **no crown counts or barons are scattered elsewhere.** The rest of the block is **royal
     demesne**, out of which the court counts, the **71 court barons** and crown baronets receive **very small
     fiefs**.
-  - **5 palatinates** (about 2.5% together), each run for the king by a palatine count: **M** on
-    the north-west coast, north-west of the northern duchy; **H** in the north, below the north
-    coast; **N** in the east, beside Merrivane; **L** south of the central duchy, by the great lake
-    near the second city; **C1** (the smallest) in the far south-east, where S4 meets E4.
+  - **5 palatinates, PC1–PC5** (about 2.5% together; numbered north to south), each run for the king
+    by a palatine count: **PC1** on the north-west coast, north-west of the northern duchy; **PC2** in
+    the north, below the north coast; **PC3** in the east, beside Merrivane; **PC4** south of the
+    central duchy, by the great lake near the second city; **PC5** (the smallest) in the far
+    south-east, where S4 meets E4.
 - **The archduchy** (6.9%): the whole large southern island.
 - **3 duchies** (about 18.5%):
   - **Duchy E** (6.4%) on the **eastern border**, between N2 and E4.
@@ -400,8 +401,8 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 - **18 marquisates** (about 35% together; average mainland marquisate about 2.1%):
   - Islands: the **northern island** (0.9%) and the **eastern islands** (0.9%).
   - Mainland, numbered north to south and west to east: **M1** north-west coast (0.9%); **M2** north
-    coast, west of Pal H (2.6%); **M3** north-centre, south of Pal H (2.2%); **M4** north coast, east
-    of Pal H (2.7%); **M5** west, beside Duchy N (1.9%); **M6** west, between Duchy N and the crown
+    coast, west of PC2 (2.6%); **M3** north-centre, south of PC2 (2.2%); **M4** north coast, east
+    of PC2 (2.7%); **M5** west, beside Duchy N (1.9%); **M6** west, between Duchy N and the crown
     lands (2.1%); **M7** north-centre, east of Duchy N (2.4%); **M8** north-east interior, west of N1
     and N2 (3.0%); **M9** the west-coast tip beside the crown lands (1.0%); **M10** west coast (1.6%);
     **M11** centre-west, north-east of the crown lands (1.9%); **M12** between the crown lands and

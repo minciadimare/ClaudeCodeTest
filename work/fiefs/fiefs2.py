@@ -309,7 +309,7 @@ for i_ in range(1, NQ + 1):
 paint(dn, (30, 150, 60, 125), (10, 80, 25, 255)); labels.append(('DUCHY N', dn, (10, 80, 25)))
 paint(dc, (30, 150, 60, 125), (10, 80, 25, 255)); labels.append(('DUCHY C', dc, (10, 80, 25)))
 for nm, m in pals.items():
-    paint(m, (235, 175, 40, 170), (120, 80, 0, 255)); labels.append((nm if nm != 'C1' else 'Pal C1', m, (120, 80, 0)))
+    paint(m, (235, 175, 40, 170), (120, 80, 0, 255)); labels.append(({'Pal M': 'PC1', 'Pal H': 'PC2', 'Pal N': 'PC3', 'Pal L': 'PC4', 'C1': 'PC5'}[nm], m, (120, 80, 0)))   # palatinates PC1-PC5, north to south
 paint(big, (150, 40, 170, 125), (90, 10, 110, 255)); labels.append(('ARCHDUCHY', big, (90, 10, 110)))
 for nm in ('Q24', 'Q25'):
     paint(isl[nm], (40, 90, 210, 120), (10, 40, 120, 255)); labels.append((nm, isl[nm], (10, 40, 120)))
