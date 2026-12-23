@@ -376,13 +376,17 @@ lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
   with no count in between.
 - **Baronets are never directly under barons.**
 - The **crown lands** are not all kept by the crown: the crown grants small fiefs out of them to
-  **landed knights, new baronets and court counts**.
+  **landed knights, new baronets, crown barons and court counts**.
+- Example: the strip of crown land **between the capital's bay and the southern march S1** (about
+  10,700 km²) is granted out to court counts, crown barons and baronets; the royal demesne proper
+  round the capital (about 63,000 km²) lies north and east of it.
 - A noble family averages about **10 people**.
 
 **The south-eastern pocket** (between the duchy D2, the southern march S4 and Ulmstead's march E4;
 working labels from the placement sketch):
-- **County C1**, about 5,000 km², in the corner where S4 meets E4. Held **directly of the crown**
-  (one of the counties held of the crown).
+- **C1**, about 5,000 km², in the corner where S4 meets E4: a **palatinate** (palatine county), held
+  for the king by a palatine count. It is one of the five palatinates; at about 5,000 km² it is
+  smaller than the other mainland ones (about 10,000 km² each).
 - North of it, **4 baronies** (about 700 km² each): 1 under E4, 1 under S4, 2 under D2.
 - **11 baronetcies** (about 40–44 km² each), spread along their overlords' edges: 4 under D2, 2
   under C1, 3 under S4, 2 under E4.
