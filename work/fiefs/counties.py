@@ -71,7 +71,7 @@ def tile(f, n, rg, cst, lk):
         sd = [interior(lr == i) if (lr == i).any() else sd[i - 1] for i in range(1, n + 1)]
     return onepiece(compete(f, [[p] for p in sd], [q] * n, cst, lk), n, 0), sd
 
-CTY = np.zeros((H, W), np.int16); info = []; cid = 0
+CTY = np.zeros((H, W), np.int16); info = []; cid = 0; SHAPES = {'plain': 0, 'long': 0, 'odd': 0}
 for n in F:
     ys_, xs_ = np.nonzero(F[n]); y0, y1, x0, x1 = max(ys_.min() - 3, 0), min(ys_.max() + 4, H), max(xs_.min() - 3, 0), min(xs_.max() + 4, W)
     f = F[n][y0:y1, x0:x1]; cst = cost[y0:y1, x0:x1]; lk = lake[y0:y1, x0:x1]; bs = bstrip[n][y0:y1, x0:x1]; fbc = fb[y0:y1, x0:x1]
@@ -114,6 +114,19 @@ for n in F:
     lab = compete(f & ~block, seeds, [int(s_ / 4) for s_ in sizes], cst, lk)
     # no hole filling for the lord: undo the nearest-owner fill, then everything not a county is the lord's
     lab = onepiece(lab, k, 0)
+    # shape variety: each county grows in its own metric. Most are ordinary; some are stretched along a random
+    # direction; some follow their own coarse noise and come out lobed and irregular
+    rs = np.random.default_rng(sum(map(ord, n)) * 31)
+    dirmul, cstj = [], []
+    for j in range(k):
+        kind = rs.choice(['plain', 'long', 'odd'], p=[.55, .27, .18]); SHAPES[kind] += 1
+        th = rs.uniform(0, np.pi); a = rs.uniform(2.0, 4.0) if kind == 'long' else 1.0
+        t = np.array([np.cos(th), np.sin(th)]); nv = np.array([-t[1], t[0]])
+        dirmul.append([np.sqrt((np.dot((dx, dy), t) / np.hypot(dx, dy)) ** 2 / a + (np.dot((dx, dy), nv) / np.hypot(dx, dy)) ** 2 * a) for dx, dy, _ in N8])
+        if kind == 'odd':
+            nz = ndi.gaussian_filter(rs.random(f.shape), rs.uniform(3, 6)) + .6 * ndi.gaussian_filter(rs.random(f.shape), 1.5)
+            nz = (nz - nz.min()) / (nz.max() - nz.min()); cstj.append(cst * (0.3 + 6 * nz ** 3))
+        else: cstj.append(cst)
     lab2 = np.zeros_like(lab); cnt_ = [0] * k; pq = []
     for j in range(k):
         for x, y in seeds[j]: pq.append((0.0, j, x, y))
@@ -122,9 +135,10 @@ for n in F:
         d, j, x, y = heapq.heappop(pq)
         if lab2[y, x] or cnt_[j] * 4 >= sizes[j] or block[y, x]: continue
         lab2[y, x] = j + 1; cnt_[j] += 0 if lk[y, x] else 1
-        for dx, dy, wt in N8:
+        dm_, cj = dirmul[j], cstj[j]
+        for q_, (dx, dy, wt) in enumerate(N8):
             X, Y = x + dx, y + dy
-            if 0 <= X < f.shape[1] and 0 <= Y < f.shape[0] and f[Y, X] and not block[Y, X] and not lab2[Y, X]: heapq.heappush(pq, (d + wt * cst[Y, X], j, X, Y))
+            if 0 <= X < f.shape[1] and 0 <= Y < f.shape[0] and f[Y, X] and not block[Y, X] and not lab2[Y, X]: heapq.heappush(pq, (d + wt * dm_[q_] * cj[Y, X], j, X, Y))
     lab = onepiece(lab2, k, 0); lab[f & (lab == 0)] = k + 1
     # small pockets of the lord's land shut in between counties (not the seat, not on the border) join the smallest neighbouring county
     l4, n4 = ndi.label(lab == k + 1)
@@ -142,6 +156,7 @@ for n in F:
     msg = f'{n:8s} counties {k:2d} avg {np.mean(ca):5,.0f} (target {cs:5,.0f}) range {min(ca):,}-{max(ca):,}; lord shows {Dl(dm) / Dl(f):.0%} (target {1 - tot / Dl(f):.0%}); lord pieces {ndi.label(dm)[1]}'
     if bs.any(): msg += f'; border counties {sum(1 for c in info if c[1] == n and c[5])} (allowed {nb}); lord holds {int((bs & dm).sum()) / int(bs.sum()):.0%} of border'
     print(msg, flush=True)
+print('shapes:', SHAPES)
 a = np.array([c[3] for c in info])
 print(f'counties {len(info)}; avg {a.mean():,.0f} km2, min {a.min():,} max {a.max():,}; short of target by >10%:',
       [(c[1], c[2], c[3], c[4]) for c in info if c[3] < .9 * c[4]])

@@ -28,6 +28,8 @@ then `python3 dots.py` (current layout) and `python3 absorb2.py 4 && python3 ren
 - `counties.py` — builds it from `fiefs2.npz` (run after `fiefs2.py`); `counties.npz` holds the result
   (`CTY` county id per pixel; `info` rows: id, number within the fief, km², target km², border pixels).
 - Method: each fief is tiled into county-sized cells; counties take the cells farthest from the lord's
-  seat (border lords: farthest from the active border), then regrow to their target size; slivers and
+  seat (border lords: farthest from the active border), then regrow to their target size, each in its own
+  metric for shape variety (about 55% ordinary, 25% stretched 2–4× along a random direction, 20% lobed and
+  irregular, following their own coarse noise); slivers and
   islets too small for a whole county are skipped. Border lords may put 1 county on the active border
   (2 for S2, S3, E4, Duke E) and keep most of the border themselves (85–96% as drawn).
