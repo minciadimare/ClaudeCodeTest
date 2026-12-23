@@ -10,8 +10,8 @@ def draw(mean, sd, n):
 LORDS = [('Archduke (island)', 60, 8), ('Duke E', 60, 8), ('Duke N', 60, 8), ('Duke C', 60, 8)] + \
         [(m, 65, 8) for m in ('S1', 'S2', 'S3', 'S4', 'E4', 'N1', 'N2')] + \
         [('Q24 (northern island)', 50, 12), ('Q25 (eastern islands)', 50, 12)] + [(f'Marquess M{i}', 50, 12) for i in range(1, 17)]
-AREA = {'Archduke (island)': 151296, 'Duke E': 134616, 'Duke N': 135168, 'Duke C': 131996, 'S1': 31632, 'S2': 106936,
-        'S3': 104256, 'S4': 31112, 'E4': 114188, 'N1': 70916, 'N2': 86528, 'Q24 (northern island)': 20280, 'Q25 (eastern islands)': 19180}
+AREA = {'Archduke (island)': 151296, 'Duke E': 140000, 'Duke N': 135212, 'Duke C': 131996, 'S1': 32024, 'S2': 106936,
+        'S3': 104256, 'S4': 31112, 'E4': 117188, 'N1': 70916, 'N2': 91856, 'Q24 (northern island)': 20280, 'Q25 (eastern islands)': 19180}
 out = []
 draws = {name: float(draw(m, sd, 1)[0]) for name, m, sd in LORDS}
 draws['Duke E'], draws['Duke N'] = draws['Duke N'], draws['Duke E']   # swapped by the author
