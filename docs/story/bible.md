@@ -456,8 +456,7 @@ The base is the Atlas region map of the kingdom; neighbouring states are faded.
 - Inside a great fief, the **full colour** is the lord's own land: what he keeps, the baronies still to
   be drawn, and the baronet and knight land. The **pale cells** are its counties.
 - A county's number says where it is, not who holds it: read the lord from the colour round it.
-- Thick dark lines are great-fief borders; the dotted line along the south and east is the kingdom's
-  border with its neighbours.
+- Each great fief has a thick outline in a darker shade of its colour; counties have a thin dark one.
 
 **Who can hold of whom:**
 - Margraves and marquesses can have **counts** under them (as dukes and the archduke can).
