@@ -347,31 +347,20 @@ Ranks in Edric's kingdom, highest first:
 8. **Landed knights:** **not hereditary** (a knighthood is for life). They hold small fiefs (a manor,
    about 12–15 km²) from the crown, a count or a greater lord, and serve as **cavalry**.
 
-**Numbers (fixed):** 2 archdukes, 5 dukes, **10 margraves**, **24 marquesses**, **348 counts** and
-**250 court counts**. Plus **6 palatine counts** on top of the 348 counts (below). About **1,157 barons**,
-**3,500 baronets** and about **20,220 landed knights**. (Counts: 355, cut to 344 because some great
-fiefs have too little land, mostly because of lakes; then the marquisate Q20 became a palatinate,
-taking its 5 counties with it, and the land cut from the palatinates made 9 new crown counties:
-344 − 5 + 9 = 348. Each county brings 3 barons, about 9 baronets and about 40 knights.) With about 10
-people per family, titled and knightly families total about 255,000 people (0.34% of the population); the rest of the nobility, if any, is
-untitled.
+**The peerage (fixed): 1,023 titled nobles**, from the king down to barons: the **king**, **1
+archduke** (the island one), **3 dukes**, **7 margraves**, **18 marquesses**, **6 palatine counts**,
+**194 counts**, **108 court counts** and **685 barons**. With families of a little over 10, that is
+about **10,000 nobles** in all. Baronets and landed knights are below the peerage and not counted
+here (their numbers are being revised; with them the nobility stays under 1% of the population).
 
-**Counts are not court counts.** The **348 counts** hold real counties (about 4,500 km² each,
-with barons, baronets and knights inside). Some hold their county **of a great lord**; the rest hold
+**Counts are not court counts.** The **194 counts** hold real counties (with barons, baronets
+and knights inside). Some hold their county **of a great lord**; the rest hold
 it **directly of the crown** ("crown counts" in the placement work: tenants-in-chief, ordinary
-territorial counts, not officials). The **250 court counts** are a different thing: royal officials
-at court with small crown fiefs (about 150 km²). The **6 palatine counts** run palatinates for the
+territorial counts, not officials). The **108 court counts** are a different thing: royal officials
+at court with small crown fiefs. The **6 palatine counts** run palatinates for the
 king.
 
-**Counties per great fief** (sized to the land each fief really has; 233 in all, plus **115 counties
-held directly of the crown** = 348):
-- **Margraviates** (50): E4 (Ulmstead) 7; S2, S3, N2 6; E2, S1, N1 5; E3 4; E1, S4 3.
-- **Archduchies** (21): the island archduchy AD2 14; the mainland archduchy AD 7 (the great lake
-  takes much of its land).
-- **Duchies** (48): D1–D4 10 each; D5 8.
-- **Marquisates** (114): mainland 5 each, except Q11, Q14 and Q21 with 4 (lakes); on the islands Q23
-  6, Q24 (northern island) 3, Q25 (eastern islands) 3. (Q20 is no longer a marquisate: it is the
-  palatinate H.)
+**Counties per great fief:** to be redone for the 194 counts once the map is revised.
 
 **The royal demesne** (the land the crown keeps, about 167,000 km² of about 271,000 km² of crown
 lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs) is **scattered** across the kingdom:
