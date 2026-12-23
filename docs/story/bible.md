@@ -365,7 +365,8 @@ king.
 is one random draw from a **lognormal distribution** (spread read as the standard deviation, in
 percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mean 60%, sd 8;
 **marquesses** mean 50%, sd 12. Draws (seed 20261223, `work/fiefs/kept_share_draws.py`):
-- Archduke 61.9%. Dukes: E (east) 51.8%, N (north) 76.0%, C (centre) 61.1%.
+- Archduke 61.9%. Dukes: E (east) 76.0%, N (north) 51.8%, C (centre) 61.1%. (E's and N's draws
+  were swapped by the author.)
 - Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E4 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
 - Marquesses: northern island 41.7%, eastern islands 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
   M4 53.8%, M5 47.8%, M6 31.2%, M7 57.2%, M8 58.6%, M9 55.4%, M10 41.5%, M11 61.8%, M12 61.1%,

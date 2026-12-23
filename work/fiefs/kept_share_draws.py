@@ -13,8 +13,10 @@ LORDS = [('Archduke (island)', 60, 8), ('Duke E', 60, 8), ('Duke N', 60, 8), ('D
 AREA = {'Archduke (island)': 151296, 'Duke E': 134616, 'Duke N': 135168, 'Duke C': 131996, 'S1': 31632, 'S2': 106936,
         'S3': 104256, 'S4': 31112, 'E4': 114188, 'N1': 70916, 'N2': 86528, 'Q24 (northern island)': 20280, 'Q25 (eastern islands)': 19180}
 out = []
+draws = {name: float(draw(m, sd, 1)[0]) for name, m, sd in LORDS}
+draws['Duke E'], draws['Duke N'] = draws['Duke N'], draws['Duke E']   # swapped by the author
 for name, m, sd in LORDS:
-    k = float(draw(m, sd, 1)[0]); out.append((name, m, sd, k))
+    k = draws[name]; out.append((name, m, sd, k))
     a = AREA.get(name)
     print(f'{name:24s} mean {m}% sd {sd}: keeps {k:5.1f}%' + (f'  = {a * k / 100:9,.0f} of {a:,} km2; grants {a * (1 - k / 100):9,.0f}' if a else ''))
 for grp, key in [('archduke+dukes', ('Arch', 'Duke')), ('margraves', ('S', 'E', 'N')), ('marquesses', ('Q', 'Marq'))]:
