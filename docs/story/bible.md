@@ -352,6 +352,20 @@ Ranks in Edric's kingdom, highest first:
    people per family, titled and knightly families total about 259,000 people (0.35% of the
    population); the rest of the nobility, if any, is untitled.
 
+**Counts are not court counts.** The **355 counts** hold real counties (about 4,500 km² each,
+with barons, baronets and knights inside). Some hold their county **of a great lord**; the rest hold
+it **directly of the crown** ("crown counts" in the placement work: tenants-in-chief, ordinary
+territorial counts, not officials). The **250 court counts** are a different thing: royal officials
+at court with small crown fiefs (about 150 km²). The **5 palatine counts** run palatinates for the
+king.
+
+**Counties per great fief** (sized to the land each fief really has):
+- **Margraviates** (50 counties): E4 (Ulmstead) 7; S2, S3, N2 6; E2, S1, N1 5; E3 4; E1, S4 3.
+- **Island fiefs:** the island archduchy AD2 14; marquisate Q23 6; Q24 (northern island) 3; Q25
+  (eastern islands) 3.
+- **Mainland archduchy AD:** about 7 for now (the great lake takes much of its land; open).
+- **Duchies:** 10 each; **mainland marquisates:** 5 each (some short of land; open).
+
 **The royal demesne** (the land the crown keeps, about 163,000 km² of about 271,000 km² of crown
 lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
 - about **39% around the capital** (about 63,000 km²);
