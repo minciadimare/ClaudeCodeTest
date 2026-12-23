@@ -297,7 +297,8 @@ Region map: **"Edric's kingdom"** (map id `mmxyl7x8x052e`), a linked region of t
 with Atlas Desk's Region tool ("State lines" around the kingdom plus the western archipelago), at
 ×2.6, the tool's maximum: one grid square = 38.5 km (1 px ≈ 0.77 km). Render
 `docs/maps/edric-kingdom.jpg`; harness `tools/atlas_region.js`.
-The kingdom's internal division (crown lands, duchies, marches, counties) is drawn there.
+The kingdom's internal division (crown lands, duchies, marches, marquisates) is sketched in
+`work/fiefs/fiefs-layout2.jpg` (built by `work/fiefs/fiefs2.py`); it is not yet drawn on the Atlas map.
 
 ### Government of Edric's kingdom
 - **Size and people:** about **2.33 million km²** in all (2.26 million of land; measured on the
@@ -313,11 +314,11 @@ The kingdom's internal division (crown lands, duchies, marches, counties) is dra
   Isolde cannot claim Merrivane: Edric is alive.)
 - **Kept open:** a princess faction in the succession crisis, perhaps an **ambitious princess**
   character. A choice for later.
-- **Capital:** a royal **port on a sheltered bay** on the west coast, where the kingdom's river leaves
-  the gap between the two coastal ranges. Name to be decided.
+- **Capital:** a royal **port on the northern shore of a sheltered bay** on the west coast. Name to be
+  decided. (Moved there from the bay's east shore; the Atlas maps still show the old site.)
 - **Second-largest city:** an **industrial city on the south-eastern shore of the kingdom's large
-  lake**, about 510 km from Merrivane and 600 km from the capital (straight line). It lay inside the mainland
-  archduchy, which no longer exists (its new overlord is open), and holds the **main temple of the Faith of the Way**.
+  lake**, about 510 km from Merrivane and 750 km from the capital (straight line). It lies in the
+  marquisate **M16**, and holds the **main temple of the Faith of the Way**.
 
 ### Nobility
 
@@ -366,53 +367,63 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 **marquesses** mean 50%, sd 12. Draws (seed 20261223, `work/fiefs/kept_share_draws.py`):
 - Archduke 61.9%. Dukes: E (east) 51.8%, N (north) 76.0%, C (centre) 61.1%.
 - Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E4 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
-- Marquesses: northern island 41.7%, eastern islands 47.2%; the 16 mainland marquesses (not yet
-  placed; to be matched to their marquisates in placement order) 34.1, 68.2, 50.0, 53.8, 47.8, 31.2,
-  57.2, 58.6, 55.4, 41.5, 61.8, 61.1, 54.3, 61.2, 45.6 and 43.8%.
+- Marquesses: northern island 41.7%, eastern islands 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
+  M4 53.8%, M5 47.8%, M6 31.2%, M7 57.2%, M8 58.6%, M9 55.4%, M10 41.5%, M11 61.8%, M12 61.1%,
+  M13 54.3%, M14 61.2%, M15 45.6%, M16 43.8%.
 
-**Counties per great fief:** to be redone for the 194 counts once the map is revised.
+**The fief layout** (fixed; working labels from the sketch; shares are of the kingdom's dry land, about
+2.2 million km²). Every part of the kingdom belongs to one of these; no land is unassigned.
 
-**The royal demesne** (the land the crown keeps, about 167,000 km² of about 271,000 km² of crown
-lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs) is **scattered** across the kingdom:
-- about **39% around the capital** (about 63,000 km²);
-- **5 palatinates**, each around one of the five most important royal palaces away from the
-  capital, run for the king by a **palatine count** (5 palatine counts in all). There is no
-  palatinate on the islands. One is the small palatinate **C1** in the south-east (about 5,000 km²); the other four about 10,000 km² each:
-  **M** in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
-  **L** **between the duchy D1 and the great lake**, **N** in the
-  **east** (between D5, Q8 and Q13), and **H** in the **north**, on the site of the former marquisate
-  Q20 (between Q1, D3 and Q6). The land cut from them went to crown counts;
-- the rest (about 24,000 km²) in small scattered royal estates.
+- **Crown lands, 13.2% in all:**
+  - A block **round the capital** on the west coast (about 10.7%), from the bay's north shore up to
+    the western mountains. Along its border with the southern marches S1 and S2 lie **6 crown
+    counties, CC1–CC6** (west to east; CC1 on the coast between the bay and S1), held directly of
+    the crown. These and the palatine counts are the only counts holding directly of the crown;
+    **no crown counts or crown barons are scattered elsewhere.** The rest of the block is **royal
+    demesne**, out of which the court counts, crown barons and crown baronets receive **very small
+    fiefs**.
+  - **5 palatinates** (about 2.5% together), each run for the king by a palatine count: **M** on
+    the north-west coast, north-west of the northern duchy; **H** in the north, below the north
+    coast; **N** in the east, beside Merrivane; **L** south of the central duchy, by the great lake
+    near the second city; **C1** (the smallest) in the far south-east, where S4 meets E4.
+- **The archduchy** (6.9%): the whole large southern island.
+- **3 duchies** (about 18.5%):
+  - **Duchy E** (6.4%) on the **eastern border**, between N2 and E4. **Varn** lies in it.
+  - **Duchy N** (6.2%) in the **north-west**, inland from the coast.
+  - **Duchy C** (6.0%) in the **centre**, round the northern half of the great lake.
+- **7 margraviates** on the active borders (about 25%):
+  - **S1–S4** along the **southern border** with the inland kingdom, west to east: S1 (1.5%), S2
+    (4.9%), S3 (4.8%), S4 (1.4%).
+  - **E4, Ulmstead's march** (5.3%), in the south-east, on the border with the eastern neighbour.
+    **Ulmstead** lies in it.
+  - **N1** (3.2%) and **N2** (4.2%) in the **north-east**, on the border with the glacier tribes.
+- **18 marquisates** (about 35% together; average mainland marquisate about 2.1%):
+  - Islands: the **northern island** (0.9%) and the **eastern islands** (0.9%).
+  - Mainland, numbered north to south and west to east: **M1** north-west coast (0.9%); **M2** north
+    coast, west of Pal H (2.6%); **M3** north-centre, south of Pal H (2.2%); **M4** north coast, east
+    of Pal H (2.7%); **M5** west, beside Duchy N (1.9%); **M6** west, between Duchy N and the crown
+    lands (2.1%); **M7** north-centre, east of Duchy N (2.4%); **M8** north-east interior, west of N1
+    and N2 (3.0%); **M9** the west-coast tip beside the crown lands (1.0%); **M10** west coast (1.6%);
+    **M11** centre-west, north-east of the crown lands (1.9%); **M12** between the crown lands and
+    Duchy C (2.4%); **M13** west of the great lake, north of S2 (2.5%); **M14** east of Duchy C (2.6%);
+    **M15** in the east, between M14, Duchy E, N2 and E4, **holding Merrivane** (2.6%); **M16** round
+    the great lake's southern shore, **holding the second city** (2.1%).
+- **Merrivane** currently falls inside M15; its exact position and overlord are to be settled later.
 
-**The islands (fixed):**
-- **Large southern island:** the **whole island is the archduchy** (the only one), with minor
-  nobility under it.
-- **Northern island** (about 20,000 km²): one marquess.
-- **Eastern island** (about 16,000 km²) with the **small middle island** (about 4,000 km²): one
-  marquess.
+**Counties per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other 188 hold of
+great lords. Their split among the great lords is to be worked out from the land each lord grants
+out (see the draws above).
 
 **Who can hold of whom:**
-- Margraves and marquesses can have **counts** under them (as dukes and archdukes can).
+- Margraves and marquesses can have **counts** under them (as dukes and the archduke can).
 - A count can have **barons, baronets and landed knights** under them.
 - **Every great lord** (archduke, duke, margrave, marquess) can also confer **baronies and
   baronetcies** directly, out of their own land: such barons and baronets hold of the great lord,
   with no count in between.
 - **Baronets are never directly under barons.**
-- The **crown lands** are not all kept by the crown: the crown grants small fiefs out of them to
-  **landed knights, new baronets, crown barons and court counts**.
-- Example: the strip of crown land **between the capital's bay and the southern march S1** (about
-  10,700 km²) is granted out to court counts, crown barons and baronets; the royal demesne proper
-  round the capital (about 63,000 km²) lies north and east of it.
+- The crown grants its small fiefs (court counts, crown barons, crown baronets, landed knights)
+  only out of its block round the capital.
 - A noble family averages about **10 people**.
-
-**The south-eastern pocket** (between the duchy D2, the southern march S4 and Ulmstead's march E4;
-working labels from the placement sketch):
-- **C1**, about 5,000 km², in the corner where S4 meets E4: a **palatinate** (palatine county), held
-  for the king by a palatine count. It is one of the five palatinates; at about 5,000 km² it is
-  smaller than the other mainland ones (about 10,000 km² each).
-- North of it, **4 baronies** (about 700 km² each): 1 under E4, 1 under S4, 2 under D2.
-- **11 baronetcies** (about 40–44 km² each), spread along their overlords' edges: 4 under D2, 2
-  under C1, 3 under S4, 2 under E4.
 
 Other kingdoms on the continent have their own nobility, probably with different titles.
 - **The mineral** is found in a few mines across the continent.
