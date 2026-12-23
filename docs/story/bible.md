@@ -360,9 +360,15 @@ territorial counts, not officials). The **108 court counts** are a different thi
 at court with small crown fiefs. The **5 palatine counts** run palatinates for the
 king.
 
-**Land kept in hand by great lords** (the rest is granted to their vassals), on average:
-**margraves 65%**, **dukes and the archduke 60%**, **marquesses 50%**. Individual lords vary around
-these averages by about 8%.
+**Land kept in hand by great lords** (the rest is granted to their vassals). Each great lord's share
+is one random draw from a **lognormal distribution** (spread read as the standard deviation, in
+percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mean 60%, sd 8;
+**marquesses** mean 50%, sd 12. Draws (seed 20261223, `work/fiefs/kept_share_draws.py`):
+- Archduke 61.9%. Dukes: E (east) 51.8%, N (north) 76.0%, C (centre) 61.1%.
+- Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E4 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
+- Marquesses: northern island 41.7%, eastern islands 47.2%; the 16 mainland marquesses (not yet
+  placed; to be matched to their marquisates in placement order) 34.1, 68.2, 50.0, 53.8, 47.8, 31.2,
+  57.2, 58.6, 55.4, 41.5, 61.8, 61.1, 54.3, 61.2, 45.6 and 43.8%.
 
 **Counties per great fief:** to be redone for the 194 counts once the map is revised.
 
