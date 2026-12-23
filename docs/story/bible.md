@@ -373,6 +373,10 @@ lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
 - **Every great lord** (archduke, duke, margrave, marquess) can also confer **baronies and
   baronetcies** directly, out of their own land: such barons and baronets hold of the great lord,
   with no count in between.
+- **Baronets are never directly under barons.**
+- The **crown lands** are not all kept by the crown: the crown grants small fiefs out of them to
+  **landed knights, new baronets and court counts**.
+- A noble family averages about **10 people**.
 
 **The south-eastern pocket** (between the duchy D2, the southern march S4 and Ulmstead's march E4;
 working labels from the placement sketch):
@@ -381,10 +385,6 @@ working labels from the placement sketch):
 - North of it, **4 baronies** (about 700 km² each): 1 under E4, 1 under S4, 2 under D2.
 - **11 baronetcies** (about 40–44 km² each), spread along their overlords' edges: 4 under D2, 2
   under C1, 3 under S4, 2 under E4.
-- **Baronets are never directly under barons.**
-- The **crown lands** are not all kept by the crown: the crown grants small fiefs out of them to
-  **landed knights, new baronets and court counts**.
-- A noble family averages about **10 people**.
 
 Other kingdoms on the continent have their own nobility, probably with different titles.
 - **The mineral** is found in a few mines across the continent.
