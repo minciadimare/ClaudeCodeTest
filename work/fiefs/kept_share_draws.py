@@ -9,9 +9,9 @@ def draw(mean, sd, n):
     return rng.lognormal(mu, np.sqrt(s2), n)
 LORDS = [('Archduke (island)', 60, 8), ('Duke E', 60, 8), ('Duke N', 60, 8), ('Duke C', 60, 8)] + \
         [(m, 65, 8) for m in ('S1', 'S2', 'S3', 'S4', 'E1', 'N1', 'N2')] + \
-        [('M17 (northern island)', 50, 12), ('M18 (eastern islands)', 50, 12)] + [(f'Marquess M{i}', 50, 12) for i in range(1, 17)]
+        [('M17 (northern island)', 50, 12), ('M18 (western islands)', 50, 12)] + [(f'Marquess M{i}', 50, 12) for i in range(1, 17)]
 AREA = {'Archduke (island)': 151296, 'Duke E': 140000, 'Duke N': 135212, 'Duke C': 131996, 'S1': 32024, 'S2': 106936,
-        'S3': 104256, 'S4': 31112, 'E1': 117188, 'N1': 70916, 'N2': 91856, 'M17 (northern island)': 20280, 'M18 (eastern islands)': 19180}
+        'S3': 104256, 'S4': 31112, 'E1': 117188, 'N1': 70916, 'N2': 91856, 'M17 (northern island)': 20280, 'M18 (western islands)': 19180}
 out = []
 draws = {name: float(draw(m, sd, 1)[0]) for name, m, sd in LORDS}
 draws['Duke E'], draws['Duke N'] = draws['Duke N'], draws['Duke E']   # swapped by the author

@@ -367,7 +367,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 - Archduke 61.9%. Dukes: E (east) 76.0%, N (north) 51.8%, C (centre) 61.1%. (E's and N's draws
   were swapped by the author.)
 - Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E1 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
-- Marquesses: M17 (northern island) 41.7%, M18 (eastern islands) 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
+- Marquesses: M17 (northern island) 41.7%, M18 (western islands) 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
   M4 53.8%, M5 47.8%, M6 31.2%, M7 57.2%, M8 58.6%, M9 55.4%, M10 41.5%, M11 61.8%, M12 61.1%,
   M13 54.3%, M14 61.2%, M15 45.6%, M16 43.8%.
 
@@ -399,7 +399,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     **Ulmstead** lies in it.
   - **N1** (3.2%) and **N2** (4.2%) in the **north-east**, on the border with the glacier tribes.
 - **18 marquisates** (about 35% together; average mainland marquisate about 2.1%):
-  - Islands: **M17**, the **northern island** (0.9%), and **M18**, the **eastern islands** (0.9%).
+  - Islands: **M17**, the **northern island** (0.9%), and **M18**, the **western islands** (0.9%).
   - Mainland, numbered north to south and west to east: **M1** north-west coast (0.9%); **M2** north
     coast, west of PC2 (2.6%); **M3** north-centre, south of PC2 (2.2%); **M4** north coast, east
     of PC2 (2.7%); **M5** west, beside Duchy N (1.9%); **M6** west, between Duchy N and the crown
@@ -422,7 +422,7 @@ Both are shared in proportion to the land each great lord grants out (from the d
 | Duke E / Duke N / Duke C | 8 / 16 / 12 | 26 / 51 / 40 |
 | S1 / S2 / S3 / S4 | 2 / 9 / 10 / 3 | 6 / 31 / 33 / 9 |
 | E1 / N1 / N2 | 7 / 7 / 9 | 24 / 23 / 29 |
-| M17 (northern island) / M18 (eastern islands) | 3 / 2 | 9 / 8 |
+| M17 (northern island) / M18 (western islands) | 3 / 2 | 9 / 8 |
 | M1 / M2 / M3 / M4 | 3 / 4 / 6 / 7 | 10 / 14 / 19 / 22 |
 | M5 / M6 / M7 / M8 | 5 / 8 / 5 / 7 | 17 / 26 / 18 / 21 |
 | M9 / M10 / M11 / M12 | 3 / 5 / 4 / 5 | 8 / 17 / 12 / 16 |
@@ -448,7 +448,7 @@ The base is the Atlas region map of the kingdom; neighbouring states are faded.
 | **DUCHY E / N / C** | the eastern, northern and central duchies | green |
 | **S1–S4, E1, N1, N2** | margraviates: S = southern border, E = eastern border, N = north-eastern border | red |
 | **M1–M16** | mainland marquisates | blue |
-| **M17** / **M18** | marquisates of the northern island / the eastern islands | blue |
+| **M17** / **M18** | marquisates of the northern island / the western islands | blue |
 | **C1–C188** | counties held of a great lord (county sketch only) | pale tint of the lord's colour, thin dark outline |
 
 - Every code with a number is numbered **north to south, then west to east** (CC1–CC6 run west to
