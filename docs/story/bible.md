@@ -357,7 +357,11 @@ lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
 - about **39% around the capital** (about 63,000 km²);
 - **5 palatinates**, each around one of the five most important royal palaces away from the capital,
   run for the king by a **palatine count** (5 palatine counts in all). One holds the eastern part of
-  the large southern island (**about 35,000 km²**); the other four about 10,000 km² each;
+  the large southern island (**about 35,000 km²**); one is the small palatinate **C1** in the
+  south-east (about 5,000 km²); the other three about 11,700 km² each (35,000 km² split three
+  ways): one in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
+  one **between the duchy D1 and the mainland archduchy**, near the great lake, and one in the
+  **north-east** (between Q3, Q6, Q7 and Q8);
 - the rest (about 24,000 km²) in small scattered royal estates.
 
 **The islands (fixed):**
@@ -386,7 +390,7 @@ lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
 working labels from the placement sketch):
 - **C1**, about 5,000 km², in the corner where S4 meets E4: a **palatinate** (palatine county), held
   for the king by a palatine count. It is one of the five palatinates; at about 5,000 km² it is
-  smaller than the other mainland ones (about 10,000 km² each).
+  smaller than the other mainland ones (about 11,700 km² each).
 - North of it, **4 baronies** (about 700 km² each): 1 under E4, 1 under S4, 2 under D2.
 - **11 baronetcies** (about 40–44 km² each), spread along their overlords' edges: 4 under D2, 2
   under C1, 3 under S4, 2 under E4.
