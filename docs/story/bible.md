@@ -370,6 +370,9 @@ lands; the rest is granted as small fiefs) is **scattered** across the kingdom:
 **Who can hold of whom:**
 - Margraves and marquesses can have **counts** under them (as dukes and archdukes can).
 - A count can have **barons, baronets and landed knights** under them.
+- **Every great lord** (archduke, duke, margrave, marquess) can also confer **baronies and
+  baronetcies** directly, out of their own land: such barons and baronets hold of the great lord,
+  with no count in between.
 - **Baronets are never directly under barons.**
 - The **crown lands** are not all kept by the crown: the crown grants small fiefs out of them to
   **landed knights, new baronets and court counts**.
