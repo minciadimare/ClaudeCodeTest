@@ -360,6 +360,10 @@ territorial counts, not officials). The **108 court counts** are a different thi
 at court with small crown fiefs. The **5 palatine counts** run palatinates for the
 king.
 
+**Land kept in hand by great lords** (the rest is granted to their vassals), on average:
+**margraves 65%**, **dukes and the archduke 60%**, **marquesses 50%**. Individual lords vary around
+these averages by about 8%.
+
 **Counties per great fief:** to be redone for the 194 counts once the map is revised.
 
 **The royal demesne** (the land the crown keeps, about 167,000 km² of about 271,000 km² of crown
