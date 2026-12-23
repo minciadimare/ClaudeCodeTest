@@ -39,3 +39,14 @@ Renamed by the author: E4 → **E1**, Q24 → **M17**, Q25 → **M18** (older fi
 - Duchy counties are drawn 12% larger and all other counties 2.9% smaller (same total county land);
   counties keep their places and their numbers (`county_numbers.json` fixes C1–C188). A county shut in
   by its neighbours gets a head start and the growth is redone, so none ends up more than 5% short.
+
+## Baronies under the great lords
+- `baronies-layout.jpg` — counties (pale) and 615 baronies (mid tint) inside the great fiefs;
+  `baronies-tags.jpg` (2x) carries the tags C1–C188 and B1–B615 (baronies numbered north to south,
+  west to east). `baronies.npz`: `BAR` barony number per pixel; `info` rows: number, number within the
+  fief, km², pixels on the active border; `names` the great lord; `kinds` slice/main.
+- `baronies.py` — run after `counties.py`. Slices of a lord's own land cut off from the rest by its
+  counties are filled entirely with baronies (one per ~400 km²); the rest of each lord's quota is taken
+  from barony-sized cells of the lord's main land nearest its counties, kept 15 px (30 km) from the seat
+  and, for border lords, 10 px (20 km) clear of the active border.
+

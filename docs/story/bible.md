@@ -432,13 +432,19 @@ Both are shared in proportion to the land each great lord grants out (from the d
 other county is correspondingly a little smaller, so the total county land is unchanged.
 Of the land a great lord grants out, 8% goes to baronets and landed knights; on the map
 that land shows as the great lord's own. The counties are sketched in `work/fiefs/counties-layout.jpg`
-(built by `work/fiefs/counties.py`); the baronies are not drawn yet.
+(built by `work/fiefs/counties.py`); counties and baronies together in `work/fiefs/baronies-layout.jpg`,
+with every county and barony tagged in the larger `work/fiefs/baronies-tags.jpg` (built by
+`work/fiefs/baronies.py`).
+
+**Where the baronies lie (author's rule):** any slice of a great lord's own land that the counties cut
+off from the rest of the fief is filled **entirely** with baronies. The other baronies lie in the
+lord's main land, along its counties, between the counties and the lord's core round the seat.
 
 **Active borders (author's rule):** a margrave or Duke E may put **one county** on the active border
 (**two** for the larger ones: S2, S3, E1 and Duke E), but **never a barony**. Margraves and Duke E must
 still hold **most of their active border** themselves.
 
-**Map legend (fief sketches** `work/fiefs/fiefs-layout2.jpg` **and** `work/fiefs/counties-layout.jpg`**):**
+**Map legend (fief sketches** `work/fiefs/fiefs-layout2.jpg`, `counties-layout.jpg`, `baronies-layout.jpg` **and** `baronies-tags.jpg`**):**
 The base is the Atlas region map of the kingdom; neighbouring states are faded.
 
 | On the map | Stands for | Colour |
@@ -451,14 +457,15 @@ The base is the Atlas region map of the kingdom; neighbouring states are faded.
 | **S1–S4, E1, N1, N2** | margraviates: S = southern border, E = eastern border, N = north-eastern border | red |
 | **M1–M16** | mainland marquisates | blue |
 | **M17** / **M18** | marquisates of the northern island / the western islands | blue |
-| **C1–C188** | counties held of a great lord (county sketch only) | pale tint of the lord's colour, thin dark outline |
+| **C1–C188** | counties held of a great lord | pale tint of the lord's colour, thin dark outline |
+| **B1–B615** | baronies held of a great lord (tags only on `baronies-tags.jpg`) | mid tint of the lord's colour, thin outline in the lord's dark shade |
 
 - Every code with a number is numbered **north to south, then west to east** (CC1–CC6 run west to
   east along the crown's border with S1 and S2; the island marquisates M17 and M18 come after the
   mainland ones).
-- Inside a great fief, the **full colour** is the lord's own land: what he keeps, the baronies still to
-  be drawn, and the baronet and knight land. The **pale cells** are its counties.
-- A county's number says where it is, not who holds it: read the lord from the colour round it.
+- Inside a great fief, the **full colour** is the lord's own land: what he keeps plus the baronet and
+  knight land. The **pale cells** are its counties and the **mid-tint cells** its baronies.
+- A county's or barony's number says where it is, not who holds it: read the lord from the colour round it.
 - Each great fief has a thick outline in a darker shade of its colour; counties have a thin dark one.
 
 **Who can hold of whom:**
