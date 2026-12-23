@@ -384,7 +384,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     fiefs**.
   - **5 palatinates, PC1–PC5** (about 2.5% together; numbered north to south), each run for the king
     by a palatine count: **PC1** on the north-west coast, north-west of the northern duchy; **PC2** in
-    the north, below the north coast; **PC3** in the east, beside Merrivane; **PC4** south of the
+    the north, below the north coast; **PC3** in the east; **PC4** south of the
     central duchy, by the great lake near the second city; **PC5** (the smallest) in the far
     south-east, where S4 meets E4.
 - **The archduchy** (6.9%): the whole large southern island.
@@ -435,6 +435,29 @@ that land shows as the great lord's own. The counties are sketched in `work/fief
 **Active borders (author's rule):** a margrave or Duke E may put **one county** on the active border
 (**two** for the larger ones: S2, S3, E4 and Duke E), but **never a barony**. Margraves and Duke E must
 still hold **most of their active border** themselves.
+
+**Map legend (fief sketches** `work/fiefs/fiefs-layout2.jpg` **and** `work/fiefs/counties-layout.jpg`**):**
+The base is the Atlas region map of the kingdom; neighbouring states are faded.
+
+| On the map | Stands for | Colour |
+|---|---|---|
+| **CROWN** | royal demesne round the capital | gold |
+| **CC1–CC6** | crown counties, held directly of the crown (west to east) | darker orange-gold |
+| **PC1–PC5** | palatinates, each run by a palatine count | amber |
+| **ARCHDUCHY** | the island archduchy | purple |
+| **DUCHY E / N / C** | the eastern, northern and central duchies | green |
+| **S1–S4, E4, N1, N2** | margraviates: S = southern border, E = eastern border, N = north-eastern border | red |
+| **Q24** / **Q25** | marquisates of the northern island / the eastern islands | blue |
+| **M1–M16** | mainland marquisates | blue |
+| **C1–C188** | counties held of a great lord (county sketch only) | pale tint of the lord's colour, thin dark outline |
+
+- Every code with a number is numbered **north to south, then west to east** (CC1–CC6 run west to
+  east along the crown's border with S1 and S2).
+- Inside a great fief, the **full colour** is the lord's own land: what he keeps, the baronies still to
+  be drawn, and the baronet and knight land. The **pale cells** are its counties.
+- A county's number says where it is, not who holds it: read the lord from the colour round it.
+- Thick dark lines are great-fief borders; the dotted line along the south and east is the kingdom's
+  border with its neighbours.
 
 **Who can hold of whom:**
 - Margraves and marquesses can have **counts** under them (as dukes and the archduke can).
