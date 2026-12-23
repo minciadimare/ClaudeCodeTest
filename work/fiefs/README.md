@@ -13,3 +13,11 @@ Working snapshot of the nobility placement on Edric's kingdom. Not canon: the bi
 
 Restore: extract into a scratch folder, set `S` in `marches.py` to that folder's `scratchpad` path,
 then `python3 dots.py` (current layout) and `python3 absorb2.py 4 && python3 rend_ab.py` (test).
+
+## Layout 2 (current)
+- `fiefs-layout2.jpg` — island archduchy, Q24/Q25, 5 palatinates, 7 border margraviates (~25%),
+  3 duchies (E, N, C), crown lands round the capital (moved to the bay's north shore) with 6 crown
+  counties CC1–CC6, and 16 mainland marquisates M1–M16 (numbered north to south, west to east).
+  No land is left unassigned.
+- `fiefs2.py` — builds it (needs `dots.py` and inputs from the tarball; the region-map base image
+  must be re-rendered from `kid-vec3.json`, which has the capital moved).
