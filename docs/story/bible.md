@@ -315,8 +315,9 @@ The kingdom's internal division (crown lands, duchies, marches, counties) is dra
   character. A choice for later.
 - **Capital:** a royal **port on a sheltered bay** on the west coast, where the kingdom's river leaves
   the gap between the two coastal ranges. Name to be decided.
-- **Second-largest city:** an **industrial city on the kingdom's large lake**, about 440 km from
-  Merrivane and 840 km from the capital. It holds the **main temple of the Faith of the Way**.
+- **Second-largest city:** an **industrial city on the south-eastern shore of the kingdom's large
+  lake**, about 510 km from Merrivane and 600 km from the capital (straight line). It lies **inside
+  the archduchy** and holds the **main temple of the Faith of the Way**.
 
 ### Nobility
 

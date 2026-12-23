@@ -306,7 +306,7 @@ def inside_holy(x, y, pad=8):
 
 CITIES = [  # (x, y, stamp width, name, note)
     (446, 745, 84, 'THE CAPITAL', 'royal port on the bay; name to be decided'),
-    (711, 738, 66, 'THE SECOND CITY', "industrial lake city; the Faith of the Way's main temple")]
+    (747, 717, 66, 'THE SECOND CITY', "industrial lake city; the Faith of the Way's main temple")]
 
 
 def near_city(x, y):
