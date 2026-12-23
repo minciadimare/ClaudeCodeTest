@@ -338,7 +338,7 @@ Ranks in Edric's kingdom, highest first:
    borders and keep standing armies by royal privilege (which is why Konrad has one).
    **Marquesses** are old border families whose borders moved long ago: inland, prestigious, with
    no army privilege.
-5. **Counts**, **palatine counts** (run the six great royal palaces and their palatinates for the
+5. **Counts**, **palatine counts** (run the five great royal palaces and their palatinates for the
    king) and **court counts**: royal officials with judicial or administrative power at court,
    holding little land (small crown fiefs).
 6. **Barons.**
@@ -348,8 +348,8 @@ Ranks in Edric's kingdom, highest first:
    about 12–15 km²) from the crown, a count or a greater lord, and serve as **cavalry**.
 
 **The peerage (fixed): 1,023 titled nobles**, from the king down to barons: the **king**, **1
-archduke** (the island one), **3 dukes**, **7 margraves**, **18 marquesses**, **6 palatine counts**,
-**194 counts**, **108 court counts** and **685 barons**. With families of a little over 10, that is
+archduke** (the island one), **3 dukes**, **7 margraves**, **18 marquesses**, **5 palatine counts**,
+**194 counts**, **108 court counts** and **686 barons**. With families of a little over 10, that is
 about **10,000 nobles** in all. Baronets and landed knights are below the peerage and not counted
 here (their numbers are being revised; with them the nobility stays under 1% of the population).
 
@@ -357,7 +357,7 @@ here (their numbers are being revised; with them the nobility stays under 1% of 
 and knights inside). Some hold their county **of a great lord**; the rest hold
 it **directly of the crown** ("crown counts" in the placement work: tenants-in-chief, ordinary
 territorial counts, not officials). The **108 court counts** are a different thing: royal officials
-at court with small crown fiefs. The **6 palatine counts** run palatinates for the
+at court with small crown fiefs. The **5 palatine counts** run palatinates for the
 king.
 
 **Counties per great fief:** to be redone for the 194 counts once the map is revised.
@@ -365,10 +365,9 @@ king.
 **The royal demesne** (the land the crown keeps, about 167,000 km² of about 271,000 km² of crown
 lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs) is **scattered** across the kingdom:
 - about **39% around the capital** (about 63,000 km²);
-- **6 palatinates** (about 80,000 km² in all), each around one of the six most important royal
-  palaces away from the capital, run for the king by a **palatine count** (6 palatine counts in all).
-  One holds the eastern part of the large southern island (**about 35,000 km²**); one is the small
-  palatinate **C1** in the south-east (about 5,000 km²); the other four about 10,000 km² each:
+- **5 palatinates**, each around one of the five most important royal palaces away from the
+  capital, run for the king by a **palatine count** (5 palatine counts in all). There is no
+  palatinate on the islands. One is the small palatinate **C1** in the south-east (about 5,000 km²); the other four about 10,000 km² each:
   **M** in the **mountains of the west** (between Q4, D4, Q10 and Q12 of the placement sketch),
   **L** **between the duchy D1 and the great lake**, **N** in the
   **east** (between D5, Q8 and Q13), and **H** in the **north**, on the site of the former marquisate
@@ -376,9 +375,8 @@ lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs
 - the rest (about 24,000 km²) in small scattered royal estates.
 
 **The islands (fixed):**
-- **Large southern island** (about 151,000 km²): the **island palatinate** in the east (about 35,000
-  km²), **the archduchy** (the only one; about 82,000 km²) and **one marquisate** (about 34,000 km²),
-  each with minor nobility under it.
+- **Large southern island:** the **whole island is the archduchy** (the only one), with minor
+  nobility under it.
 - **Northern island** (about 20,000 km²): one marquess.
 - **Eastern island** (about 16,000 km²) with the **small middle island** (about 4,000 km²): one
   marquess.
@@ -400,7 +398,7 @@ lands (the 271,000 figure needs re-checking); the rest is granted as small fiefs
 **The south-eastern pocket** (between the duchy D2, the southern march S4 and Ulmstead's march E4;
 working labels from the placement sketch):
 - **C1**, about 5,000 km², in the corner where S4 meets E4: a **palatinate** (palatine county), held
-  for the king by a palatine count. It is one of the six palatinates; at about 5,000 km² it is
+  for the king by a palatine count. It is one of the five palatinates; at about 5,000 km² it is
   smaller than the other mainland ones (about 10,000 km² each).
 - North of it, **4 baronies** (about 700 km² each): 1 under E4, 1 under S4, 2 under D2.
 - **11 baronetcies** (about 40–44 km² each), spread along their overlords' edges: 4 under D2, 2
