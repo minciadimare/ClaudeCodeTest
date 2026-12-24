@@ -117,9 +117,10 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 
 ### The sun priestess: Seraphine
 - **21**.
-- A priestess of the sun god whom the protagonist meets early on.
-- Depending on choices (undefined), she can become an **ally and party member**, and help him
-  secure his claim to the barony.
+- A priestess of the sun god; the player interacts with her early in the game.
+- She is an **ally**. Whether she becomes a **party member** depends on choices (undefined). Edric,
+  who trusts no one, distrusts her too at first.
+- She helps him secure his claim to the barony.
 - **Backstory (author):** she was **sold as a slave from another country**. As a child she was put
   up at an auction in the barony; **Edric and Lisette saw her and begged their father** to buy her,
   and Baron Rowan did. She was taken on as a **trainee maid** and always treated well by the family,
@@ -127,7 +128,9 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   children needed company during their lessons.
 - Still open: her country of origin (sets her ethnicity and look); how she went from maid to the
   local priestess with medical training (her lessons with the children are a start); whether and
-  when she was freed; whether slavery is legal in the kingdom.
+  when she was freed.
+- **Slavery is legal** in the kingdom and widely accepted; only a few people, seen as cranks, oppose it
+  (author).
 - **Hook for a later game:** see "Hooks for a later game".
 
 ## The vassals
