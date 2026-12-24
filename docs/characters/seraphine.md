@@ -20,11 +20,11 @@
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): ice blue
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): hooded
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): golden blonde
-- **Custom physical details:** a golden brand on her cleavage shaped like two angel wings
+- **Custom physical details:** a golden brand on her cleavage shaped like two angel wings, called her **stigma**
 - **Custom face details:** your choice → a serene, gentle expression; long pale lashes
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): none
-- **Outfit** (your choice, or describe it in detail): long optic-white silk gown, form-fitting, widening below the knee, sleeveless, deep neckline showing her angel-wings brand, bare arms; a short white lace cape covering her shoulders and neck (author); your choice → the cape trimmed in gold and fastened at the throat with a gold sun-disc clasp; a thin gold cord belt at the waist; a small white leather healer's satchel on a gold chain at her hip; white satin slippers
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
+- **Outfit** (your choice, or describe it in detail): long optic-white silk gown, form-fitting, widening below the knee, sleeveless, deep neckline showing her stigma (the angel-wings brand), bare arms (author); a short white lace capelet (author): it covers the shoulders, rises up the sides of the neck and closes at the throat as a choker; no fabric between the choker and the cleavage, so the open space frames the stigma like a window; a thin gold cord belt that emphasises her thin waist (author); white heeled ballet shoes (author); your choice → the capelet trimmed in gold, a gold sun-disc clasp on the choker at the throat; a small white leather healer's satchel on a gold chain at her hip
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default (darkened grey, author's permission, so the white gown stands out)
 
 ## Body-specific section
 
