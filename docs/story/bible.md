@@ -34,8 +34,7 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 ## Characters
 
 Ages were raised: the protagonist is now 19, and other characters' ages rise by the same amount
-(about 4 to 5 years). Ages below follow that rule.
-**No character is under 18 except Albrecht**, who stays a child (author's rule): the others who were younger were raised to 18.
+(about 4 to 5 years). Ages below follow that rule. Lisette, Nell and Wren were later set to 18.
 
 ### Protagonist: Edric Merrivane
 - **19**, heir to the barony. One fixed protagonist.
