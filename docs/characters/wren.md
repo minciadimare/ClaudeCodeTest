@@ -20,10 +20,10 @@
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): green
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): almond
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): red (copper)
-- **Custom physical details:** a flame-shaped brand (a burn mark) on her upper chest, at the cleavage
+- **Custom physical details:** a flame-shaped firebrand on her upper chest, at the cleavage; vivid, never faint: palm-sized, sharply outlined, deep crimson burn mark with darker raised edges, clearly visible
 - **Custom face details:** freckles
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): over the top, including an iron smoking pipe with gold accents
-- **Outfit** (your choice, or describe it in detail): one-piece black bodysuit with crimson and gold accents, form-fitting, very deep neckline that shows her brand, long sleeves; black boots (author); your choice → the boots knee-high with brass buckles; an iron-and-gold mechanical gauntlet on her right forearm and hand with a small pressure gauge and pistons; clockwork goggles with stacked interchangeable brass lenses pushed up on her head; a leather utility harness with brass gauges and a row of small glass vials of amber liquid; the iron pipe with gold accents held in her left hand, smoking
+- **Outfit** (your choice, or describe it in detail): one-piece black bodysuit with crimson and gold accents (thick crimson and gold stripes running down both sides, from the armpits to the knees), form-fitting, very deep neckline that shows her brand, long sleeves; black boots (author); your choice → the boots knee-high with brass buckles; an iron-and-gold mechanical gauntlet on her right forearm and hand with a small pressure gauge and pistons; clockwork goggles with stacked interchangeable brass lenses pushed up on her head; a leather utility harness with brass gauges and a row of small glass vials of amber liquid; the iron pipe with gold accents held in her left hand, smoking
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
