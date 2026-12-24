@@ -1,6 +1,6 @@
 # Baronies under each great lord (run after counties.py).
 # 1. slices of the lord's land cut off from the rest by counties are filled entirely with baronies;
-# 2. the rest are placed in the lord's main land, hugging the counties (between the counties and the core);
+# 2. the rest are spread over the lord's main land;
 # 3. never on an active border (margraves and Duke E keep a clear band along it), never at the seat.
 import io, contextlib, json, os
 src = open('counties.py').read(); src = src[:src.index("CTY = np.zeros((H, W), np.int16); info = []")]
@@ -28,22 +28,25 @@ for n in F:
         cells = tile(p, m_, rg, cst, lk)[0] if m_ > 1 else p.astype(np.int16)
         for j in range(1, m_ + 1): nlab += 1; lab[cells == j] = nlab; kinds.append('slice')
     nsl = nlab; R = NB[n] - nsl
-    # 2. the rest, in the main land: tile it into barony-sized cells, take those nearest the counties
+    # 2. the rest, in the main land: tile it into barony-sized cells, pick them spread out
     if R > 0:
         yy, xx = np.ogrid[:f.shape[0], :f.shape[1]]
         zone = main & ((xx - sx) ** 2 + (yy - sy) ** 2 >= 15 ** 2)
         if bs.any(): zone &= ndi.distance_transform_edt(~fbc) >= 10           # 20 km clear of the active border
         nc = max(R + 1, round(Dl(zone) / BS))
         cells, sd = tile(zone, nc, rg, cst, lk)
-        dcty = ndi.distance_transform_edt(~cm)
-        dseat = np.hypot(xx - sx, yy - sy)
-        sc = []
+        # spread them over the lord's main land: greedy farthest-point picks among the cells (from the seat and
+        # from the baronies already picked), with some jitter so the spacing is not too regular
+        cen_, ok_ = [], []
         for j in range(1, nc + 1):
             c = cells == j
             if Dl(c) < 0.5 * BS: continue
-            sc.append((float(dcty[c].min()), -float(dseat[c].mean()), j))
-        sc.sort()
-        for _, _, j in sc[:R]: nlab += 1; lab[cells == j] = nlab; kinds.append('main')
+            yy_, xx_ = np.nonzero(c); cen_.append((xx_.mean(), yy_.mean())); ok_.append(j)
+        cen_ = np.array(cen_); dmin = np.hypot(cen_[:, 0] - sx, cen_[:, 1] - sy)
+        for _ in range(min(R, len(ok_))):
+            i_ = int(np.argmax(dmin * rg.uniform(0.6, 1.0, len(dmin))))
+            nlab += 1; lab[cells == ok_[i_]] = nlab; kinds.append('main')
+            dmin = np.minimum(dmin, np.hypot(cen_[:, 0] - cen_[i_, 0], cen_[:, 1] - cen_[i_, 1])); dmin[i_] = -1
     full = np.zeros((H, W), np.int16); full[y0:y1, x0:x1] = lab
     for j in range(1, nlab + 1):
         bid += 1; m = full == j; BAR[m] = bid
