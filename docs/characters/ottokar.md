@@ -21,7 +21,7 @@
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): white → pale, milky, cataract-clouded (author)
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): narrow
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): white (old-age white, not a stylised design choice)
-- **Custom physical details:** eerily long limbs
+- **Custom physical details:** eerily long limbs → drawn subtle and believable (author chose option 1): unusually long arms and legs; with arms hanging straight, his fingertips reach almost to his knees; long thin bony fingers; narrow shoulders; long neck
 - **Custom face details:** greyish skin, strong wrinkles
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): none
 - **Outfit** (your choice, or describe it in detail): three-piece suit: wide black trousers, long black suit jacket, deep purple gilet just peeking out; white piqué shirt; calf-length black overcoat (author); added by Claude: black silk cravat with a jet pin, House Varn's gold-and-jet signet ring, a black walking cane with a silver head, polished black shoes
