@@ -50,4 +50,5 @@ Renamed by the author: E4 → **E1**, Q24 → **M17**, Q25 → **M18** (older fi
   from barony-sized cells of the lord's main land, in loose clusters of 1–4 (mostly 2–4; cluster starts
   spread by farthest-point picks with jitter, then grown into neighbouring cells), kept 15 px (30 km) from the seat
   and, for border lords, 10 px (20 km) clear of the active border.
-
+- Barony numbers are fixed by `barony_numbers.json` (great lord | number within the fief → B number), so a
+  redraw keeps B1–B615 where they are.

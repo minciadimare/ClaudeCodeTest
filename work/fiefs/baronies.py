@@ -71,8 +71,12 @@ for n in F:
     a = [b[3] for b in binfo if b[1] == n]
     print(f'{n:8s} baronies {nlab:3d} (planned {NB[n]:3d}; {nsl} in cut-off slices) avg {np.mean(a):4.0f} km2 range {min(a)}-{max(a)}; on active border: {sum(1 for b in binfo if b[1] == n and b[5])}', flush=True)
 # numbers B1-B615, north to south and west to east (bands of 30 px)
-cen = {b[0]: np.argwhere(BAR == b[0]).mean(0) for b in binfo}
-order = sorted(cen, key=lambda i: (int(cen[i][0] // 30), cen[i][1])); NUM = {o: j for j, o in enumerate(order, 1)}
+import json, os
+if os.path.exists('barony_numbers.json'):                           # fixed numbers: B1-B615 as first pinned
+    FIXB = json.load(open('barony_numbers.json')); NUM = {b[0]: FIXB[f'{b[1]}|{b[2]}'] for b in binfo}
+else:
+    cen = {b[0]: np.argwhere(BAR == b[0]).mean(0) for b in binfo}
+    order = sorted(cen, key=lambda i: (int(cen[i][0] // 30), cen[i][1])); NUM = {o: j for j, o in enumerate(order, 1)}
 binfo = sorted([(NUM[b[0]],) + tuple(b[1:]) for b in binfo])
 lut = np.zeros(bid + 1, np.int16)
 for o, j in NUM.items(): lut[o] = j

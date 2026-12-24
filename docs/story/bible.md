@@ -411,6 +411,11 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     the great lake's southern shore, **holding the second city** (2.1%).
 - **Merrivane and Varn** are not placed yet. They border each other (the mine lies on that border), so
   they will be placed together; both have been taken off the maps until then.
+  - **Candidate sites for Merrivane: baronies B474–B479** (tags on `work/fiefs/baronies-tags.jpg`), a
+    block of six adjoining baronies about 80–125 km south of the second city and 700–810 km from the
+    capital. B474–B475 hold of the margrave of **S2**; B476–B479 of the marquess of **M13** (they fill a
+    slice of M13 cut off by counties). Between them they border counties **C149** (M13), **C150** (M16),
+    **C162** and **C163** (S3): any of these could be Varn.
 
 **Counties and baronies per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other
 **188** hold of great lords. Of the 686 barons, 71 are court barons; the other **615** hold of great lords.
