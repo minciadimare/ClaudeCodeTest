@@ -68,7 +68,7 @@ for i in range(24):
 holy.append(holy[0])
 
 # ---------- borders (shared polylines between neighbours) ----------
-# Edric's kingdom (K): east border down the midline of Ulmstead's lake, south border ~880 px;
+# Edric's kingdom (K): east border down the midline of the border lake, south border ~880 px;
 # the three borders end on the Holy City's ring.
 # the land it gave up goes to the eastern neighbour (L) and the trading federation (F).
 def ring_at(deg):  # the point of the holy ring in a direction (0 = east, 90 = south)
@@ -78,7 +78,7 @@ def ring_at(deg):  # the point of the holy ring in a direction (0 = east, 90 = s
 J2 = (1160, 1218)                                       # N/L/D meeting point
 J3 = (470, 875)                                         # K/N/F meeting point, on the coastal range
 J4 = (935, 1222)                                        # N/F/D meeting point
-K_L = [(1110, gedge(1110)), (1140, 470), (1158, 560), (1165, 650), (1145, 740), (1115, 790), (1096, 850), (1096, 910), ring_at(-125)]  # west of Ulmstead's lake
+K_L = [(1110, gedge(1110)), (1140, 470), (1158, 560), (1165, 650), (1145, 740), (1115, 790), (1096, 850), (1096, 910), ring_at(-125)]  # west of the border lake
 # N: the new landlocked kingdom between Edric's kingdom and the federation; the federation keeps the coast
 K_N = [ring_at(180), (1060, 960), (940, 905), (790, 885), (640, 878), J3]
 K_F = [J3, (380, 868), (290, 860)]

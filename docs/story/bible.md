@@ -264,7 +264,7 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
   downhill into the sea or a lake. **Lakes are closed basins:** rivers flow in, none flows out, and no
   lake connects to another. Lakes: **one large lake in the snowy north**; in the lake country
   south of it, **one huge and three large**; up to **ten minor lakes** elsewhere (none in the
-  deserts), two of them near-large. Merrivane's river crosses Varn and ends in a lake by Ulmstead. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
+  deserts), two of them near-large. Merrivane's river crosses Varn and ends in the border lake. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
   The far north, from the glaciers to the north coast, is all ice, and so are the northern isles
   (`tools/veyland_ice.py`, physical draft 8). The capital's bay is carved on the west coast and the
   southern coastal range now starts further south, opening the valley behind the port
@@ -281,8 +281,8 @@ All names are placeholders.
 
 | State | Where | Government |
 |---|---|---|
-| **Edric's kingdom** | North-west, on the open ocean, plus the western archipelago. East border just west of Ulmstead's lake. About 19% of the land. | Monarchy with a noble parliament (below). |
-| **The eastern neighbour** | The lake country, from Ulmstead's lake to the great spine; holds the huge lake and Ulmstead's lake. | Undecided. |
+| **Edric's kingdom** | North-west, on the open ocean, plus the western archipelago. East border just west of the border lake. About 19% of the land. | Monarchy with a noble parliament (below). |
+| **The eastern neighbour** | The lake country, from the border lake to the great spine; holds the huge lake and the border lake. | Undecided. |
 | **The inland kingdom** | Landlocked, between Edric's kingdom and the federation; west border on the coastal range crest. | Undecided. |
 | **The trading federation** | The south-west coast, up the west coast to Edric's border, plus the volcanic isles. | A federation of city states; a limited democracy with very restricted suffrage. |
 | **The prairie power** | Everything east of the great spine down to the southern monarchy, plus the eastern isles. | Undecided. |
@@ -290,7 +290,7 @@ All names are placeholders.
 | **The island state** | The large south-eastern island. | Undecided. |
 | **The desert state** | The southern deserts. | A real state, but more scattered than the others: oases and caravan routes. |
 | **The volcanic state** | The volcanic belt at the south end of the spine. | Small; exploits geothermal energy. |
-| **The Holy City of the Sun** | A small city-state on the south shore of Ulmstead's lake, where Edric's kingdom, the inland kingdom and the eastern neighbour meet. | Centre of the Church of Aurion. A pope and a council of cardinals (titles to be decided). Prosperous. Good to decent relations with every nation thanks to its **messengers of the sun** (half priests, half diplomats; one per foreign nation) and its dense web of priests. |
+| **The Holy City of the Sun** | A small city-state on the south shore of the border lake, where Edric's kingdom, the inland kingdom and the eastern neighbour meet. | Centre of the Church of Aurion. A pope and a council of cardinals (titles to be decided). Prosperous. Good to decent relations with every nation thanks to its **messengers of the sun** (half priests, half diplomats; one per foreign nation) and its dense web of priests. |
 | **The glacier tribes** | The northern ice and the northern isles. | No state: many small tribes. |
 
 Region map: **"Edric's kingdom"** (map id `mmxyl7x8x052e`), a linked region of the states map made
@@ -492,7 +492,7 @@ Other kingdoms on the continent have their own nobility, probably with different
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
   Merrivane; Ulmstead lies beyond Varn. (Ulmstead is being repositioned: see the fief layout.)
 - **Ulmstead March** borders **another nation** (the eastern neighbour). The border region is full
-  of **rivers and many lakes, big and small**. Ulmstead's lake, where Merrivane's river ends, lies
+  of **rivers and many lakes, big and small**. The border lake, where Merrivane's river ends, lies
   just across the border, in the eastern neighbour; the Holy City sits on its south shore.
 - **The Faith of the Way's main temple** is in the **second-largest city of the kingdom**, the
   industrial lake city (see Government of Edric's kingdom).
