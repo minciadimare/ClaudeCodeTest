@@ -10,21 +10,21 @@
 - **Name:** Wren
 - **Role:** successor of Revered Vesna in the Faith; escaped the burning of the temple as a child (about 8) with Vesna; not Lucan's daughter; possibly Edric's main love interest; possibly the Faith's negotiator in Act 1; investigates Isolde's iron smuggling and first meets Edric as an enemy
 - **Age:** 18
-- **Gender** (M / F / TM / TF): 
-- **Passing** (Y / N; only for TM / TF): 
-- **Height** (cm): 
-- **Weight** (kg): 
-- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): 
-- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): 
-- **Facial features** (sharp / soft / balanced / your choice): 
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): 
-- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): 
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): 
-- **Custom physical details:** 
-- **Custom face details:** 
-- **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
+- **Gender** (M / F / TM / TF): F
+- **Passing** (Y / N; only for TM / TF): n/a
+- **Height** (cm): 170
+- **Weight** (kg): 58
+- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): irish
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): fair
+- **Facial features** (sharp / soft / balanced / your choice): very sharp
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): green
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): almond
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): red (copper)
+- **Custom physical details:** a flame-shaped brand (a burn mark) on her upper chest, at the cleavage
+- **Custom face details:** freckles
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): over the top, including an iron smoking pipe with gold accents
+- **Outfit** (your choice, or describe it in detail): one-piece black bodysuit with crimson and gold accents, form-fitting, very deep neckline that shows her brand, long sleeves; black boots (author); your choice → the boots knee-high with brass buckles; an iron-and-gold mechanical gauntlet on her right forearm and hand with a small pressure gauge and pistons; clockwork goggles with stacked interchangeable brass lenses pushed up on her head; a leather utility harness with brass gauges and a row of small glass vials of amber liquid; the iron pipe with gold accents held in her left hand, smoking
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
 
@@ -34,14 +34,9 @@
 
 ### Female
 
-- **Build** (slim / athletic / voluptuous / curvy / muscular / average / your choice): 
-- **Breast size** (flat / small / medium / large / XL / your choice): 
-- **Butt size** (small / skinny / athletic / medium / large / XL / your choice): 
-- **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): 
+- **Build** (slim / athletic / voluptuous / curvy / muscular / average / your choice): athletic
+- **Breast size** (flat / small / medium / large / XL / your choice): medium
+- **Butt size** (small / skinny / athletic / medium / large / XL / your choice): large
+- **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): very long braid
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
-
-### Male
-
-- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): 
-- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): 
