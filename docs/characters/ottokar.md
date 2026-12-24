@@ -18,7 +18,7 @@
 - **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): english
 - **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): pale
 - **Facial features** (sharp / soft / balanced / your choice): very sharp
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): white
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): white → pale, milky, cataract-clouded (author)
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): narrow
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): white (old-age white, not a stylised design choice)
 - **Custom physical details:** eerily long limbs
