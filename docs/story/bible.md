@@ -116,6 +116,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **A young maid, Nell, 18.**
 
 ### The sun priestess: Seraphine
+- **21**.
 - A priestess of the sun god whom the protagonist meets early on.
 - Depending on choices (undefined), she can become an **ally and party member**, and help him
   secure his claim to the barony.
@@ -583,7 +584,6 @@ marked *(proposal)* are not yet accepted.
 - How many villages Merrivane has.
 - Did the aunt kill the count?
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
-- Seraphine's age (18 or older).
 - Which choices win over the sun priestess? What is the church's role and power?
 - Where Edric and Wren meet (options under Wren).
 - Edric's own religion, if any.
