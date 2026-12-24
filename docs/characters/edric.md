@@ -20,8 +20,8 @@
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): blue-grey
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): round
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): hazel
-- **Custom physical details:** 
-- **Custom face details:** 
+- **Custom physical details:** your choice → calloused hands, with small old burn scars on the backs of the hands and the fingertips from metalwork
+- **Custom face details:** your choice → clean-shaven; faint shadows under the eyes (grief, little sleep); a guarded, serious expression
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): high
 - **Outfit** (your choice, or describe it in detail): your choice → charcoal-grey wool frock coat with brass buttons over a dark waistcoat and white shirt, loosened black cravat; black mourning band on the left sleeve (his father has just died); leather harness and tool belt with small gunsmith tools; brass-and-leather bracer with exposed gears on the right forearm; brass-rimmed magnifying goggles pushed up on his forehead; fingerless leather gloves; a revolver of his own design, with visible brass mechanisms, holstered at the hip; dark trousers and tall black boots
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
