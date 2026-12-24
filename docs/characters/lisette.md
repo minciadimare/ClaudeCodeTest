@@ -23,7 +23,7 @@
 - **Custom physical details:** your choice → graceful, alert, light-footed posture
 - **Custom face details:** your choice → faint freckles across the nose; a watchful, defiant expression
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): moderate
-- **Outfit** (your choice, or describe it in detail): burgundy fitted dress with a deep cleavage, long sleeves, the skirt split at the front over fitted dark shorts (author); kept from Claude's choice: black mourning ribbon pinned at the neckline; brown leather corset belt with brass buckles and small pouches, one holding a slim brass lock-pick case; brass pocket watch on a chain; black lace gloves; lace-up black ankle boots
+- **Outfit** (your choice, or describe it in detail): sleeveless burgundy fitted dress with a deep cleavage, the skirt split at the front over fitted dark shorts with long black lace gloves reaching above the elbow (author); kept from Claude's choice: black mourning ribbon pinned at the neckline; brown leather corset belt with brass buckles and small pouches, one holding a slim brass lock-pick case; brass pocket watch on a chain; lace-up black ankle boots
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
