@@ -13,7 +13,7 @@
 - **Gender** (M / F / TM / TF): F
 - **Passing** (Y / N; only for TM / TF): n/a
 - **Height** (cm): 167
-- **Weight** (kg): 59
+- **Weight** (kg): 53
 - **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): (to discuss)
 - **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): (to discuss with ethnicity)
 - **Facial features** (sharp / soft / balanced / your choice): soft
