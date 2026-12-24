@@ -154,8 +154,8 @@ In fact they fall into four groups:
     forces can easily exploit it.
   - The mine lies **on the border with Varn**, in a **small mountain range** that separates
     Merrivane from the county.
-  - **Smuggling route:** by **river**. A river runs from Merrivane through Varn towards the lake
-    country of Ulmstead, and the mineral travels on it by barge.
+  - **Smuggling route:** by **river**. Merrivane must lie **near a river that can carry the metal by
+    barge to Varn or to Ulmstead's march**.
   - **The mine is secret at the start.** Only the people involved in the smuggling know it exists.
     Discovering it is part of the Act 1 investigation.
   - A **railway** is being built. Whoever gets it routed through their land becomes immensely
@@ -264,7 +264,7 @@ culture and daily life, and finally Merrivane in detail (the Act 1 maps).
   downhill into the sea or a lake. **Lakes are closed basins:** rivers flow in, none flows out, and no
   lake connects to another. Lakes: **one large lake in the snowy north**; in the lake country
   south of it, **one huge and three large**; up to **ten minor lakes** elsewhere (none in the
-  deserts), two of them near-large. Merrivane's river crosses Varn and ends in the border lake. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
+  deserts), two of them near-large. Generator: `tools/veyland_draft.py`; check renders with `tools/atlas_render.js`.
   The far north, from the glaciers to the north coast, is all ice, and so are the northern isles
   (`tools/veyland_ice.py`, physical draft 8). The capital's bay is carved on the west coast and the
   southern coastal range now starts further south, opening the valley behind the port
@@ -418,6 +418,8 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     **C162** and **C163** (S3): any of these could be Varn.
   - **Ulmstead** (Konrad Ulmstead's march and its town) is off the maps as well and will be
     repositioned later, with Merrivane in mind; it is no longer tied to E1.
+  - **River requirement:** wherever Merrivane goes, it must be near a river that can carry the metal
+    to Varn or to Ulmstead's march.
 
 **Counties and baronies per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other
 **188** hold of great lords. Of the 686 barons, 71 are court barons; the other **615** hold of great lords.
@@ -492,8 +494,7 @@ Other kingdoms on the continent have their own nobility, probably with different
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
   Merrivane; Ulmstead lies beyond Varn. (Ulmstead is being repositioned: see the fief layout.)
 - **Ulmstead March** borders **another nation** (the eastern neighbour). The border region is full
-  of **rivers and many lakes, big and small**. The border lake, where Merrivane's river ends, lies
-  just across the border, in the eastern neighbour; the Holy City sits on its south shore.
+  of **rivers and many lakes, big and small**.
 - **The Faith of the Way's main temple** is in the **second-largest city of the kingdom**, the
   industrial lake city (see Government of Edric's kingdom).
 
