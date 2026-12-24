@@ -23,7 +23,7 @@
 - **Custom physical details:** appears weakened from illness
 - **Custom face details:** very few small wrinkles around her eyes
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): over the top
-- **Outfit** (your choice, or describe it in detail): your choice → black widow's mourning dressing gown of silk and lace, high lace collar, a heavy black shawl over the shoulders; a brass-and-leather exoskeletal frame strapped along both legs and up the spine that holds her upright; on a chest harness, a brass-and-glass tonic apparatus with dials and a pale liquid in a glass reservoir, a thin tube running to a brass cuff on her left wrist; a black cameo brooch set in brass gears; black slippers
+- **Outfit** (your choice, or describe it in detail): your choice → black widow's mourning gown of silk and lace, floor-length, high lace collar, a heavy black shawl over the shoulders; a brass-and-leather exoskeletal frame strapped along both legs and up the spine that holds her upright; author's changes: her legs are bare and the leg braces show through slits in the skirt; a brass-and-glass tonic tank with dials and a pale liquid is strapped to her hip, with two tubes running from it into her chest; a black cameo brooch set in brass gears; black slippers
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
