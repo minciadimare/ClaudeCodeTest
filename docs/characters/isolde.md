@@ -18,13 +18,13 @@
 - **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): english
 - **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): fair
 - **Facial features** (sharp / soft / balanced / your choice): soft
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): ice blue
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): grey
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): round
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): brown
 - **Custom physical details:** 
 - **Custom face details:** small mole right below the left eye
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): low
-- **Outfit** (your choice, or describe it in detail): your choice → dowager's half-mourning: fitted gown of deep violet and black silk with jet-bead embroidery, square neckline, long sleeves, a tall stand-up lace collar at the back of the neck; a brass chatelaine at the waist hung with the mansion's keys (the household she has taken over); a gold-and-jet signet ring of House Varn; a small brass-framed lorgnette on a chain; black gloves held in one hand
+- **Outfit** (your choice, or describe it in detail): your choice → dowager's half-mourning: fitted gown of deep violet and black silk with jet-bead embroidery, low neckline with a low collar (author), long sleeves; a brass and amethyst necklace (author); a brass chatelaine at the waist hung with the mansion's keys (the household she has taken over); a gold-and-jet signet ring of House Varn; a small brass-framed lorgnette on a chain; black gloves held in one hand
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
@@ -35,9 +35,9 @@
 
 ### Female
 
-- **Build** (slim / athletic / voluptuous / curvy / muscular / average / your choice): 
+- **Build** (slim / athletic / voluptuous / curvy / muscular / average / your choice): voluptuous
 - **Breast size** (flat / small / medium / large / XL / your choice): XL
 - **Butt size** (small / skinny / athletic / medium / large / XL / your choice): medium
-- **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): 
+- **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): low ponytail
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
