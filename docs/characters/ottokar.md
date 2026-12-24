@@ -35,5 +35,5 @@
 
 ### Male
 
-- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): slick short side part (author will send a reference picture of the exact haircut)
+- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): slick short side part, a classic banker's cut (from the author's two reference pictures): short scissor-tapered sides and back, no skin fade; longer top, about 5–7 cm, combed over and slightly back with a little lift at the front; a clean, defined side part on his right; neat with a medium-shine pomade; tidy tapered neckline. Thinner with age
 - **Build** (slim / athletic / muscular / dad bod / chubby / your choice): slim
