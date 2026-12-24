@@ -35,7 +35,7 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 
 Ages were raised: the protagonist is now 19, and other characters' ages rise by the same amount
 (about 4 to 5 years). Ages below follow that rule.
-**No character is under 18** (author's rule): characters who were younger were raised to 18.
+**No character is under 18 except Albrecht**, who stays a child (author's rule): the others who were younger were raised to 18.
 
 ### Protagonist: Edric Merrivane
 - **19**, heir to the barony. One fixed protagonist.
@@ -78,7 +78,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - The **father's sister**. As a girl, her family "sold" her in marriage to a much
   older count. She resents her family for using and abusing her.
 - She is now the **widow** of **Count Ottokar Varn**. Whether she killed him is still undecided.
-- Her **son, Albrecht Varn**, is **18**, still under the age of majority (21). He is already **count** (of Varn), and he is next in line
+- Her **son, Albrecht Varn**, is a child. He is already **count** (of Varn), and he is next in line
   for the barony after the protagonist.
 - **Albrecht's legitimacy is doubted.** Count Ottokar never had a child, neither with his first
   wife nor with Isolde in their first 10 years of marriage.
