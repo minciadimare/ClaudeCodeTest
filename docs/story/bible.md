@@ -35,6 +35,7 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
 
 Ages were raised: the protagonist is now 19, and other characters' ages rise by the same amount
 (about 4 to 5 years). Ages below follow that rule.
+**No character is under 18** (author's rule): characters who were younger were raised to 18.
 
 ### Protagonist: Edric Merrivane
 - **19**, heir to the barony. One fixed protagonist.
@@ -53,7 +54,8 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   stands. She has 2 years (21 - 19) to secure control.
 
 ### Sister: Lisette Merrivane
-- About **17** (was 12 to 13 before the age change). The protagonist must protect her.
+- **18** (was 12 to 13, then about 17, before the age changes). Still under the age of majority (21).
+  The protagonist must protect her.
 - Becomes a **party member**, but not at the start.
 - The aunt plans to marry her off, as the aunt herself was married off, to **Margrave Konrad
   Ulmstead**, a much older nobleman who is also **Albrecht's real father** (tentative).
@@ -76,7 +78,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - The **father's sister**. As a girl, her family "sold" her in marriage to a much
   older count. She resents her family for using and abusing her.
 - She is now the **widow** of **Count Ottokar Varn**. Whether she killed him is still undecided.
-- Her **son, Albrecht Varn**, is a child. He is already **count** (of Varn), and he is next in line
+- Her **son, Albrecht Varn**, is **18**, still under the age of majority (21). He is already **count** (of Varn), and he is next in line
   for the barony after the protagonist.
 - **Albrecht's legitimacy is doubted.** Count Ottokar never had a child, neither with his first
   wife nor with Isolde in their first 10 years of marriage.
@@ -112,7 +114,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **The butler, Ambrose Greaves.**
 - **The master-at-arms** of the mansion, **Tobias Hale**.
 - **The mother**, though she is kept out of danger.
-- **A young maid, Nell.** Her age is undecided.
+- **A young maid, Nell, 18.**
 
 ### The sun priestess: Seraphine
 - A priestess of the sun god whom the protagonist meets early on.
@@ -211,7 +213,7 @@ prayer recites it and the faithful recite it back.
   sect's main temple. They burnt it, and every cultist they could find.
 - 2 apprentices were away on missions and survived.
 - 5 apprentices were present. The Father and 4 of them burnt, with **hundreds of cultists**.
-- The Father managed to send away **one apprentice** (a woman), together with **a small child**.
+- The Father managed to send away **one apprentice** (a woman), together with **a child** (about 8).
   The two watched the temple burn and heard the pavers screaming.
 
 **After the burning:**
@@ -223,7 +225,7 @@ prayer recites it and the faithful recite it back.
   only collective title; individually each may be called "Revered" plus their name (Revered
   Vesna). Only Lucan held the title "the Father".
 - Each of the three trains a successor. Vesna's successor is the **child she escaped with, Wren**
-  (probably a girl). **Wren is not Lucan's daughter.** "The Father" is only Lucan's title in the
+  (probably a girl), now **18**. **Wren is not Lucan's daughter.** "The Father" is only Lucan's title in the
   faith.
 - Wren will have a significant role, possibly as the protagonist's **main love interest**. Her
   connection to Edric is still to be found. **Possible:** she is the Faith's negotiator in the
@@ -582,7 +584,7 @@ marked *(proposal)* are not yet accepted.
 - How many villages Merrivane has.
 - Did the aunt kill the count?
 - Edric's reason for executing Isolde and Albrecht: rage, or the crown's orders.
-- Ages of Nell, Wren, Albrecht and Seraphine under the new ages.
+- Seraphine's age (18 or older).
 - Which choices win over the sun priestess? What is the church's role and power?
 - Where Edric and Wren meet (options under Wren).
 - Edric's own religion, if any.
