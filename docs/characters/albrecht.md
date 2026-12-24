@@ -40,5 +40,19 @@
 
 ## Generated images
 
+**Current image (kept for now, not final):** `images/albrecht-v1.png`
+
+
 - `images/albrecht-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job bdc0328b-ac97-47d0-99e8-6edcf418548d). Prompt:
   > Full-length character concept art of an 11-year-old English boy, front view, standing, whole figure from head to shoes in frame, including his feet, zoomed out. 145 cm tall, chubby build, round soft face, fair skin, downturned purple eyes, a wide grin, black hair with a side part. Outfit: white shirt with brass buttons, suspenders, dark brown corduroy shorts, small violet bow tie, knee-high grey socks, polished black buckled shoes, a gold-and-jet signet ring worn on a chain around his neck, holding a small brass clockwork toy soldier in one hand. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fixes for a future re-run
+
+Saved at the author's request; not yet applied.
+
+1. **Looks younger than 11** (about 7–8). Add: "looks 11 years old, older proportions, longer limbs".
+2. **Not heavy enough for 50 kg.** Replace "chubby build" with: "heavyset, clearly overweight boy".
+3. **Shirt came out light grey.** Use: "pure white shirt".
+4. **Open-mouthed laugh; downturned eyes lost.** Use: "closed-mouth grin, downturned purple eyes clearly visible". Decide first whether he should read as innocent or as smug and spoiled: it changes how his execution lands.
+5. **Pendant instead of a signet ring.** Use: "a large gold signet ring with a black jet stone hanging on a chain around his neck".
+6. **Static figurine.** Use: "a brass clockwork toy soldier with a wind-up key on its back".
