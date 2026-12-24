@@ -123,10 +123,12 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **Backstory (author):** she was **sold as a slave from another country**. As a child she was put
   up at an auction in the barony; **Edric and Lisette saw her and begged their father** to buy her,
   and Baron Rowan did. She was taken on as a **trainee maid** and always treated well by the family,
-  so she **cares deeply for all of them**.
-- Still open: her country of origin (sets her ethnicity and look); how a maid became the local
-  priestess with medical training; whether and when she was freed; whether slavery is legal in the
-  kingdom.
+  so she **cares deeply for all of them**. The family **let her study**, with the excuse that the
+  children needed company during their lessons.
+- Still open: her country of origin (sets her ethnicity and look); how she went from maid to the
+  local priestess with medical training (her lessons with the children are a start); whether and
+  when she was freed; whether slavery is legal in the kingdom.
+- **Hook for a later game:** see "Hooks for a later game".
 
 ## The vassals
 
@@ -634,6 +636,14 @@ marked *(proposal)* are not yet accepted.
 ## Next phases
 
 After the story: maps, character design, and world design in general.
+
+## Hooks for a later game
+
+Not explored in this game. Recorded so that nothing here contradicts them.
+
+- **Seraphine's true origin (author).** She is a **noble child**, kidnapped by her family's
+  political opponents. The criminals hired for the job sold her into slavery abroad, which is how
+  she reached the auction in the barony.
 
 ## Rejected
 
