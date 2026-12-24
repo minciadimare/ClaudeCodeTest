@@ -12,19 +12,19 @@
 - **Age:** 19
 - **Gender** (M / F / TM / TF): M
 - **Passing** (Y / N; only for TM / TF): n/a
-- **Height** (cm): 
-- **Weight** (kg): 
-- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): 
-- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): 
-- **Facial features** (sharp / soft / balanced / your choice): 
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): 
-- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): 
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): 
+- **Height** (cm): 182
+- **Weight** (kg): 75
+- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): english
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): fair
+- **Facial features** (sharp / soft / balanced / your choice): sharp
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): blue-grey
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): round
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): hazel
 - **Custom physical details:** 
 - **Custom face details:** 
-- **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): high
+- **Outfit** (your choice, or describe it in detail): your choice → charcoal-grey wool frock coat with brass buttons over a dark waistcoat and white shirt, loosened black cravat; black mourning band on the left sleeve (his father has just died); leather harness and tool belt with small gunsmith tools; brass-and-leather bracer with exposed gears on the right forearm; brass-rimmed magnifying goggles pushed up on his forehead; fingerless leather gloves; a revolver of his own design, with visible brass mechanisms, holstered at the hip; dark trousers and tall black boots
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
 
