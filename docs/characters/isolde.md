@@ -44,5 +44,16 @@
 
 ## Generated images
 
+**Current image (kept for now, not final):** `images/isolde-v1.png`
+
+
 - `images/isolde-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job bd28f5c0-858d-4d61-b0f7-a57ae92bb831). Prompt:
   > Full-body character concept art of a 38-year-old English noblewoman, front view, standing, whole figure from head to feet in frame. 160 cm tall, voluptuous build, very large bust, medium hips, fair skin, soft facial features, round grey eyes, a small mole just below her left eye, cold composed expression with a faint knowing smile, brown hair in a low ponytail. Low steampunk outfit: dowager's half-mourning, fitted gown of deep violet and black silk with jet-bead embroidery, low neckline with a low collar, long sleeves, a brass and amethyst necklace, a brass chatelaine at the waist hung with a ring of heavy keys, a gold-and-jet signet ring, a small brass-framed lorgnette on a chain, black gloves held in one hand. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fixes for a future re-run
+
+Saved at the author's request; not yet applied.
+
+1. **Not full body** (cut off mid-skirt, no feet). Add: "full-length figure including her feet, zoomed out, small figure in frame".
+2. **Expression too warm for a villain.** Replace "cold composed expression with a faint knowing smile" with: "cold, calculating gaze, thin closed-lip smile that doesn't reach the eyes".
+3. **Looks younger than 38.** Add: "mature woman, 38, faint fine lines around the eyes".
