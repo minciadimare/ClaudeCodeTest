@@ -24,7 +24,7 @@
 - **Custom face details:** 
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
 - **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour / your choice, or describe it in detail): 
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
 
 ## Body-specific section
 
