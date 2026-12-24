@@ -437,8 +437,9 @@ with every county and barony tagged in the larger `work/fiefs/baronies-tags.jpg`
 `work/fiefs/baronies.py`).
 
 **Where the baronies lie (author's rule):** any slice of a great lord's own land that the counties cut
-off from the rest of the fief is filled **entirely** with baronies. The other baronies are **spread out**
-over the lord's main land, away from the seat.
+off from the rest of the fief is filled **entirely** with baronies. The other baronies lie in **loose clusters
+of two to four** spread over the lord's main land, away from the seat: most inner baronies border at
+least one other barony.
 
 **Active borders (author's rule):** a margrave or Duke E may put **one county** on the active border
 (**two** for the larger ones: S2, S3, E1 and Duke E), but **never a barony**. Margraves and Duke E must

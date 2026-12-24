@@ -47,6 +47,7 @@ Renamed by the author: E4 → **E1**, Q24 → **M17**, Q25 → **M18** (older fi
   fief, km², pixels on the active border; `names` the great lord; `kinds` slice/main.
 - `baronies.py` — run after `counties.py`. Slices of a lord's own land cut off from the rest by its
   counties are filled entirely with baronies (one per ~400 km²); the rest of each lord's quota is taken
-  from barony-sized cells of the lord's main land, spread out (greedy farthest-point picks with jitter), kept 15 px (30 km) from the seat
+  from barony-sized cells of the lord's main land, in loose clusters of 1–4 (mostly 2–4; cluster starts
+  spread by farthest-point picks with jitter, then grown into neighbouring cells), kept 15 px (30 km) from the seat
   and, for border lords, 10 px (20 km) clear of the active border.
 

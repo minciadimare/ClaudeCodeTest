@@ -1,6 +1,6 @@
 # Baronies under each great lord (run after counties.py).
 # 1. slices of the lord's land cut off from the rest by counties are filled entirely with baronies;
-# 2. the rest are spread over the lord's main land;
+# 2. the rest lie in loose clusters of 2-4 spread over the lord's main land;
 # 3. never on an active border (margraves and Duke E keep a clear band along it), never at the seat.
 import io, contextlib, json, os
 src = open('counties.py').read(); src = src[:src.index("CTY = np.zeros((H, W), np.int16); info = []")]
@@ -35,18 +35,35 @@ for n in F:
         if bs.any(): zone &= ndi.distance_transform_edt(~fbc) >= 10           # 20 km clear of the active border
         nc = max(R + 1, round(Dl(zone) / BS))
         cells, sd = tile(zone, nc, rg, cst, lk)
-        # spread them over the lord's main land: greedy farthest-point picks among the cells (from the seat and
-        # from the baronies already picked), with some jitter so the spacing is not too regular
-        cen_, ok_ = [], []
+        # loose clusters of 2-4 (a few single), spread over the lord's main land: each cluster starts at the cell
+        # farthest from the seat and from the clusters already placed (with jitter), then grows into neighbouring cells
+        cen_, ok_ = {}, []
         for j in range(1, nc + 1):
             c = cells == j
             if Dl(c) < 0.5 * BS: continue
-            yy_, xx_ = np.nonzero(c); cen_.append((xx_.mean(), yy_.mean())); ok_.append(j)
-        cen_ = np.array(cen_); dmin = np.hypot(cen_[:, 0] - sx, cen_[:, 1] - sy)
-        for _ in range(min(R, len(ok_))):
-            i_ = int(np.argmax(dmin * rg.uniform(0.6, 1.0, len(dmin))))
-            nlab += 1; lab[cells == ok_[i_]] = nlab; kinds.append('main')
-            dmin = np.minimum(dmin, np.hypot(cen_[:, 0] - cen_[i_, 0], cen_[:, 1] - cen_[i_, 1])); dmin[i_] = -1
+            yy_, xx_ = np.nonzero(c); cen_[j] = (xx_.mean(), yy_.mean()); ok_.append(j)
+        adj = {j: set() for j in ok_}
+        for A_, B_ in ((cells[:, 1:], cells[:, :-1]), (cells[1:, :], cells[:-1, :])):
+            mm = (A_ != B_) & (A_ > 0) & (B_ > 0)
+            for p_, q_ in set(zip(A_[mm].tolist(), B_[mm].tolist())):
+                if p_ in adj and q_ in adj: adj[p_].add(q_); adj[q_].add(p_)
+        sizes_c = []
+        while sum(sizes_c) < R: sizes_c.append(int(rg.choice([1, 2, 3, 4], p=[.12, .30, .33, .25])))
+        sizes_c[-1] -= sum(sizes_c) - R
+        free = set(ok_); P_ = np.array([cen_[j] for j in ok_]); dmin = np.hypot(P_[:, 0] - sx, P_[:, 1] - sy)
+        idx = {j: i for i, j in enumerate(ok_)}; carry = 0
+        for want in sizes_c:
+            want += carry; carry = 0
+            if not free: break
+            sc_ = np.where([j in free for j in ok_], dmin * rg.uniform(0.6, 1.0, len(ok_)), -1)
+            j0 = ok_[int(np.argmax(sc_))]; cl = [j0]; free.discard(j0)
+            while len(cl) < want:
+                nb_ = [q for c_ in cl for q in adj[c_] if q in free]
+                if not nb_: carry = want - len(cl); break
+                q = nb_[int(rg.integers(len(nb_)))]; cl.append(q); free.discard(q)
+            for j in cl:
+                nlab += 1; lab[cells == j] = nlab; kinds.append('main')
+                dmin = np.minimum(dmin, np.hypot(P_[:, 0] - cen_[j][0], P_[:, 1] - cen_[j][1]))
     full = np.zeros((H, W), np.int16); full[y0:y1, x0:x1] = lab
     for j in range(1, nlab + 1):
         bid += 1; m = full == j; BAR[m] = bid
@@ -62,6 +79,11 @@ for o, j in NUM.items(): lut[o] = j
 BAR = lut[BAR]
 a = np.array([b[3] for b in binfo])
 print(f'baronies {len(binfo)}; total {a.sum():,} km2; avg {a.mean():.0f}, min {a.min()} max {a.max()}; in slices {sum(1 for b in binfo if b[4] == "slice")}')
+tb = 0; mainb = [b for b in binfo if b[4] == 'main']
+for b in mainb:
+    m = BAR == b[0]; ring = ndi.binary_dilation(m) & ~m
+    tb += bool((BAR[ring] > 0).any())
+print(f'main-land baronies touching another barony: {tb} of {len(mainb)} ({tb / len(mainb):.0%})')
 np.savez_compressed('baronies.npz', BAR=BAR, info=np.array([(b[0], b[2], b[3], b[5]) for b in binfo]), names=np.array([b[1] for b in binfo]), kinds=np.array([b[4] for b in binfo]))
 # ---- render: counties pale, baronies a middle tint; a 2x copy carries the tags
 from PIL import Image, ImageDraw, ImageFont
