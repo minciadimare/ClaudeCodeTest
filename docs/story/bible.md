@@ -129,6 +129,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 ### The sun priestess: Seraphine
 - **21**.
 - A priestess of the sun god. The player interacts with her early in the game.
+- She comes from the **north of the kingdom** (Nordic look; author).
 - She is an **ally**. Whether she becomes a **party member** may depend on choices (undefined).
   Edric, who trusts no one, distrusts her too at first. She helps him secure his claim to the
   barony.
