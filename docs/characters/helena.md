@@ -40,3 +40,8 @@
 - **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): braided
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
+
+## Generated images
+
+- `images/helena-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job cfce97ef-ad3b-474c-9453-b51eaf180a84). Prompt:
+  > Full-body character concept art of a 44-year-old English noblewoman, front view, standing, whole figure from head to feet in frame. 158 cm tall, very thin and frail, skinny build, small bust, medium hips, pale skin, sharp facial features, almond-shaped ice-blue eyes, a few small fine wrinkles around the eyes, visibly weakened by illness, hollow cheeks, tired but steady gaze. Hazel hair with a couple of silver strands, worn in a braid. Over-the-top steampunk outfit: black widow's mourning dressing gown of silk and lace with a high lace collar, heavy black shawl over the shoulders, a brass-and-leather exoskeleton frame strapped along both legs and up the spine holding her upright, a brass-and-glass tonic apparatus with dials and a pale liquid in a glass reservoir worn on a chest harness, a thin tube running from it to a brass cuff on her left wrist, black cameo brooch set in brass gears, black slippers. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
