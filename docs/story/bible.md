@@ -118,8 +118,9 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 ### The sun priestess: Seraphine
 - **21**.
 - A priestess of the sun god; the player interacts with her early in the game.
-- She is an **ally**. Whether she becomes a **party member** depends on choices (undefined). Edric,
-  who trusts no one, distrusts her too at first.
+- She is an **ally**. Whether she becomes a **party member** may depend on choices (undefined). Edric,
+  who trusts no one, distrusts her too at first. The choice-based alliance system is only an idea and
+  may be dropped in production.
 - She helps him secure his claim to the barony.
 - **Backstory (author):** she was **sold as a slave from another country**. As a child she was put
   up at an auction in the barony; **Edric and Lisette saw her and begged their father** to buy her,
