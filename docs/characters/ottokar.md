@@ -40,5 +40,14 @@
 
 ## Generated images
 
+**Current image (kept for now):** `images/ottokar-v1.png`
+
+
 - `images/ottokar-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job e1de411d-d682-4c79-aeba-e080818bd42d). Prompt:
   > Full-length character concept art of a 70-year-old English nobleman, front view, standing with arms hanging straight at his sides, whole figure from head to shoes in frame, including his feet, zoomed out. 190 cm tall, slim and gaunt, unusually long arms and legs, with arms hanging straight his fingertips reach almost to his knees, long thin bony fingers, narrow shoulders, long neck, pale greyish skin, very sharp angular facial features, deep strong wrinkles, narrow eyes that are pale, milky and clouded by cataracts. Natural old-age white hair, thinning, in a classic banker's cut: short scissor-tapered sides and back, longer top combed over and slightly back with a little lift at the front, clean defined side part, neat with a medium shine. Outfit: three-piece suit with wide black trousers, a long black suit jacket and a deep purple waistcoat just peeking out, white pique shirt, black silk cravat with a jet pin, calf-length black overcoat, gold-and-jet signet ring, black walking cane with a silver head, polished black shoes. No steampunk elements. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fix for a future re-run
+
+Saved at the author's request; not yet applied. The author accepted the other differences (merged coat, hair, limb length, skin tone).
+
+1. **The cane stands by itself; his hands are empty.** Add: "his right hand resting on the silver head of the cane".
