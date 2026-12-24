@@ -19,7 +19,9 @@ Status: phase 1 (concept and story), in progress. Names are temporary and may ch
   dropped).
 - **Influences:** Final Fantasy, and Arcane (Netflix) for the visual style.
 - **Choices:** the party's make-up varies with the player's choices. Relationships, romantic or
-  not, are kept open; several possible romances are acceptable.
+  not, are kept open; several possible romances are acceptable. The **choice-based alliance
+  system** (choices deciding which allies join the party) is only an idea and may be dropped in
+  production (author).
 
 ## Technology
 
@@ -119,14 +121,17 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
     her, and Baron Rowan did. She was taken on as a **trainee maid** and always treated well by the
     family, so she **cares deeply for all of them**. The family **let her study**, with the excuse
     that the children needed company during their lessons.
-  - Still open: her country of origin (sets her ethnicity and look); whether and when she was freed.
+  - **From the trading federation** (author); her look is Italian. She has **not been freed** yet.
+  - The player interacts with her early in the game. She is an **ally**; whether she becomes a
+    **party member** may depend on choices. Edric, who trusts no one, distrusts her too at first.
   - **Hook for a later game:** see "Hooks for a later game".
 
 ### The sun priestess: Seraphine
 - **21**.
-- A priestess of the sun god whom the protagonist meets early on.
-- Depending on choices (undefined), she can become an **ally and party member**, and help him
-  secure his claim to the barony.
+- A priestess of the sun god. The player interacts with her early in the game.
+- She is an **ally**. Whether she becomes a **party member** may depend on choices (undefined).
+  Edric, who trusts no one, distrusts her too at first. She helps him secure his claim to the
+  barony.
 
 ## The vassals
 
