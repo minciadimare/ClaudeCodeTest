@@ -52,3 +52,10 @@ Renamed by the author: E4 → **E1**, Q24 → **M17**, Q25 → **M18** (older fi
   and, for border lords, 10 px (20 km) clear of the active border.
 - Barony numbers are fixed by `barony_numbers.json` (great lord | number within the fief → B number), so a
   redraw keeps B1–B615 where they are.
+
+## Atlas map (final)
+- `build_fief_map.py` — builds the Atlas Desk map "Edric's kingdom – fiefs" (id `mmy0wd3ryo6up`): the kingdom
+  region map's land, paint and objects (link ids stripped) plus one filled shape per great fief, crown land,
+  crown county, palatinate, county and barony, their tags and a Legend note. Run from the scratch folder that
+  holds `counties.py`, `counties.npz`, `baronies.npz` and `fiefs2.npz`; it writes `fief-vec.json` and `fief-link.json`.
+  Render: `docs/maps/edric-kingdom-fiefs.jpg`.

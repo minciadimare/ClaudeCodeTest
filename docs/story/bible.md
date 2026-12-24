@@ -298,7 +298,10 @@ with Atlas Desk's Region tool ("State lines" around the kingdom plus the western
 ×2.6, the tool's maximum: one grid square = 38.5 km (1 px ≈ 0.77 km). Render
 `docs/maps/edric-kingdom.jpg`; harness `tools/atlas_region.js`.
 The kingdom's internal division (crown lands, duchies, marches, marquisates) is sketched in
-`work/fiefs/fiefs-layout2.jpg` (built by `work/fiefs/fiefs2.py`); it is not yet drawn on the Atlas map.
+`work/fiefs/fiefs-layout2.jpg` (built by `work/fiefs/fiefs2.py`). The finished layout, with counties and
+baronies, is the Atlas map **"Edric's kingdom – fiefs"** (map id `mmy0wd3ryo6up`), a region of
+"Edric's kingdom" at ×1 (same size and coordinates). Render `docs/maps/edric-kingdom-fiefs.jpg`;
+builder `work/fiefs/build_fief_map.py`. Its objects carry no link ids, so editing it does not change the kingdom map.
 
 ### Government of Edric's kingdom
 - **Size and people:** about **2.33 million km²** in all (2.26 million of land; measured on the
@@ -372,7 +375,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
   M4 53.8%, M5 47.8%, M6 31.2%, M7 57.2%, M8 58.6%, M9 55.4%, M10 41.5%, M11 61.8%, M12 61.1%,
   M13 54.3%, M14 61.2%, M15 45.6%, M16 43.8%.
 
-**The fief layout** (fixed; working labels from the sketch; shares are of the kingdom's dry land, about
+**The fief layout** (**final**, with its counties and baronies, 2026-12-24; working labels from the sketch; shares are of the kingdom's dry land, about
 2.2 million km²). Every part of the kingdom belongs to one of these; no land is unassigned.
 
 - **Crown lands, 13.2% in all:**
@@ -454,7 +457,7 @@ least one other barony.
 (**two** for the larger ones: S2, S3, E1 and Duke E), but **never a barony**. Margraves and Duke E must
 still hold **most of their active border** themselves.
 
-**Map legend (fief sketches** `work/fiefs/fiefs-layout2.jpg`, `counties-layout.jpg`, `baronies-layout.jpg` **and** `baronies-tags.jpg`**):**
+**Map legend (Atlas map "Edric's kingdom – fiefs"; also the sketches** `work/fiefs/fiefs-layout2.jpg`, `counties-layout.jpg`, `baronies-layout.jpg` **and** `baronies-tags.jpg`**):**
 The base is the Atlas region map of the kingdom; neighbouring states are faded.
 
 | On the map | Stands for | Colour |
