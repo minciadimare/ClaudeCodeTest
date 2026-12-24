@@ -34,5 +34,5 @@
 
 ### Male
 
-- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): 
-- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): 
+- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): middle part
+- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): athletic 
