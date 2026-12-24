@@ -39,5 +39,8 @@
 
 ## Generated images
 
+**Approved image:** `images/edric-v1.png`
+
+
 - `images/edric-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units (Krea job cb7c6544-aee0-4221-b504-b3c6be7f3469). Prompt:
   > Full-body character concept art of a 19-year-old English young man, front view, standing straight, whole figure from head to boots in frame. 182 cm tall, athletic build, fair skin, sharp facial features, round blue-grey eyes, medium-length hazel hair with a middle part, clean-shaven, faint shadows under the eyes, guarded serious expression. Calloused hands with small old burn scars on the backs and fingertips. High steampunk outfit: charcoal-grey wool frock coat with brass buttons over a dark waistcoat and white shirt, loosened black cravat, black mourning band on the left sleeve, leather harness and tool belt with small gunsmith tools, brass-and-leather bracer with exposed gears on the right forearm, brass-rimmed magnifying goggles pushed up on his forehead, fingerless leather gloves, ornate revolver with visible brass mechanisms holstered at the hip, dark trousers, tall black boots. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
