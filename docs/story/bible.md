@@ -317,8 +317,9 @@ The kingdom's internal division (crown lands, duchies, marches, marquisates) is 
 - **Capital:** a royal **port on the northern shore of a sheltered bay** on the west coast. Name to be
   decided. (Moved there from the bay's east shore.)
 - **Second-largest city:** an **industrial city on the south-eastern shore of the kingdom's large
-  lake**, about 510 km from Merrivane and 750 km from the capital (straight line). It lies in the
-  marquisate **M16**, and holds the **main temple of the Faith of the Way**.
+  lake**, about 750 km from the capital (straight line). It lies in the marquisate **M16**, and holds the
+  **main temple of the Faith of the Way**. **Its position may change**: Merrivane's candidate sites
+  (B474–B479, see the fief layout) are only 80–125 km from it.
 
 ### Nobility
 
@@ -366,7 +367,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 **marquesses** mean 50%, sd 12. Draws (seed 20261223, `work/fiefs/kept_share_draws.py`):
 - Archduke 61.9%. Dukes: E (east) 76.0%, N (north) 51.8%, C (centre) 61.1%. (E's and N's draws
   were swapped by the author.)
-- Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E1 (Ulmstead) 73.8%, N1 59.4%, N2 60.1%.
+- Margraves: S1 74.7%, S2 63.3%, S3 60.2%, S4 64.8%, E1 73.8%, N1 59.4%, N2 60.1%.
 - Marquesses: M17 (northern island) 41.7%, M18 (western islands) 47.2%; mainland M1 34.1%, M2 68.2%, M3 50.0%,
   M4 53.8%, M5 47.8%, M6 31.2%, M7 57.2%, M8 58.6%, M9 55.4%, M10 41.5%, M11 61.8%, M12 61.1%,
   M13 54.3%, M14 61.2%, M15 45.6%, M16 43.8%.
@@ -395,8 +396,7 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
 - **7 margraviates** on the active borders (about 25%):
   - **S1–S4** along the **southern border** with the inland kingdom, west to east: S1 (1.5%), S2
     (4.9%), S3 (4.8%), S4 (1.4%).
-  - **E1, Ulmstead's march** (5.3%), in the south-east, on the border with the eastern neighbour.
-    **Ulmstead** lies in it.
+  - **E1** (5.3%), in the south-east, on the border with the eastern neighbour.
   - **N1** (3.2%) and **N2** (4.2%) in the **north-east**, on the border with the glacier tribes.
 - **18 marquisates** (about 35% together; average mainland marquisate about 2.1%):
   - Islands: **M17**, the **northern island** (0.9%), and **M18**, the **western islands** (0.9%).
@@ -416,6 +416,8 @@ percentage points): **margraves** mean 65%, sd 8; **dukes and the archduke** mea
     capital. B474–B475 hold of the margrave of **S2**; B476–B479 of the marquess of **M13** (they fill a
     slice of M13 cut off by counties). Between them they border counties **C149** (M13), **C150** (M16),
     **C162** and **C163** (S3): any of these could be Varn.
+  - **Ulmstead** (Konrad Ulmstead's march and its town) is off the maps as well and will be
+    repositioned later, with Merrivane in mind; it is no longer tied to E1.
 
 **Counties and baronies per great fief:** 194 counts: 6 hold directly of the crown (CC1–CC6); the other
 **188** hold of great lords. Of the 686 barons, 71 are court barons; the other **615** hold of great lords.
@@ -488,7 +490,7 @@ The base is the Atlas region map of the kingdom; neighbouring states are faded.
 Other kingdoms on the continent have their own nobility, probably with different titles.
 - **The mineral** is found in a few mines across the continent.
 - **The smuggling chain:** **Merrivane → County of Varn → Ulmstead March.** Varn lies inland of
-  Merrivane; Ulmstead lies beyond Varn.
+  Merrivane; Ulmstead lies beyond Varn. (Ulmstead is being repositioned: see the fief layout.)
 - **Ulmstead March** borders **another nation** (the eastern neighbour). The border region is full
   of **rivers and many lakes, big and small**. Ulmstead's lake, where Merrivane's river ends, lies
   just across the border, in the eastern neighbour; the Holy City sits on its south shore.
