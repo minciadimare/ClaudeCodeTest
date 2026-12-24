@@ -10,22 +10,22 @@
 - **Name:** Count Ottokar Varn (deceased)
 - **Role:** Isolde's late husband, a much older count; married Isolde when she was a girl; no child with his first wife nor with Isolde in their first 10 years; Albrecht is presumed his son but is not; whether Isolde killed him is undecided; appears only in flashbacks or portraits
 - **Family resemblance:** Albrecht is not his son, so to keep that clue Albrecht should not look like him (avoid purple eyes and black hair)
-- **Age:** 
+- **Age:** 70 (drawn around the time of his death, which was recent)
 - **Gender** (M / F / TM / TF): M
 - **Passing** (Y / N; only for TM / TF): n/a
-- **Height** (cm): 
-- **Weight** (kg): 
-- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): 
-- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): 
-- **Facial features** (sharp / soft / balanced / your choice): 
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): 
-- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): 
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): 
-- **Custom physical details:** 
-- **Custom face details:** 
-- **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
+- **Height** (cm): 190
+- **Weight** (kg): 72
+- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): english
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): pale
+- **Facial features** (sharp / soft / balanced / your choice): very sharp
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): white
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): narrow
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): white (old-age white, not a stylised design choice)
+- **Custom physical details:** eerily long limbs
+- **Custom face details:** greyish skin, strong wrinkles
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): none
+- **Outfit** (your choice, or describe it in detail): three-piece suit: wide black trousers, long black suit jacket, deep purple gilet just peeking out; white piqué shirt; calf-length black overcoat (author); added by Claude: black silk cravat with a jet pin, House Varn's gold-and-jet signet ring, a black walking cane with a silver head, polished black shoes
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
 
@@ -35,5 +35,5 @@
 
 ### Male
 
-- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): 
-- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): 
+- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): slick short side part (author will send a reference picture of the exact haircut)
+- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): slim
