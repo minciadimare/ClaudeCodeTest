@@ -40,3 +40,8 @@
 - **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): long wavy
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
+
+## Generated images
+
+- `images/lisette-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.6 (Krea job a8b45581-2ed6-4ecb-8cc8-a64cee4dc039). Prompt:
+  > Full-body character concept art of an 18-year-old English young woman, front view, standing, whole figure from head to boots in frame. 165 cm tall, athletic build, medium bust, full hips, fair skin, sharp facial features, round blue eyes, faint freckles across the nose, watchful defiant expression, long wavy ash-blonde hair, graceful alert posture. Moderate steampunk outfit: sleeveless burgundy fitted dress with a deep neckline showing cleavage, the skirt split at the front over fitted dark shorts, long black lace gloves reaching above the elbow, black mourning ribbon pinned at the neckline, brown leather corset belt with brass buckles and small pouches, a slim brass lock-pick case on the belt, brass pocket watch on a chain, lace-up black ankle boots. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
