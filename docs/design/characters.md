@@ -23,6 +23,8 @@ blocking for proportions, silhouette and palette only, not finished art.
 
 ## Cast-wide visual language
 
+- **One region, one people:** the household all come from roughly the same area, so everyone is
+  **fair-skinned**. Variety comes from hair, eyes, weathering and freckles, not from skin tone.
 - **Proportions:** adults about 7.5 heads tall; Lisette and Nell about 7.
 - **Faces:** angular jaws and cheekbones, visible tiredness and wear. Hands slightly large (Arcane).
 - **Shape language:**
@@ -143,7 +145,7 @@ No coat of arms yet.
 
 - **The look must say:** an old soldier, solid and dependable, who has seen real wars.
 - **Age (proposal):** about 50. **Build:** about 1.78 m, **broad and square**.
-- **Face:** weathered tan skin, a square jaw, a short grey-brown beard and moustache, cropped
+- **Face:** fair skin, weathered and ruddy from years outdoors (`#E3B79B`), a square jaw, a short grey-brown beard and moustache, cropped
   receding hair, and a **scar across the left brow**.
 - **Outfit:**
   - a **militia shell jacket** in the house colour, waist-length, with two rows of metal buttons
@@ -163,7 +165,7 @@ No coat of arms yet.
   things.
 - **Age:** still undecided in the bible. The mock-up shows her at about 17, close to Lisette.
 - **Build:** about 1.55 m, small.
-- **Face:** light-brown skin with freckles, brown eyes, an open face.
+- **Face:** fair skin (`#EECDB3`) with freckles, brown eyes, an open face.
 - **Hair:** dark brown curls escaping a white mob cap.
 - **Outfit:**
   - a dress in the house's dark colour, **sleeves rolled to the elbow**;

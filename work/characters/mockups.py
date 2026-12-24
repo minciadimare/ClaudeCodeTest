@@ -315,7 +315,7 @@ def ambrose(L, Hs, H=740):
 def tobias(L, Hs, H=712):
     h = H / 7.5; g = []
     w = h * 0.38
-    skin = '#C99A74'; skin_sh = '#9C6E50'; hair = '#5E5348'
+    skin = '#E3B79B'; skin_sh = '#B98A70'; hair = '#5E5348'   # fair, weathered and ruddy
     # carbine slung on the back (barrel over the right shoulder)
     g.append(shape([(0.55 * h, 0.4 * h), (0.68 * h, 0.35 * h), (0.95 * h, 2.6 * h), (0.82 * h, 2.65 * h)], '#2C2A2A', curve=False))
     # trousers with a house-colour stripe, tall riding boots
@@ -361,7 +361,7 @@ def tobias(L, Hs, H=712):
 def nell(L, Hs, H=620):
     h = H / 7.0; g = []
     w = h * 0.33
-    skin = '#B98563'; skin_sh = '#8A5A3E'; hair = '#2B1D17'
+    skin = '#EECDB3'; skin_sh = '#CDA487'; hair = '#2B1D17'   # fair, freckled
     g.append(both([(-0.33 * h, 6.75 * h), (-0.36 * h, 7.0 * h), (-0.06 * h, 7.0 * h), (-0.08 * h, 6.75 * h)], '#161314', curve=False))
     # dress in the house's dark colour, long white apron
     g.append(shape([(-0.48 * h, 2.6 * h), (0.48 * h, 2.6 * h), (0.95 * h, 6.75 * h), (-0.95 * h, 6.75 * h)], Hs['dark'], curve=False))
