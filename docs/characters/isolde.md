@@ -41,3 +41,8 @@
 - **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): low ponytail
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
+
+## Generated images
+
+- `images/isolde-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job bd28f5c0-858d-4d61-b0f7-a57ae92bb831). Prompt:
+  > Full-body character concept art of a 38-year-old English noblewoman, front view, standing, whole figure from head to feet in frame. 160 cm tall, voluptuous build, very large bust, medium hips, fair skin, soft facial features, round grey eyes, a small mole just below her left eye, cold composed expression with a faint knowing smile, brown hair in a low ponytail. Low steampunk outfit: dowager's half-mourning, fitted gown of deep violet and black silk with jet-bead embroidery, low neckline with a low collar, long sleeves, a brass and amethyst necklace, a brass chatelaine at the waist hung with a ring of heavy keys, a gold-and-jet signet ring, a small brass-framed lorgnette on a chain, black gloves held in one hand. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
