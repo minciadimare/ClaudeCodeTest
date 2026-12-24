@@ -40,3 +40,8 @@
 - **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): long straight
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
+
+## Generated images
+
+- `images/seraphine-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job a80ab0bc-bf41-420d-a2dc-1aa50e64ae99). Prompt:
+  > Full-length character concept art of a 21-year-old Nordic young woman, front view, standing, whole figure from head to feet in frame, including her feet, zoomed out. Fair skin, soft facial features, hooded ice-blue eyes with long pale lashes, serene gentle expression, long straight golden-blonde hair. A vivid golden brand shaped like two angel wings on the skin of her upper chest at the cleavage: palm-sized, sharply outlined, shimmering gold like gilded skin, clearly visible. 167 cm tall, slim build, medium bust, slender hips. Outfit, no steampunk: long optic-white silk gown, form-fitting and widening below the knee, sleeveless with bare arms, deep neckline; a short white lace capelet over her shoulders, joined to a halter-neck choker at her throat with a gold sun-disc clasp, gold trim; below the choker her chest is bare down to the deep neckline of the gown, framing the angel-wings brand; a thin gold cord belt cinching her narrow waist; a small white leather healer's satchel on a gold chain at her hip; white heeled shoes in ballet-slipper style with satin ribbons tied at the ankles. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain medium-dark grey solid background.
