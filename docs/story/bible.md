@@ -626,7 +626,6 @@ marked *(proposal)* are not yet accepted.
 ## Next phases
 
 After the story: maps, character design, and world design in general.
-Character design (the look) is kept in `docs/design/characters.md`.
 
 ## Rejected
 
