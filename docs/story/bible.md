@@ -114,25 +114,19 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **The master-at-arms** of the mansion, **Tobias Hale**.
 - **The mother**, though she is kept out of danger.
 - **A young maid, Nell, 18.**
+  - **Backstory (author):** she was **sold as a slave from another country**. As a child she was
+    put up at an auction in the barony; **Edric and Lisette saw her and begged their father** to buy
+    her, and Baron Rowan did. She was taken on as a **trainee maid** and always treated well by the
+    family, so she **cares deeply for all of them**. The family **let her study**, with the excuse
+    that the children needed company during their lessons.
+  - Still open: her country of origin (sets her ethnicity and look); whether and when she was freed.
+  - **Hook for a later game:** see "Hooks for a later game".
 
 ### The sun priestess: Seraphine
 - **21**.
-- A priestess of the sun god; the player interacts with her early in the game.
-- She is an **ally**. Whether she becomes a **party member** may depend on choices (undefined). Edric,
-  who trusts no one, distrusts her too at first. The choice-based alliance system is only an idea and
-  may be dropped in production.
-- She helps him secure his claim to the barony.
-- **Backstory (author):** she was **sold as a slave from another country**. As a child she was put
-  up at an auction in the barony; **Edric and Lisette saw her and begged their father** to buy her,
-  and Baron Rowan did. She was taken on as a **trainee maid** and always treated well by the family,
-  so she **cares deeply for all of them**. The family **let her study**, with the excuse that the
-  children needed company during their lessons.
-- Still open: her country of origin (sets her ethnicity and look); how she went from maid to the
-  local priestess with medical training (her lessons with the children are a start); whether and
-  when she was freed.
-- **Slavery is legal** in the kingdom and widely accepted; only a few people, seen as cranks, oppose it
-  (author).
-- **Hook for a later game:** see "Hooks for a later game".
+- A priestess of the sun god whom the protagonist meets early on.
+- Depending on choices (undefined), she can become an **ally and party member**, and help him
+  secure his claim to the barony.
 
 ## The vassals
 
@@ -308,6 +302,8 @@ All names are placeholders.
 | **The Holy City of the Sun** | A small city-state on the south shore of the border lake, where Edric's kingdom, the inland kingdom and the eastern neighbour meet. | Centre of the Church of Aurion. A pope and a council of cardinals (titles to be decided). Prosperous. Good to decent relations with every nation thanks to its **messengers of the sun** (half priests, half diplomats; one per foreign nation) and its dense web of priests. |
 | **The glacier tribes** | The northern ice and the northern isles. | No state: many small tribes. |
 
+**Peoples (author):** the trading federation's people are a **mix of Mediterranean-like ethnicities** (Greek, Iberian, Persian, Tunisian, Moroccan and others).
+
 Region map: **"Edric's kingdom"** (map id `mmxyl7x8x052e`), a linked region of the states map made
 with Atlas Desk's Region tool ("State lines" around the kingdom plus the western archipelago), at
 ×2.6, the tool's maximum: one grid square = 38.5 km (1 px ≈ 0.77 km). Render
@@ -319,6 +315,7 @@ baronies, is the Atlas map **"Edric's kingdom – fiefs"** (map id `mmy0wd3ryo6u
 builder `work/fiefs/build_fief_map.py`. Its objects carry no link ids, so editing it does not change the kingdom map.
 
 ### Government of Edric's kingdom
+- **Slavery is legal** and widely accepted; only a few people, seen as cranks, oppose it (author).
 - **Size and people:** about **2.33 million km²** in all (2.26 million of land; measured on the
   region map), and **about 75 million people** (about 33 per km²; England and Wales in 1851 had
   about 119). Working estimates for the other states give Veyland about 270 million in all.
@@ -645,9 +642,9 @@ After the story: maps, character design, and world design in general.
 
 Not explored in this game. Recorded so that nothing here contradicts them.
 
-- **Seraphine's true origin (author).** She is a **noble child**, kidnapped by her family's
-  political opponents. The criminals hired for the job sold her into slavery abroad, which is how
-  she reached the auction in the barony.
+- **Nell's true origin (author).** She is a **noble child**, kidnapped by her family's political
+  opponents. The criminals hired for the job sold her into slavery abroad, which is how she reached
+  the auction in the barony.
 
 ## Rejected
 

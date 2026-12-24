@@ -8,7 +8,7 @@
 ## General
 
 - **Name:** Seraphine
-- **Role:** foreign-born, sold as a child slave and bought by Baron Rowan at his children's plea; raised in the Merrivane household as a trainee maid, loves the family; now the local priestess of Aurion, the sun god, in Merrivane; sits on the vassals' council; officiates the baron's funeral; diagnoses and treats Helena's poisoning with medical training and healing magic (the church calls it miracles); can become Edric's ally and a party member depending on choices; sold as a slave from another country and bought as a child by Baron Rowan at his children's request, raised in the household as a trainee maid, and devoted to the family
+- **Role:** local priestess of Aurion, the sun god, in Merrivane; sits on the vassals' council; officiates the baron's funeral; diagnoses and treats Helena's poisoning with medical training and healing magic (the church calls it miracles); can become Edric's ally and a party member depending on choices
 - **Age:** 21
 - **Gender** (M / F / TM / TF): F
 - **Passing** (Y / N; only for TM / TF): n/a
