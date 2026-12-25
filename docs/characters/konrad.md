@@ -8,7 +8,7 @@
 ## General
 
 - **Name:** Konrad Ulmstead, Margrave
-- **Role:** the overarching enemy of the opening; a much older nobleman who outranks a baron; Albrecht's real father (tentative); Isolde means to marry Lisette to him; probably Isolde's former deceitful lover and now her blackmailer; declares war on the barony after Isolde's execution (the first war)
+- **Role:** the overarching enemy of the opening; a much older nobleman who outranks a baron; Albrecht's real father; Isolde means to marry Lisette to him; probably Isolde's former deceitful lover and now her blackmailer; declares war on the barony after Isolde's execution (the first war)
 - **Family resemblance:** if he is Albrecht's real father, Albrecht could share his traits (purple eyes, black hair); Ottokar was drawn without them to keep that clue open
 - **Age:** 43
 - **Gender** (M / F / TM / TF): M

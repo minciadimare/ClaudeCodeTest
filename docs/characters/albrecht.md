@@ -8,7 +8,7 @@
 ## General
 
 - **Name:** Albrecht Varn, Count of Varn
-- **Role:** Isolde's son, a child; already count of Varn, with Isolde as regent; next in line for Merrivane after Edric; secretly Konrad Ulmstead's son, not Ottokar's (tentative); executed with Isolde at the end of Act 1
+- **Role:** Isolde's son, a child; already count of Varn, with Isolde as regent; next in line for Merrivane after Edric; secretly Konrad Ulmstead's son, not Ottokar's; executed with Isolde at the end of Act 1
 - **Family resemblance:** Isolde's son, so he should resemble her; possibly also Konrad, his real father (not designed yet), and not Ottokar
 - **Age:** 11
 - **Gender** (M / F / TM / TF): M
