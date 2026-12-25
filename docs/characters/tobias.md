@@ -9,22 +9,22 @@
 
 - **Name:** Tobias Hale
 - **Role:** master-at-arms of the Merrivane mansion; sits on the vassals' council; one of Edric's allies from the start; leads the house guards loyal to Edric in Act 1's first great battle, against Isolde's militia
-- **Age:** 
+- **Age:** 42
 - **Gender** (M / F / TM / TF): M
 - **Passing** (Y / N; only for TM / TF): n/a
-- **Height** (cm): 
-- **Weight** (kg): 
-- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): 
-- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): 
-- **Facial features** (sharp / soft / balanced / your choice): 
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): 
-- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): 
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): 
-- **Custom physical details:** 
-- **Custom face details:** 
-- **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
+- **Height** (cm): 179
+- **Weight** (kg): 73
+- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): english
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): light
+- **Facial features** (sharp / soft / balanced / your choice): balanced
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): honey
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): wide-set
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): copper, light greying at the temples
+- **Custom physical details:** missing one hand, with a copper mechanical hand in its place (your choice → the left hand, so he keeps his sword hand)
+- **Custom face details:** square jaw, slightly large forehead
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): moderate
+- **Outfit** (your choice, or describe it in detail): fully dressed in rust-coloured leather, militaristic; a leather belt with a gold buckle (author); your choice → a fitted rust leather military jacket with a high collar, double row of buttons and a single leather pauldron on the right shoulder; rust leather trousers; tall dark brown riding boots; a longsword in a scabbard at his left hip; a small pressure gauge set into the wrist joint of the copper hand; dark leather glove on the right hand
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
 
@@ -34,5 +34,5 @@
 
 ### Male
 
-- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): 
-- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): 
+- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): short middle part
+- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): muscular
