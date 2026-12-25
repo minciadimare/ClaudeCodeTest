@@ -214,7 +214,9 @@ In fact they fall into four groups:
     → gold and crimson → fully crimson.** Black is the lowest colour of the three. The Revered
     Trinity wear **gold and crimson**. **Fully crimson was Lucan's alone**; the Trinity chose to leave
     it open for future generations, so no one wears it now: it is reserved for the **single most
-    important person in the Faith** (title to be decided). Vesna wears a **crimson bodysuit with gold
+    important person in the Faith** (title to be decided). Keeping the seat empty shows that
+    **Lucan's surviving disciples (the Trinity) mostly cooperate**, while the **next generation**
+    (the successors, Wren among them) is in **very heavy competition** for it (author). Vesna wears a **crimson bodysuit with gold
     accents**. Terms for the ranks are still to be found.
   - **Wren** wears black, gold and crimson: she is rising through the ranks and is already a
     **mid-level** member (term to be found).
