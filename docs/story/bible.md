@@ -115,7 +115,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **The butler, Ambrose Greaves.**
 - **The master-at-arms** of the mansion, **Tobias Hale**.
 - **The mother**, though she is kept out of danger.
-- **A young maid, Nell, 18.**
+- **A young maid, Nell, 20.**
   - **Backstory (author):** she was **sold as a slave from another country**. As a child she was
     put up at an auction in the barony; **Edric and Lisette saw her and begged their father** to buy
     her, and Baron Rowan did. She was taken on as a **trainee maid** and always treated well by the

@@ -9,22 +9,22 @@
 
 - **Name:** Nell
 - **Role:** young maid of the Merrivane household; an ally (party membership may depend on choices); from the trading federation, sold as a child slave and bought at the barony auction by Baron Rowan because Edric and Lisette begged; raised as a trainee maid, allowed to study as company for the children; loves the family; still not freed. Later-game hook: a kidnapped noble child
-- **Age:** 18
+- **Age:** 20
 - **Gender** (M / F / TM / TF): F
 - **Passing** (Y / N; only for TM / TF): n/a
-- **Height** (cm): 
-- **Weight** (kg): 
+- **Height** (cm): 161
+- **Weight** (kg): 54
 - **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): italian
-- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): 
-- **Facial features** (sharp / soft / balanced / your choice): 
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): 
-- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): 
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): 
-- **Custom physical details:** 
-- **Custom face details:** 
-- **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): olive
+- **Facial features** (sharp / soft / balanced / your choice): very sharp
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): gold
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): hooded
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): silver
+- **Custom physical details:** burn scar on her knee
+- **Custom face details:** small cut splitting her left eyebrow
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): low
+- **Outfit** (your choice, or describe it in detail): black and white maid outfit, skirt shorter than knee length; knee-high white socks; black loafers with a low heel (not flat); an outer corset that emphasises her small waist; holding a feather duster (author; reference pictures to be described)
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
 
@@ -34,9 +34,9 @@
 
 ### Female
 
-- **Build** (slim / athletic / voluptuous / curvy / muscular / average / your choice): 
-- **Breast size** (flat / small / medium / large / XL / your choice): 
-- **Butt size** (small / skinny / athletic / medium / large / XL / your choice): 
-- **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): 
+- **Build** (slim / athletic / voluptuous / curvy / muscular / average / your choice): voluptuous
+- **Breast size** (flat / small / medium / large / XL / your choice): XL
+- **Butt size** (small / skinny / athletic / medium / large / XL / your choice): XL
+- **Hair style** (braided / long / bangs / ponytail / short / bob / buns / wavy / custom / your choice): chignon
 
 <!-- Characters under 18: breast size and butt size are not used, on the sheet or in image prompts. -->
