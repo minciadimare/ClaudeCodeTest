@@ -59,7 +59,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   The protagonist must protect her.
 - Becomes a **party member**, but not at the start.
 - The aunt plans to marry her off, as the aunt herself was married off, to **Margrave Konrad
-  Ulmstead**, a much older nobleman who is also **Albrecht's real father** (tentative).
+  Ulmstead**, a much older nobleman who is also **Albrecht's real father**.
 
 ### Mother: Lady Helena Merrivane
 - About **44**. Bedbound and apparently just sick. It is later discovered that she is being
@@ -101,8 +101,8 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   2. he **reluctantly carries out the crown's orders**.
 
 ### Margrave Konrad Ulmstead
-- A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**
-  (tentative). The **overarching enemy** of the opening.
+- A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**.
+  The **overarching enemy** of the opening.
 - Isolde means to marry **Lisette** to him.
 - **His relationship with Isolde** is undecided. The author leans towards this: he was once her
   **deceitful lover**, and is now her **blackmailer**, because he knows Albrecht is not Ottokar's
