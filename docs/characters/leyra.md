@@ -43,5 +43,8 @@
 
 ## Generated images
 
+**Approved image:** `images/leyra-v1.png` (author: final, as is)
+
+
 - `images/leyra-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 7350b5b9-2075-4f85-8f57-a9a15cb1ef90). Prompt:
   > Full-length character concept art of a 25-year-old French princess, front view facing the viewer, standing tall and poised, whole figure from head to feet in frame, including her feet, zoomed out. Very tall, 180 cm, very slim build, small bust, light skin, very sharp facial features with high defined cheekbones, almond-shaped fiery red eyes, long wavy black hair with a few amethyst-coloured strands. A sparkling diamond tiara, diamond earrings and a diamond necklace. Ball gown in rich saturated amethyst purple: a sleeveless fitted bodice with wide lace shoulder straps, a very deep plunging V neckline running down the centre all the way to her navel, structured lace breast cups at the sides, a tight corset of amethyst silk with a black lace overlay cinching her slim waist, a very wide princess skirt of layered silk tulle, the front of the hem lifted slightly so one black stiletto heel shows. Low steampunk touch: a slim gold chatelaine at her waist holding a small amethyst-set pocket watch. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
