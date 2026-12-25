@@ -23,7 +23,7 @@
 - **Custom physical details:** missing one hand, with a copper mechanical hand in its place (your choice → the left hand, so he keeps his sword hand)
 - **Custom face details:** square jaw, slightly large forehead
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): moderate
-- **Outfit** (your choice, or describe it in detail): fully dressed in dark brown leather, militaristic (author; changed from rust); a leather belt with a gold buckle (author); your choice → a fitted dark brown leather military jacket with a high collar, double row of buttons and a single leather pauldron on the right shoulder; dark brown leather trousers; tall dark brown riding boots; a longsword in a scabbard at his left hip; a small pressure gauge set into the wrist joint of the copper hand; dark leather glove on the right hand
+- **Outfit** (your choice, or describe it in detail): fully dressed in dark brown leather, militaristic (author; changed from rust); a leather belt with a gold buckle (author); your choice → a fitted dark brown leather military jacket with a high collar, double row of buttons and a single leather pauldron on the right shoulder; dark brown leather trousers; tall dark brown riding boots; a sword in a scabbard at his left hip (author: a sword, not a longsword); a small pressure gauge set into the wrist joint of the copper hand; dark leather glove on the right hand
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
