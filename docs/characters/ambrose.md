@@ -39,5 +39,16 @@
 
 ## Generated images
 
+**Current image (kept for now, not final):** `images/ambrose-v1.png`
+
+
 - `images/ambrose-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job c9f45def-9c8a-4aec-8c99-839df67299f8). Prompt:
   > Full-length character concept art of a 50-year-old English butler, front view facing the viewer, standing upright with a soldier's straight posture, whole figure from head to shoes in frame, including his feet, zoomed out. 176 cm tall, athletic build, light skin, balanced facial features, square jaw, wide-set brown eyes, brown hair in a banker's cut: short scissor-tapered sides and back, longer top combed over, clean defined side part, neat with a medium shine. A long, clearly visible old scar running diagonally down his neck from below his left ear toward his right collarbone, disappearing under the shirt collar. Moderate steampunk outfit, classic and close-fitting, with strong black-and-white contrast: black jacket, pearl-grey waistcoat, grey trousers with thin vertical pinstripes, crisp pure bright white shirt, black bow tie, a brass skeleton pocket watch with visible gears on a chain across the waistcoat, a brass-rimmed monocle on a chain, polished black shoes. He holds a brass tray of chalices in one hand, a pure white napkin draped over his forearm at the elbow. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fixes for a future re-run
+
+Saved at the author's request; not yet applied. Keep the style reference at 0.1 and the emphatic white wording, which fixed the grey whites.
+
+1. **Scar on the face, not the neck.** Replace the scar wording with: "a long scar running down the side of his neck, from below his left ear to the shirt collar; no scars on the face".
+2. **Looks about 35, not 50.** Add: "50 years old, greying at the temples, lined face".
+3. **Napkin hangs from the hand under the tray.** Optional: "a white napkin folded over his other forearm".
