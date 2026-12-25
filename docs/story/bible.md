@@ -642,7 +642,7 @@ marked *(proposal)* are not yet accepted.
   enough to take part in it.
 - **The king** is **alive**: sickly, but not overtly ill or dying (author).
 - **The royal children** known so far: the **First Prince**, first-born child and eldest son, and
-  the **First Princess**, second-born child and eldest daughter. Which of them leads the royal
+  the **First Princess, Leyra** (25), second-born child and eldest daughter. Which of them leads the royal
   faction aligned with Edric is still to be chosen.
 
 ## Open questions
