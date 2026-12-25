@@ -79,6 +79,8 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - The **father's sister**. As a girl, her family "sold" her in marriage to a much
   older count. She resents her family for using and abusing her.
 - She is now the **widow** of **Count Ottokar Varn**. Whether she killed him is still undecided.
+- **Ottokar suspected** that Albrecht was not his. **Idea (author):** a **secret will** naming a
+  nephew, or the son of a cousin, as his heir.
 - Her **son, Albrecht Varn**, is a child. He is already **count** (of Varn), and he is next in line
   for the barony after the protagonist.
 - **Albrecht's legitimacy is doubted.** Count Ottokar never had a child, neither with his first
@@ -104,18 +106,20 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - A much older nobleman, of higher rank than a baron. He is **Albrecht's real father**.
   The **overarching enemy** of the opening.
 - Isolde means to marry **Lisette** to him.
-- **His relationship with Isolde** is undecided. The author leans towards this: he was once her
-  **deceitful lover**, and is now her **blackmailer**, because he knows Albrecht is not Ottokar's
-  son.
+- **His relationship with Isolde:** a **clandestine affair**, consensual (not rape). "Lovers"
+  overstates it: Konrad simply wanted to have a woman he had wanted for a while. He is now her
+  **blackmailer**, because he knows Albrecht is not Ottokar's son.
 - **Who knows about Albrecht's father** (probable, story still being chosen; author):
   - **The barony:** nobody. Its people are too insignificant to know the margrave.
   - **The county of Varn:** a few people suspect. They effectively know, but lack confirmation.
     This is part of why **Isolde and Albrecht are ostracised** there, and why they want their own
     power in the barony: it would help them hold the county too.
-  - **The margraviate:** Konrad's **adjutant** and a few others know. They helped set up the first
-    time the margrave took Isolde.
+  - **The margraviate:** Konrad's **adjutant** and a few others know. They helped arrange the start of
+    the affair.
   - **Albrecht** has no idea.
   - **Konrad** knows, but does not really care about either Isolde or Albrecht.
+  - **Count Ottokar** had suspicions before he died.
+  - **How Edric learns it:** through the Act 1 investigation; details later.
 - When Isolde is executed and the marriage promise is annulled, his plans collapse and he
   **declares war on the barony**: the first war.
 - Still open: why he wants Lisette, and the size of his power and army.
@@ -652,7 +656,7 @@ marked *(proposal)* are not yet accepted.
   know?
 - Kaspar's and Malachai's successors.
 - Choose the drug's name and the lay believers' name from the candidates above.
-- Konrad Ulmstead: his exact relationship with Isolde (leaning: deceitful lover, now
+- Konrad Ulmstead: his relationship with Isolde (a clandestine affair; now her
   blackmailer), why he wants Lisette, and how strong he is. Who knows that he is Albrecht's
   father: probable answer recorded in his entry; to be confirmed.
 - Which mystery pays off in which act (to discuss later).
