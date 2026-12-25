@@ -21,10 +21,10 @@
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): honey
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): monolid
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): brown, with grey starting to take over
-- **Custom physical details:** 
-- **Custom face details:** 
+- **Custom physical details:** your choice → fully black flame brand on the left side of his neck (bible: men bear it on the neck); heavy gold signet rings on several fingers; a slight soft belly under the robe
+- **Custom face details:** your choice → a calm, gentle-looking face with a mild smile that does not reach his eyes (soft features against his role as enforcer)
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): over the top
-- **Outfit** (your choice, or describe it in detail): long, flowing crimson robe with two thick gold stripes running down both sides from the armpits to the feet; holds a fully gold sceptre with a crimson centrepiece (author's reference: a royal grand sceptre from a costume shop; not kept in the repository); fully black flame brand on the side of his neck (bible)
+- **Outfit** (your choice, or describe it in detail): long, flowing crimson robe with two thick gold stripes running down both sides from the armpits to the feet; holds a fully gold sceptre with a crimson centrepiece (author's reference: a royal grand sceptre from a costume shop, not kept in the repository: a crown-shaped head, a glossy crimson dome held by gold arches over a gold band edged with beading, a ribbed gold collar; the reference's shaft is black, but the author asked for fully gold, so the shaft is gold); your choice → wide bell sleeves; a gold cord at the waist; a heavy gold chain of office with a gear-shaped pendant; a large brass-and-gold gear ring mounted on his back behind his head like a mechanical halo; a smoking brass clockwork censer hanging from his belt on a short chain; fully black flame brand on the side of his neck (bible)
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
