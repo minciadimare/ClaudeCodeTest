@@ -8,7 +8,7 @@
 ## General
 
 - **Name:** Malachai ("Revered Malachai")
-- **Role:** one of the Revered Trinity who lead the Faith of the Way; one of Lucan Thorne's seven apprentices, away on a mission during the burning of the temple 10 years ago, so he survived; rebuilt the Faith with Vesna and Kaspar, this time militant and violent; trains a successor (not yet designed), a rival of Wren for the empty crimson seat; his role in the Trinity is still to be decided (Vesna leads the military network, Kaspar is the head priest)
+- **Role:** one of the Revered Trinity who lead the Faith of the Way; one of Lucan Thorne's seven apprentices, away on a mission during the burning of the temple 10 years ago, so he survived; rebuilt the Faith with Vesna and Kaspar, this time militant and violent; trains a successor (not yet designed), a rival of Wren for the empty crimson seat; chief engineer, master of the Faith's workshops and relic machines (author)
 - **Faith rank and marks (bible):** gold and crimson (the Trinity's colour); a fully black flame brand on the side of the neck (men)
 - **Age:** 
 - **Gender** (M / F / TM / TF): M
@@ -24,7 +24,7 @@
 - **Custom physical details:** 
 - **Custom face details:** 
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
+- **Outfit** (your choice, or describe it in detail): workshop clothing that reflects his role as chief engineer, in crimson with two thick gold stripes running down both sides from the armpits to the feet (author); details to be chosen
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
 
 ## Body-specific section
