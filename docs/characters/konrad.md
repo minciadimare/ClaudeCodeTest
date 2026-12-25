@@ -37,3 +37,8 @@
 
 - **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): long middle part
 - **Build** (slim / athletic / muscular / dad bod / chubby / your choice): muscular
+
+## Generated images
+
+- `images/konrad-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job 67c0a4b1-edb3-4f5b-a03e-ec6887b3a838). Prompt:
+  > Full-length character concept art of a 43-year-old English nobleman, front view facing the viewer, standing, whole figure from head to boots in frame, including his feet, zoomed out. 180 cm tall, lean muscular build, pale skin, sharp handsome facial features, almond-shaped purple eyes, long black hair parted in the middle, a cold confident expression. Moderate steampunk outfit: black double-breasted military frock coat lined in deep purple, with silver frogging and epaulettes, high-collared black shirt, a gold chain of office across the shoulders, black leather gloves, tall black riding boots, a sabre with a brass basket hilt at his left hip, a revolver with a rotating brass cylinder holstered at his right hip, a brass-and-steel telescoping spyglass on his belt. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
