@@ -1,0 +1,38 @@
+# Character sheet: Llorent Ardaine, the First Prince
+
+<!-- Copy this file to docs/characters/<name>.md and fill in each value after the colon.
+     Pick one of the listed options, or write free text where the field is free.
+     "your choice": Claude picks a value that fits the bible and the other fields and writes it back
+     as "your choice → <value>", so it stays fixed for every image. -->
+
+## General
+
+- **Name:** Llorent Ardaine, the First Prince
+- **Role:** the king's first-born child and eldest son, so first in line to the throne under male-only succession; part of the royal succession crisis that causes the continental war (bible)
+- **Age:** 28
+- **Gender** (M / F / TM / TF): M
+- **Passing** (Y / N; only for TM / TF): n/a
+- **Height** (cm): 187
+- **Weight** (kg): 67
+- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): french
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): light
+- **Facial features** (sharp / soft / balanced / your choice): balanced
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): subdued red
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): almond
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): black, with a few purple strands
+- **Custom physical details:** your choice → long slender hands; a gold signet ring of House Ardaine set with an amethyst
+- **Custom face details:** your choice → a calm, thoughtful, slightly melancholic expression; faint shadows under the eyes
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): low
+- **Outfit** (your choice, or describe it in detail): a long, flowing one-piece robe in cream with fine purple embroidery (author); your choice → floor-length with wide sleeves and a high mandarin collar, the embroidery as fine vine-and-flourish patterns along the collar, the cuffs, the front opening and the hem; a purple silk sash at the waist; a slim gold circlet, as heir; soft cream leather shoes; low steampunk: a small gold filigree brooch at the collar with tiny visible gears
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
+
+## Body-specific section
+
+<!-- Which section to fill:
+     M, or TF not passing → male section.  F, or TM not passing → female section.
+     TF passing → female section.  TM passing → male section. -->
+
+### Male
+
+- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): mid-length, flowing, middle part, with a few wavy strands falling over the forehead (author's references, two Pinterest photos and one barber's website, not kept in the repository: tousled, voluminous waves from the crown down to below the ears and the nape; the references lack the strands over the forehead)
+- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): slim
