@@ -36,3 +36,8 @@
 
 - **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): short middle part
 - **Build** (slim / athletic / muscular / dad bod / chubby / your choice): muscular
+
+## Generated images
+
+- `images/tobias-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 6218e139-908d-4342-a140-584fe170480c). Prompt:
+  > Full-length character concept art of a 42-year-old English master-at-arms, front view facing the viewer, standing with a soldier's posture, whole figure from head to boots in frame, including his feet, zoomed out. 179 cm tall, lean muscular build, light skin, balanced facial features, square jaw, slightly large forehead, wide-set honey-coloured eyes, short copper-red hair parted in the middle with light grey at the temples, 42 years old with a weathered face. His left hand is missing and replaced by a polished copper mechanical hand with visible joints and a small pressure gauge set into the wrist; his right hand wears a dark leather glove. Moderate steampunk outfit, fully in dark brown leather, militaristic: fitted dark brown leather military jacket with a high collar, a double row of buttons and a single leather pauldron on the right shoulder, dark brown leather trousers, a leather belt with a bright gold buckle, tall dark brown riding boots, a sword in a scabbard at his left hip. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
