@@ -40,7 +40,7 @@
 
 ## Generated images
 
-**Approved image:** `images/malachai-v1.png` (author: no fixes needed)
+**Approved image:** `images/malachai-v1.png` (author: no fixes needed). Canon note (author): the brass rig on his right arm is an **exoskeleton worn over his own arm**, not a prosthetic, although the image makes the whole arm look mechanical. Later art should show his own hand inside the frame.
 
 
 - `images/malachai-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 544b54ad-357e-448a-80bc-88caa4b912fd). Prompt:
