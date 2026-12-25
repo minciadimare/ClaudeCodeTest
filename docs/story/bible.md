@@ -660,6 +660,7 @@ marked *(proposal)* are not yet accepted.
 - Was the burning spontaneous, or did the sun church incite or order it? Does the sun priestess
   know?
 - Kaspar's and Malachai's successors.
+- Ottokar's secret will: who holds it, who the named heir is, and which faction uses it.
 - Choose the drug's name and the lay believers' name from the candidates above.
 - Konrad Ulmstead: his relationship with Isolde (a clandestine affair; now her
   blackmailer), why he wants Lisette, and how strong he is. Who knows that he is Albrecht's
