@@ -19,7 +19,7 @@
 - **Facial features** (sharp / soft / balanced / your choice): very sharp
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): gold
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): hooded
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): silver
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): dark brown
 - **Custom physical details:** the kingdom's standard slave mark: a black outline tattoo (not filled) of two chains crossed in an X, on the back of her right hand
 - **Custom face details:** small cut splitting her left eyebrow
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): low
