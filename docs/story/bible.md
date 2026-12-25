@@ -210,11 +210,16 @@ In fact they fall into four groups:
 - **Visual identity (author):**
   - **Colours:** black with crimson and gold accents, worn with a brown leather tool belt much
     like Wren's.
-  - **Rank:** **pure crimson with gold accents, no black,** is reserved to the highest-ranked
-    members, the **Revered Trinity**. Lower-ranked members wear no gold, or no crimson, or neither.
+  - **Rank by colour,** lowest to highest: **fully black → black and gold → black, gold and crimson
+    → gold and crimson → fully crimson.** Black is the lowest colour of the three. The Revered
+    Trinity are at the top (Vesna wears fully crimson). Terms for the ranks are still to be found.
+  - **Wren** wears black, gold and crimson: she is rising through the ranks and is already a
+    **mid-level** member (term to be found).
   - **The bodysuit** is worn only by members who do **fieldwork**, not by every priest.
-  - **The flame brand** marks the **saints and saintesses** of each generation (Wren is one). The
-    Trinity bear it too, but theirs are **fully black**, in mourning.
+  - **The flame brand** marks the **saints and saintesses** of each generation (Wren is one). It sits
+    on the **cleavage for women** and on the **side of the neck for men**. The Trinity bear it too,
+    but theirs are **fully black**, in mourning: they were not black at first and **turned black**.
+    Whether that was dye, magic or the god's own power is still to be decided.
 - **Priests** are called, internally, **"those who pave the way"**. A single priest is a
   **pathfinder**, or **"the one who paves the way"**.
 - **Lay believers:** name undecided. Candidates: **pavers**, **the Way**, **the kindled**.
