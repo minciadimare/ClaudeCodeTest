@@ -213,7 +213,9 @@ In fact they fall into four groups:
   - **Rank by colour,** lowest to highest: **fully black → black and gold → black, gold and crimson
     → gold and crimson → fully crimson.** Black is the lowest colour of the three. The Revered
     Trinity wear **gold and crimson**. **Fully crimson was Lucan's alone**; the Trinity chose to leave
-    it open for future generations, so no one wears it now. Terms for the ranks are still to be found.
+    it open for future generations, so no one wears it now: it is reserved for the **single most
+    important person in the Faith** (title to be decided). Vesna wears a **crimson bodysuit with gold
+    accents**. Terms for the ranks are still to be found.
   - **Wren** wears black, gold and crimson: she is rising through the ranks and is already a
     **mid-level** member (term to be found).
   - **The bodysuit** is worn only by members who do **fieldwork**, not by every priest.
