@@ -107,6 +107,15 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - **His relationship with Isolde** is undecided. The author leans towards this: he was once her
   **deceitful lover**, and is now her **blackmailer**, because he knows Albrecht is not Ottokar's
   son.
+- **Who knows about Albrecht's father** (probable, story still being chosen; author):
+  - **The barony:** nobody. Its people are too insignificant to know the margrave.
+  - **The county of Varn:** a few people suspect. They effectively know, but lack confirmation.
+    This is part of why **Isolde and Albrecht are ostracised** there, and why they want their own
+    power in the barony: it would help them hold the county too.
+  - **The margraviate:** Konrad's **adjutant** and a few others know. They helped set up the first
+    time the margrave took Isolde.
+  - **Albrecht** has no idea.
+  - **Konrad** knows, but does not really care about either Isolde or Albrecht.
 - When Isolde is executed and the marriage promise is annulled, his plans collapse and he
   **declares war on the barony**: the first war.
 - Still open: why he wants Lisette, and the size of his power and army.
@@ -644,8 +653,8 @@ marked *(proposal)* are not yet accepted.
 - Kaspar's and Malachai's successors.
 - Choose the drug's name and the lay believers' name from the candidates above.
 - Konrad Ulmstead: his exact relationship with Isolde (leaning: deceitful lover, now
-  blackmailer), why he wants Lisette, and how strong he is. Who knows or suspects that he is
-  Albrecht's father?
+  blackmailer), why he wants Lisette, and how strong he is. Who knows that he is Albrecht's
+  father: probable answer recorded in his entry; to be confirmed.
 - Which mystery pays off in which act (to discuss later).
 - The prophet faction, the schism, and Wren's position in them (to discuss later).
 
