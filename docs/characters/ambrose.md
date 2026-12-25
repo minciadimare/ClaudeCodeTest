@@ -23,7 +23,7 @@
 - **Custom physical details:** long scar running all the way down his neck, diagonally from top left to bottom right (Claude reads this as from below his left ear down towards his right collarbone; the shirt collar hides its lower end)
 - **Custom face details:** square jaw
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): moderate
-- **Outfit** (your choice, or describe it in detail): classic, close-fitting: black jacket, pearl-grey waistcoat, grey striped trousers, white shirt, black bow tie; holding a tray of chalices, a white napkin hanging over his forearm at the elbow (author); your choice → moderate steampunk: a brass skeleton pocket watch with visible gears on a chain across the waistcoat, a brass-rimmed monocle on a chain, a brass tray, polished black shoes
+- **Outfit** (your choice, or describe it in detail): classic, close-fitting: black jacket, pearl-grey waistcoat, grey trousers with vertical stripes (pinstripes), white shirt, black bow tie; holding a tray of chalices, a white napkin hanging over his forearm at the elbow (author); your choice → moderate steampunk: a brass skeleton pocket watch with visible gears on a chain across the waistcoat, a brass-rimmed monocle on a chain, a brass tray, polished black shoes
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
