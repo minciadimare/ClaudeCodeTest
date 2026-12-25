@@ -81,6 +81,11 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - She is now the **widow** of **Count Ottokar Varn**. Whether she killed him is still undecided.
 - **Ottokar suspected** that Albrecht was not his. **Idea (author):** a **secret will** naming a
   nephew, or the son of a cousin, as his heir.
+  - **Use of the will (author's idea):** the will can serve **by itself** as proof, or at least as
+    an **allegation**, of Albrecht's illegitimacy.
+  - It can be wielded by a **faction claiming Varn for itself**, or by one **supporting Merrivane**.
+  - This may tie into the **struggle for the throne**, or into a struggle between **the margrave
+    and another major lord**.
 - Her **son, Albrecht Varn**, is a child. He is already **count** (of Varn), and he is next in line
   for the barony after the protagonist.
 - **Albrecht's legitimacy is doubted.** Count Ottokar never had a child, neither with his first
