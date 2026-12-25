@@ -24,7 +24,7 @@
 - **Custom physical details:** 
 - **Custom face details:** 
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): workshop clothing that reflects his role as chief engineer, in crimson with two thick gold stripes running down both sides from the armpits to the feet (author); details to be chosen
+- **Outfit** (your choice, or describe it in detail): workshop clothing that reflects his role as chief engineer, in crimson with two thick gold stripes running down both sides from the armpits to the feet (author); option (a), chosen by the author: a long crimson work coat, duster cut, buttoned, with tool loops inside, the gold stripes running down both sides of the coat; a heavy leather apron over it; magnifying goggles with stacked lenses
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
 
 ## Body-specific section
