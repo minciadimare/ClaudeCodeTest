@@ -20,7 +20,7 @@
 - **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): gold
 - **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): hooded
 - **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): silver
-- **Custom physical details:** 
+- **Custom physical details:** the kingdom's standard slave mark: a black outline tattoo (not filled) of two chains crossed in an X, on the back of her right hand
 - **Custom face details:** small cut splitting her left eyebrow
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): low
 - **Outfit** (your choice, or describe it in detail): black and white maid outfit, short skirt ending at mid-thigh; knee-high white socks; glossy black Mary Jane heels with a strap across the foot and a moderate block heel (author; replaces the loafers); an outer corset that emphasises her small waist; holding a feather duster (author). From the author's reference pictures: white long-sleeved blouse with a high ruffled stand collar and flared cuffs tied with thin black ribbons; black pinafore over it with ruffled, lace-edged shoulder straps; a large black bow at the collar with a small white flower brooch; black under-bust corset with white criss-cross lacing at the front; full black skirt ending at mid-thigh with a white apron panel at the front and a layered white ruffled petticoat showing below, lace-trimmed; the knee-high white socks with lace tops and small bows. Your choice → the feather duster has a brass handle (the low steampunk touch)

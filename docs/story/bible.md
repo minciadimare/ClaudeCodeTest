@@ -323,6 +323,7 @@ builder `work/fiefs/build_fief_map.py`. Its objects carry no link ids, so editin
 
 ### Government of Edric's kingdom
 - **Slavery is legal** and widely accepted; only a few people, seen as cranks, oppose it (author).
+- **The slave mark (author):** every slave bears the same standard mark, a **black outline tattoo** (not filled in) of **two chains crossed in an X**, on the **back of the right hand**, where it shows whatever the clothing. It does not name the owner.
 - **Size and people:** about **2.33 million km²** in all (2.26 million of land; measured on the
   region map), and **about 75 million people** (about 33 per km²; England and Wales in 1851 had
   about 119). Working estimates for the other states give Veyland about 270 million in all.
