@@ -39,5 +39,18 @@
 
 ## Generated images
 
+**Current image (kept for now):** `images/llorent-v1.png`
+
+
 - `images/llorent-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 5bf09aac-eff5-4485-81ba-0ae143559558). Prompt:
   > Full-length character concept art of a 28-year-old French prince, front view facing the viewer, standing upright and composed, whole figure from head to feet in frame, including his feet, zoomed out. Tall, 187 cm, slim build, light skin, balanced facial features, almond-shaped subdued muted-red eyes, a calm thoughtful slightly melancholic expression, faint shadows under the eyes. Mid-length black hair with a few purple strands, parted in the middle, flowing in loose tousled waves down past the ears to the nape, with a few wavy strands falling over his forehead. A slim gold circlet on his head. Long slender hands, a gold signet ring set with an amethyst. Outfit: a long flowing one-piece robe in warm bright ivory-cream, floor-length, wide sleeves, a high mandarin collar, fine purple vine-and-flourish embroidery along the collar, the cuffs, the front opening and the hem, a purple silk sash at the waist, soft cream leather shoes. Low steampunk touch: a small gold filigree brooch at the collar with tiny visible gears. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fixes for a future re-run
+
+Saved at the author's request; not yet applied.
+
+1. **Looks ill, not melancholic** (dark under-eye shadows, slumped expression). Drop "faint shadows under the eyes"; use "a calm, composed, gently melancholic expression, healthy complexion, upright bearing".
+2. **Hair too long** (past the shoulders). Use "mid-length hair ending just below the ears, not reaching the shoulders".
+3. **Brooch reads as floral, no gears.** Use "a small round gold brooch at the collar shaped like an open clockwork, its gears clearly visible".
+4. **Circlet sits low like a diadem.** Use "a thin gold circlet resting high on his head, above the hairline".
+5. **Robe stiff and straight; cream slightly grey.** Use "light, flowing silk robe with soft folds that sway", and "pure bright warm ivory-cream, strong contrast" (the emphatic-white wording that fixed earlier characters).
