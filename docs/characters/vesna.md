@@ -43,5 +43,15 @@
 
 ## Generated images
 
+**Current image (kept for now):** `images/vesna-v1.png`
+
+
 - `images/vesna-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job a1b49664-f607-4b7d-ab6b-f13d6331dc5f). Prompt:
   > Full-length character concept art of a 39-year-old Irish woman, front view facing the viewer, standing, whole figure from head to boots in frame, including her feet, zoomed out. Pale skin, balanced facial features, strongly upturned aqua-green eyes, the dark kohl drawn out into long sharp winged flicks at the outer corners that elongate their natural upward tilt, a cold assessing stare, long black hair with bangs, a golden monocle with stacked telescoping lenses over her right eye. A vivid flame-shaped brand on the skin of her upper chest at the cleavage, fully black like charred ink: palm-sized, sharply outlined, clearly visible. Faint pale scars across her knuckles. 169 cm tall, athletic build, large bust, large hips. Over-the-top steampunk outfit: form-fitting one-piece bodysuit in rich saturated crimson, long sleeves, deep neckline framing the black brand, two thick bright gold stripes running down both sides of the bodysuit from the armpits to the calves, knee-high crimson leather boots, a rust-coloured leather utility belt worn low on the hips with a plain rectangular brass plate buckle and a row of compact box pouches with snap-down flaps and brass press-studs, small glass vials of amber liquid showing in two open pouches, a brass-and-gold clockwork rig on her back with two slim articulated mechanical arms rising over her shoulders, a brass bracer with pressure gauges on her left forearm. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fixes for a future re-run
+
+Saved at the author's request; not yet applied. The author accepted the other differences (looks younger than 39, pushed proportions).
+
+1. **The back rig reads as a few brass rods.** Replace the rig wording with: "two large articulated brass mechanical arms with claw hands rising from a brass-and-gold backpack rig over her shoulders".
+2. **Knuckle scars not visible.** Add: "clearly visible pale scars across her knuckles, hands relaxed at her sides with the knuckles toward the viewer".
