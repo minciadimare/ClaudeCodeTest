@@ -40,5 +40,18 @@
 
 ## Generated images
 
+**Current image (kept for now):** `images/kaspar-v1.png`
+
+
 - `images/kaspar-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 91ceca49-04c0-4505-bea2-6619afb75b34). Prompt:
   > Full-length character concept art of a 45-year-old Kazakh man, a high priest, front view facing the viewer, standing, whole figure from head to feet in frame, including his feet, zoomed out. 167 cm tall, short and soft-bodied with a slight soft belly under his robe, light skin, soft round facial features, honey-coloured monolid eyes, a calm gentle face with a mild smile that does not reach his eyes, short grown-out buzzcut hair, brown with salt-and-pepper grey spreading through it, 45 years old. A flame-shaped brand on the left side of his neck, fully black like charred ink, sharply outlined, clearly visible. Over-the-top steampunk priestly outfit: a long flowing robe in rich saturated crimson down to his feet, wide bell sleeves, two thick bright gold stripes running down both sides of the robe from the armpits to the hem, a gold cord at the waist, a heavy gold chain of office with a gear-shaped pendant on his chest, heavy gold signet rings, a smoking brass clockwork censer hanging from the gold waist cord on a short chain. In his right hand he holds upright a fully gold sceptre: a long gold shaft, a ribbed gold collar, and a crown-shaped head with a glossy crimson dome held by gold arches over a beaded gold band. In his left hand he holds a thick holy book against his chest, bound in a brass mechanical cover with small gears and clasps; a gold wristwatch with an open-gear face on his left wrist, the bell sleeve falling back to show it. Painterly illustrated JRPG character art, clean readable silhouette, soft even studio lighting, plain neutral grey solid background.
+
+## Fixes for a future re-run
+
+Saved at the author's request; not yet applied.
+
+1. **Too heavy** (reads about 80 kg+, not 64 kg with a mild dad bod). Drop "soft-bodied"; use "average weight, slim limbs, only a slight paunch".
+2. **The smile reaches his eyes** (closed, jolly; the menace is lost). Use "eyes open and cold, watchful, a thin polite smile on the lips only".
+3. **The censer reads as a clock or lantern, with no smoke.** Use "a perforated brass censer ball trailing thin white incense smoke".
+
+Accepted as is: the staff-length sceptre (close to the author's reference).
