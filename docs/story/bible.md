@@ -259,6 +259,12 @@ prayer recites it and the faithful recite it back.
   (the one who escaped with the child), **Kaspar** and **Malachai**. "Revered Trinity" is their
   only collective title; individually each may be called "Revered" plus their name (Revered
   Vesna). Only Lucan held the title "the Father".
+- **Roles in the Trinity (author):**
+  - **Vesna** leads the Faith's **military network**. **Wren** works in its **intelligence unit**.
+  - **Kaspar** is the **head priest** and **chief enforcer of religious law**: a clerical role, not
+    a military one. He does not do fieldwork.
+  - **Malachai:** role still to be decided.
+- **Kaspar** is originally from **the eastern neighbour** (the lake country).
 - Each of the three trains a successor. Vesna's successor is the **child she escaped with, Wren**
   (probably a girl), now **18**. **Wren is not Lucan's daughter.** "The Father" is only Lucan's title in the
   faith.

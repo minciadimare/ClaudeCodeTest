@@ -8,24 +8,24 @@
 ## General
 
 - **Name:** Kaspar ("Revered Kaspar")
-- **Role:** one of the Revered Trinity who lead the Faith of the Way; one of Lucan Thorne's seven apprentices, away on a mission during the burning of the temple 10 years ago, so he survived; rebuilt the Faith with Vesna and Malachai, this time militant and violent; trains a successor (not yet designed), a rival of Wren for the empty crimson seat
+- **Role:** one of the Revered Trinity who lead the Faith of the Way; one of Lucan Thorne's seven apprentices, away on a mission during the burning of the temple 10 years ago, so he survived; head priest and chief enforcer of religious law (not a military role; no fieldwork, so no bodysuit); originally from the eastern neighbour, the lake country; rebuilt the Faith with Vesna and Malachai, this time militant and violent; trains a successor (not yet designed), a rival of Wren for the empty crimson seat
 - **Faith rank and marks (bible):** gold and crimson (the Trinity's colour); a fully black flame brand on the side of the neck (men)
-- **Age:** 
+- **Age:** 45
 - **Gender** (M / F / TM / TF): M
 - **Passing** (Y / N; only for TM / TF): n/a
-- **Height** (cm): 
-- **Weight** (kg): 
-- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): 
-- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): 
-- **Facial features** (sharp / soft / balanced / your choice): 
-- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): 
-- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): 
-- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): 
+- **Height** (cm): 167
+- **Weight** (kg): 64
+- **Ethnicity** (korean / chinese / thai / persian / greek / mexican / brazilian / black / ghanaian / nigerian / somali / latina / arab / moroccan / tunisian / indian / japanese / iberic / italian / french / nordic / slavic / english / german / irish / kazakh / elf / demon / angel / custom / your choice): kazakh (from the eastern neighbour)
+- **Skin tone** (pale / fair / light / olive / tan / dark / darker / your choice): light
+- **Facial features** (sharp / soft / balanced / your choice): soft
+- **Eye colour** (black / gold / brown / hazel / honey / red / green / ice blue / blue-grey / grey / purple / white / your choice): honey
+- **Eye shape** (almond / round / hooded / monolid / upturned / downturned / narrow / deep-set / wide-set / close-set / your choice): monolid
+- **Hair colour** (black / dark brown / brown / hazel / red / wheat / blonde / green / purple / ash blonde / white / silver / your choice): brown, with grey starting to take over
 - **Custom physical details:** 
 - **Custom face details:** 
-- **Steampunk elements** (none / low / moderate / high / over the top / your choice): 
-- **Outfit** (your choice, or describe it in detail): 
-- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): 
+- **Steampunk elements** (none / low / moderate / high / over the top / your choice): over the top
+- **Outfit** (your choice, or describe it in detail): long, flowing crimson robe with two thick gold stripes running down both sides from the armpits to the feet; holds a fully gold sceptre with a crimson centrepiece (author's reference: a royal grand sceptre from a costume shop; not kept in the repository); fully black flame brand on the side of his neck (bible)
+- **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
 
@@ -35,5 +35,5 @@
 
 ### Male
 
-- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): 
-- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): 
+- **Hair style** (fade / long / mullet / pompadour / short / curly / buzzcut / side part / middle part / custom / your choice): mid-length buzzcut
+- **Build** (slim / athletic / muscular / dad bod / chubby / your choice): dad bod
