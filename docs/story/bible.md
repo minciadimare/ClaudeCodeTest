@@ -640,9 +640,10 @@ marked *(proposal)* are not yet accepted.
 - The Merrivane dispute does **not** itself grow into the continental war.
 - A **succession crisis in the royal family** causes the continental war. Edric becomes relevant
   enough to take part in it.
+- **The royal house:** **Ardaine** (invented by Claude at the author's request; can be changed).
 - **The king** is **alive**: sickly, but not overtly ill or dying (author).
 - **The royal children** known so far: the **First Prince**, first-born child and eldest son, and
-  the **First Princess, Leyra** (25), second-born child and eldest daughter. Which of them leads the royal
+  the **First Princess, Leyra Ardaine** (25), second-born child and eldest daughter. Which of them leads the royal
   faction aligned with Edric is still to be chosen.
 
 ## Open questions
