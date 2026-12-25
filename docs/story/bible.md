@@ -207,6 +207,14 @@ In fact they fall into four groups:
 - Its rituals use **drugs to induce ecstasy**. Candidate names for the drug, to choose among:
   **Ember**, **Kindle**, **Ashglow**, **Ignarite**, **the Spark**.
 - **The Orders** (temporary name): the faith's sacred book.
+- **Visual identity (author):**
+  - **Colours:** black with crimson and gold accents, worn with a brown leather tool belt much
+    like Wren's.
+  - **Rank:** **pure crimson with gold accents, no black,** is reserved to the highest-ranked
+    members, the **Revered Trinity**. Lower-ranked members wear no gold, or no crimson, or neither.
+  - **The bodysuit** is worn only by members who do **fieldwork**, not by every priest.
+  - **The flame brand** marks the **saints and saintesses** of each generation (Wren is one). The
+    Trinity bear it too, but theirs are **fully black**, in mourning.
 - **Priests** are called, internally, **"those who pave the way"**. A single priest is a
   **pathfinder**, or **"the one who paves the way"**.
 - **Lay believers:** name undecided. Candidates: **pavers**, **the Way**, **the kindled**.

@@ -9,7 +9,7 @@
 
 - **Name:** Vesna ("Revered Vesna")
 - **Role:** one of the Revered Trinity who lead the Faith of the Way; one of Lucan Thorne's seven apprentices; at the burning of the temple 10 years ago, Lucan sent her away with a small child, Wren, and they watched the temple burn; she then rebuilt the Faith with Kaspar and Malachai, this time militant and violent; trains Wren as her successor; has a secret arrangement with a royal faction aligned with Edric, through which the faction learns of Isolde's smuggled iron
-- **Age:** 
+- **Age:** 39
 - **Gender** (M / F / TM / TF): F
 - **Passing** (Y / N; only for TM / TF): n/a
 - **Height** (cm): 
