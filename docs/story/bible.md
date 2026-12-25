@@ -43,7 +43,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
 - He spent years **studying at an academy abroad**. His father, the baron, has just died, and he
   comes home. The vassals and servants feel disconnected from him.
 - His authority is weak because of that absence, because of his aunt's treachery, and because of
-  the overarching enemy, her lover, Konrad Ulmstead.
+  the overarching enemy, Konrad Ulmstead, with whom she once had a clandestine affair.
 - **Wants:** to be recognised as the rightful lord after his father, and to live in peace with
   his family. Circumstances won't let him.
 - **Flaws:** trusts no one; prone to anger.
