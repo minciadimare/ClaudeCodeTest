@@ -40,7 +40,7 @@
 
 ## Generated images
 
-**Current image (kept for now):** `images/kaspar-v1.png`
+**Approved image:** `images/kaspar-v1.png` (author: final as is, no fixes needed)
 
 
 - `images/kaspar-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 91ceca49-04c0-4505-bea2-6619afb75b34). Prompt:
@@ -48,7 +48,7 @@
 
 ## Fixes for a future re-run
 
-Saved at the author's request; not yet applied.
+**Dropped by the author:** v1 is final as it is. Kept for the record.
 
 1. **Too heavy** (reads about 80 kg+, not 64 kg with a mild dad bod). Drop "soft-bodied"; use "average weight, slim limbs, only a slight paunch".
 2. **The smile reaches his eyes** (closed, jolly; the menace is lost). Use "eyes open and cold, watchful, a thin polite smile on the lips only".
