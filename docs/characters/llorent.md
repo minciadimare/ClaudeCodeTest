@@ -39,7 +39,7 @@
 
 ## Generated images
 
-**Current image (kept for now):** `images/llorent-v1.png`
+**Approved image:** `images/llorent-v3.png` (author: final). v1 and v2 are kept for reference. Accepted difference: the robe reads grey-taupe rather than warm cream.
 
 
 - `images/llorent-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job 5bf09aac-eff5-4485-81ba-0ae143559558). Prompt:
@@ -51,7 +51,7 @@
 
 ## Fixes for a future re-run
 
-Saved at the author's request; not yet applied.
+**Resolved by v2–v3** (kept for the record); the author also asked for a slimmer frame in v3. The cream colour never came through: light fabrics drift to grey against the grey background.
 
 1. **Looks ill, not melancholic** (dark under-eye shadows, slumped expression). Drop "faint shadows under the eyes"; use "a calm, composed, gently melancholic expression, healthy complexion, upright bearing".
 2. **Hair too long** (past the shoulders). Use "mid-length hair ending just below the ears, not reaching the shoulders".
