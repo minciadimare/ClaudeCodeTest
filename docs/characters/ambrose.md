@@ -39,7 +39,7 @@
 
 ## Generated images
 
-**Current image (kept for now, not final):** `images/ambrose-v1.png`
+**Approved image:** `images/ambrose-v2.png` (author: final). v1 is kept for reference.
 
 
 - `images/ambrose-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.1 (Krea job c9f45def-9c8a-4aec-8c99-839df67299f8). Prompt:
@@ -49,7 +49,7 @@
 
 ## Fixes for a future re-run
 
-Saved at the author's request; not yet applied. Keep the style reference at 0.1 and the emphatic white wording, which fixed the grey whites.
+**Resolved by v2** (kept for the record). Keep the style reference at 0.1 and the emphatic white wording, which fixed the grey whites.
 
 1. **Scar on the face, not the neck.** Replace the scar wording with: "a long scar running down the side of his neck, from below his left ear to the shirt collar; no scars on the face".
 2. **Looks about 35, not 50.** Add: "50 years old, greying at the temples, lined face".
