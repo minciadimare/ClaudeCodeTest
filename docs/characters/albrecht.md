@@ -24,7 +24,7 @@
 - **Custom physical details:** 
 - **Custom face details:** grin
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): very low
-- **Outfit** (your choice, or describe it in detail): corduroy shorts, suspenders, white shirt with brass buttons (author); your choice → the shorts dark brown, a small violet bow tie (his mother's colour), knee-high grey socks, polished black buckled shoes, House Varn's gold-and-jet signet ring worn on a chain around his neck (too big for his finger), a small brass clockwork toy soldier in one hand
+- **Outfit** (your choice, or describe it in detail): corduroy shorts, suspenders, white shirt with brass buttons (author); your choice → the shorts dark brown, a small violet bow tie (his mother's colour), knee-high grey socks, polished black buckled shoes, House Varn's gold-and-jet signet ring worn on his thumb, a man's ring on a child's hand (author; first on a chain around his neck, which drew it as a medallion), a small brass clockwork toy soldier in one hand
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
@@ -58,3 +58,11 @@ Saved at the author's request; not yet applied.
 4. **Open-mouthed laugh; downturned eyes lost.** Use: "closed-mouth grin, downturned purple eyes clearly visible". Decided by the author: **smug and spoiled**, so the grin is a smug, self-satisfied smirk.
 5. **Pendant instead of a signet ring.** Use: "a large gold signet ring with a black jet stone hanging on a chain around his neck".
 6. **Static figurine.** Use: "a brass clockwork toy soldier with a wind-up key on its back".
+
+### Fixes after v2
+
+Saved; not yet applied.
+
+1. **Signet ring drawn as a palm-sized medallion.** The author moved it to his thumb: "a small man's gold signet ring with a black jet stone on his thumb".
+2. **The toy is not a soldier** (a brass chess-piece-like object). Use: "a small brass toy soldier figurine in a uniform and shako, with a wind-up key in its back".
+3. **Reads about 9, not 11.** Use: "11 years old, a smaller head in proportion to his body, longer legs".
