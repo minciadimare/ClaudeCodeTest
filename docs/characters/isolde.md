@@ -44,7 +44,7 @@
 
 ## Generated images
 
-**Current images (all kept for now, not final):** `images/isolde-v1.png`, `images/isolde-v2.png`, `images/isolde-v3.png`, `images/isolde-v4.png` and `images/isolde-v5.png`
+**Approved image:** `images/isolde-v5.png` (author: final). v1–v4 are kept for reference.
 
 
 - `images/isolde-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job bd28f5c0-858d-4d61-b0f7-a57ae92bb831). Prompt:
@@ -60,7 +60,7 @@
 
 ## Fixes for a future re-run
 
-Saved at the author's request; not yet applied.
+**Resolved by v5** (kept for the record). v5's prompt: full body, cold disdain with the chin raised, maturity shown through bone structure and silver strands instead of wrinkles (wrinkles made her look about 50 in v3; none made her look about 30 in v4).
 
 1. **Not full body** (cut off mid-skirt, no feet). Add: "full-length figure including her feet, zoomed out, small figure in frame".
 2. **Expression too warm for a villain.** Replace "cold composed expression with a faint knowing smile" with: "cold, calculating gaze, thin closed-lip smile that doesn't reach the eyes".
