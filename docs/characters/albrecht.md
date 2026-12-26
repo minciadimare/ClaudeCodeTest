@@ -24,7 +24,7 @@
 - **Custom physical details:** 
 - **Custom face details:** grin
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): very low
-- **Outfit** (your choice, or describe it in detail): corduroy shorts, suspenders, white shirt with brass buttons (author); your choice → the shorts dark brown, a small violet bow tie (his mother's colour), knee-high grey socks, polished black buckled shoes, House Varn's gold-and-jet signet ring worn on his thumb, a man's ring on a child's hand (author; first on a chain around his neck, which drew it as a medallion), a small brass clockwork toy soldier in one hand
+- **Outfit** (your choice, or describe it in detail): corduroy shorts, suspenders, white shirt with brass buttons (author); your choice → the shorts dark brown, a small violet bow tie (his mother's colour), knee-high grey socks, polished black buckled shoes, House Varn's gold-and-jet signet ring on a thin chain around his neck, at normal ring size (author; tried on his thumb in v3, then moved back to the chain; v2 drew it as a palm-sized medallion), a small brass clockwork toy soldier in one hand
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
