@@ -51,4 +51,4 @@ Saved at the author's request; not yet applied. Keep the style reference at 0.1 
 
 1. **Scar on the face, not the neck.** Replace the scar wording with: "a long scar running down the side of his neck, from below his left ear to the shirt collar; no scars on the face".
 2. **Looks about 35, not 50.** Add: "50 years old, greying at the temples, lined face".
-3. **Napkin hangs from the hand under the tray.** Optional: "a white napkin folded over his other forearm".
+3. ~~**Napkin hangs from the hand under the tray.** Optional: "a white napkin folded over his other forearm".~~ **Dropped by the author:** the napkin is good as it is in v1.
