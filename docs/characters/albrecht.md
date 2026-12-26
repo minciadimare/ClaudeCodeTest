@@ -8,7 +8,7 @@
 ## General
 
 - **Name:** Albrecht Varn, Count of Varn
-- **Role:** Isolde's son, a child; already count of Varn, with Isolde as regent; next in line for Merrivane after Edric; secretly Konrad Ulmstead's son, not Ottokar's; executed with Isolde at the end of Act 1
+- **Role:** Isolde's son, a child; already count of Varn, with Isolde as regent; next in line for Merrivane after Edric; secretly Konrad Ulmstead's son, not Ottokar's; executed with Isolde at the end of Act 1; smug and spoiled (author): innocent of the poisoning, killing and usurpation, which he knows little or nothing about, but still thoroughly unpleasant
 - **Family resemblance:** Isolde's son, so he should resemble her; possibly also Konrad, his real father (not designed yet), and not Ottokar
 - **Age:** 11
 - **Gender** (M / F / TM / TF): M
@@ -53,6 +53,6 @@ Saved at the author's request; not yet applied.
 1. **Looks younger than 11** (about 7–8). Add: "looks 11 years old, older proportions, longer limbs".
 2. **Not heavy enough for 50 kg.** Replace "chubby build" with: "heavyset, clearly overweight boy".
 3. **Shirt came out light grey.** Use: "pure white shirt".
-4. **Open-mouthed laugh; downturned eyes lost.** Use: "closed-mouth grin, downturned purple eyes clearly visible". Decide first whether he should read as innocent or as smug and spoiled: it changes how his execution lands.
+4. **Open-mouthed laugh; downturned eyes lost.** Use: "closed-mouth grin, downturned purple eyes clearly visible". Decided by the author: **smug and spoiled**, so the grin is a smug, self-satisfied smirk.
 5. **Pendant instead of a signet ring.** Use: "a large gold signet ring with a black jet stone hanging on a chain around his neck".
 6. **Static figurine.** Use: "a brass clockwork toy soldier with a wind-up key on its back".

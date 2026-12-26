@@ -101,6 +101,7 @@ Ages were raised: the protagonist is now 19, and other characters' ages rise by 
   not she was abused. Her past explains her; it never excuses her, and the game does not ask the
   player to forgive her.
 - **Fate:** at the end of Act 1 she is beaten and **executed, together with Albrecht**.
+- **Albrecht's character (author):** **smug and spoiled**, a little tyrant. He knows little or nothing of the poisoning, the killing and the usurpation, so he is **innocent of those crimes**, but he is still thoroughly unpleasant.
 - **She is the mother's poisoner.** It comes out, together with the proof that Albrecht is a
   bastard born of an affair, just before the executions.
 - **Who executes them: Edric himself.** His reason is undecided between two versions:
