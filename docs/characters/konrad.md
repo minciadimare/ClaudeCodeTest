@@ -40,7 +40,7 @@
 
 ## Generated images
 
-**Current image (kept for now):** `images/konrad-v1.png`
+**Approved image:** `images/konrad-v2.png` (author: final). v1 is kept for reference.
 
 
 - `images/konrad-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job 67c0a4b1-edb3-4f5b-a03e-ec6887b3a838). Prompt:
@@ -50,6 +50,6 @@
 
 ## Fix for a future re-run
 
-Saved at the author's request; not yet applied. The author accepted the other differences (second revolver, shoulder-length hair, calm smile, grey frogging).
+**Resolved by v2** (kept for the record): a mature face described through bone structure and faint lines, with no grey hair. The author accepted the other differences (second revolver, shoulder-length hair, calm smile, grey frogging).
 
 1. **Looks about 30, not 43.** Add: "43 years old, mature face, faint lines around the eyes".
