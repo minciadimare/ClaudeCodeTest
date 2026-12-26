@@ -40,7 +40,7 @@
 
 ## Generated images
 
-**Current image (kept for now, not final):** `images/albrecht-v1.png`
+**Approved image:** `images/albrecht-v4.png` (author: final). v1–v3 are kept for reference. Known differences accepted: reads about 9, not 11; the toy soldier is drawn as an abstract brass wind-up toy (v3 shows it correctly).
 
 
 - `images/albrecht-v1.png` — Krea 2 Medium, 2:3, 1K, 9 units, style reference `images/edric-v1.png` at 0.3 (Krea job bdc0328b-ac97-47d0-99e8-6edcf418548d). Prompt:
