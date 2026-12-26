@@ -24,7 +24,7 @@
 - **Custom physical details:** 
 - **Custom face details:** small mole right below the left eye
 - **Steampunk elements** (none / low / moderate / high / over the top / your choice): low
-- **Outfit** (your choice, or describe it in detail): your choice → dowager's half-mourning: fitted gown of deep violet and black silk with jet-bead embroidery, low neckline with a low collar (author), long sleeves; a brass and amethyst necklace (author); a brass chatelaine at the waist hung with the mansion's keys (the household she has taken over); a gold-and-jet signet ring of House Varn; a small brass-framed lorgnette on a chain; black gloves held in one hand
+- **Outfit** (your choice, or describe it in detail): your choice → dowager's half-mourning: fitted gown of deep violet and black silk with jet-bead embroidery, low neckline with a low collar (author), long sleeves; a brass and amethyst necklace (author); a brass chatelaine at the waist hung with the mansion's keys (the household she has taken over); a gold-and-jet signet ring of House Varn; a small brass-framed lorgnette on a chain; black gloves held in one hand; elegant black heels (author, chosen for the re-run)
 - **Background** (default = neutral solid colour, also used if left blank / your choice, or describe it in detail): default
 
 ## Body-specific section
